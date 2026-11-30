@@ -1,171 +1,371 @@
-/* Yearly Wrapped (H12.3). Logical px multiplied by --px (defined on .shell). */
+/* Yearly Wrapped: story-style slides on a glowing stage. */
 
 .wrapped:focus {
   outline: none;
 }
 
-.wrapped__stage {
+.wr-stage {
+  --slide-ms: 7000ms;
+  position: relative;
   flex: 1;
   min-height: 0;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: calc(var(--px) * 2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: calc(var(--s) * 3px) solid transparent;
+  border-image: var(--spr-frame-btn-on) 3 / calc(var(--s) * 3px) stretch;
+  background-clip: padding-box;
+  image-rendering: pixelated;
+  color: var(--on-accent);
+  background:
+    radial-gradient(70% 60% at 85% 10%, color-mix(in srgb, var(--accent-hi) 70%, transparent), transparent 70%),
+    radial-gradient(60% 70% at 10% 95%, color-mix(in srgb, var(--star) 40%, transparent), transparent 70%),
+    linear-gradient(150deg, var(--accent) 0%, var(--accent-deep) 100%);
+  isolation: isolate;
+}
+/* Each slide shifts the light a little, so the stage feels alive. */
+.wr-stage[data-slide="minutes"],
+.wr-stage[data-slide="month"] {
+  background-position: 0 0;
+}
+.wr-stage::before,
+.wr-stage::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 12% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 30% 70%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 55% 20%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 72% 60%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 88% 35%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 40% 90%, #fff 50%, transparent 51%);
+  opacity: 0.55;
+  animation: stars-drift 28s linear infinite;
+}
+.wr-stage::after {
+  transform: scale(1.4) rotate(12deg);
+  opacity: 0.3;
+  animation-duration: 40s;
+  animation-direction: reverse;
+}
+@keyframes stars-drift {
+  to {
+    translate: 0 -12%;
+  }
 }
 
-.wrapped__slide {
-  box-sizing: border-box;
-  align-self: stretch;
-  min-width: 0;
+/* ---------- Story segments ---------- */
+.wr-segments {
+  display: flex;
+  gap: 4px;
+  padding: 12px 14px 0;
+}
+.wr-seg {
+  position: relative;
+  flex: 1;
+  height: 12px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.wr-seg::before,
+.wr-seg__fill {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 4px;
+  border-radius: var(--r-pill);
+}
+.wr-seg::before {
+  background: rgb(255 255 255 / 0.3);
+}
+.wr-seg__fill {
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.wr-seg.is-done .wr-seg__fill {
+  transform: none;
+}
+.wr-seg.is-current .wr-seg__fill {
+  animation: seg-fill var(--slide-ms) linear forwards;
+}
+.wr-stage:hover .wr-seg.is-current .wr-seg__fill,
+.wr-stage:focus-within .wr-seg.is-current .wr-seg__fill {
+  animation-play-state: paused;
+}
+@keyframes seg-fill {
+  to {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wr-seg.is-current .wr-seg__fill {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* ---------- Slide ---------- */
+.wr-slide {
+  flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: calc(var(--px) * 1);
-  padding: calc(var(--px) * 2) calc(var(--px) * 4);
+  gap: 8px;
+  padding: 10px 64px 18px;
   overflow: hidden;
   text-align: center;
-  line-height: calc(var(--px) * 10);
-  background: var(--panel-2);
-  border: calc(var(--px) * 1) solid var(--line);
-  /* Moves in whole logical pixels, in 3 steps: it stays pixel art. */
-  animation: wrapped-in 0.18s steps(3) both;
 }
-
-.wrapped__slide > * {
+.wr-slide > * {
   min-width: 0;
   max-width: 100%;
+  animation: fade-up 0.6s var(--ease-out) both;
+}
+.wr-slide > :nth-child(2) {
+  animation-delay: 90ms;
+}
+.wr-slide > :nth-child(3) {
+  animation-delay: 180ms;
+}
+.wr-slide > :nth-child(4) {
+  animation-delay: 270ms;
+}
+.wr-slide > :nth-child(5) {
+  animation-delay: 360ms;
 }
 
-.wrapped__kicker {
-  color: var(--ink-soft);
+.wr-kicker {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
 }
-
-.wrapped__big {
-  width: 100%;
-  font-size: calc(var(--px) * 16);
+.wr-big {
+  font-family: var(--font-pixel);
+  font-size: clamp(26px, 6cqi, 44px);
   font-weight: 400;
-  line-height: calc(var(--px) * 20);
-  color: var(--accent);
+  line-height: 1.1;
+  text-shadow: 0 3px 0 rgb(0 0 0 / 0.12), 0 0 24px rgb(255 255 255 / 0.25);
+}
+.wrapped {
+  container-type: inline-size;
+}
+.wr-big--num {
+  font-size: clamp(44px, 11cqi, 76px);
+  font-variant-numeric: tabular-nums;
+}
+.wr-sub {
+  font-size: 15px;
+  font-weight: 800;
+  opacity: 0.9;
+}
+.wr-note {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.85;
 }
 
-.wrapped__rank {
-  width: 100%;
-  margin: 0;
+/* Theme art, big and floating */
+.wr-hero {
+  display: grid;
+  place-items: center;
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  background: rgb(255 255 255 / 0.85);
+  box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.35);
+}
+.wr-hero > * {
+  animation: float 3s var(--ease-in-out) infinite;
+}
+
+/* Initial of the top artist in a glowing medal */
+.wr-medal {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, var(--accent-hi) 55%, var(--accent));
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.35), 0 12px 30px -8px rgb(0 0 0 / 0.4);
+  font-family: var(--font-pixel);
+  font-size: 34px;
+  color: var(--accent-deep);
+}
+.wr-medal,
+.wr-disc {
+  animation:
+    fade-up 0.6s var(--ease-out) both,
+    float 3.6s var(--ease-in-out) 0.6s infinite !important;
+}
+
+/* Theme cover art as the "record" of the song of the year */
+.wr-disc {
+  padding: 6px;
+  border-radius: var(--r-md);
+  background: rgb(255 255 255 / 0.9);
+  line-height: 0;
+  box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.4);
+}
+
+/* ---------- Month chart ---------- */
+.wr-chart {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: end;
+  gap: 5px;
+  width: min(420px, 100%);
+  height: 86px;
+  margin-top: 6px;
+}
+.wr-chart__col {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 100%;
+  gap: 4px;
+}
+.wr-chart__bar {
+  align-self: end;
+  height: max(3px, calc(var(--h) * 100%));
+  border-radius: 4px 4px 2px 2px;
+  background: rgb(255 255 255 / 0.45);
+  transform-origin: bottom;
+  animation: rise 0.9s var(--ease-spring) both;
+  animation-delay: calc(300ms + var(--i) * 45ms);
+}
+.wr-chart__col.is-top .wr-chart__bar {
+  background: linear-gradient(180deg, #fff, var(--star));
+  box-shadow: 0 0 14px rgb(255 255 255 / 0.6);
+}
+.wr-chart__label {
+  font-size: 10px;
+  font-weight: 800;
+  opacity: 0.75;
+}
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* ---------- Top 5 ---------- */
+.wr-rank {
+  display: grid;
+  gap: 5px;
+  width: min(460px, 100%);
+  margin: 4px 0 0;
   padding: 0;
   list-style: none;
-}
-
-.wrapped__row {
-  display: grid;
-  grid-template-columns: calc(var(--px) * 6) minmax(0, 1fr) auto;
-  gap: calc(var(--px) * 3);
   text-align: left;
-  line-height: calc(var(--px) * 10);
 }
-
-.wrapped__row--song {
-  grid-template-columns: calc(var(--px) * 6) minmax(0, 3fr) minmax(0, 2fr) auto;
-}
-
-.wrapped__row:hover {
-  background: var(--panel);
-}
-
-.wrapped__pos {
-  color: var(--accent);
-}
-
-.wrapped__time {
-  white-space: nowrap;
-}
-
-.wrapped__dots {
-  display: flex;
-  justify-content: center;
-  gap: calc(var(--px) * 2);
-  min-height: calc(var(--px) * 6);
-}
-
-.wrapped__dot {
-  appearance: none;
-  box-sizing: border-box;
-  width: calc(var(--px) * 5);
-  height: calc(var(--px) * 5);
-  margin: 0;
-  padding: 0;
-  background: var(--panel-2);
-  border: calc(var(--px) * 1) solid var(--ink-soft);
-  cursor: pointer;
-}
-
-.wrapped__dot[aria-current="true"] {
-  background: var(--accent);
-  border-color: var(--ink);
-}
-
-.wrapped__dot:focus-visible {
-  outline: calc(var(--px) * 1) solid var(--accent);
-  outline-offset: calc(var(--px) * 1);
-}
-
-@keyframes wrapped-in {
-  from {
-    opacity: 0;
-    transform: translateX(calc(var(--px) * 6));
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .wrapped__slide {
-    animation: none;
-  }
-}
-
-/* ---------- Link from Stats ---------- */
-.stats__subhead {
-  display: flex;
+.wr-rank__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: calc(var(--px) * 3);
+  gap: 10px;
+  padding: 6px 12px;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: rgb(255 255 255 / 0.12);
+  isolation: isolate;
+  animation: fade-up 0.5s var(--ease-out) both;
+  animation-delay: calc(150ms + var(--i) * 80ms);
+}
+.wr-rank__bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: calc(var(--w) * 100%);
+  background: rgb(255 255 255 / 0.18);
+  transform-origin: left;
+  animation: grow 0.9s var(--ease-out) both;
+  animation-delay: calc(300ms + var(--i) * 80ms);
+}
+.wr-rank__row:first-child .wr-rank__bar {
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.15));
+}
+.wr-rank__pos {
+  font-size: 16px;
+  font-weight: 900;
+  text-align: center;
+}
+.wr-rank__main {
+  display: grid;
   min-width: 0;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.wr-rank__main .muted {
+  font-size: 12px;
+  font-weight: 700;
+  color: inherit;
+  opacity: 0.8;
+}
+.wr-rank__time {
+  font-size: 12px;
+  font-weight: 800;
+  opacity: 0.9;
 }
 
-.wrapped-link {
-  appearance: none;
-  flex: none;
-  margin: 0;
-  padding: 0 calc(var(--px) * 2);
-  border: 0;
-  background: none;
-  font: inherit;
-  line-height: calc(var(--px) * 10);
-  white-space: nowrap;
-  color: var(--accent);
-  cursor: pointer;
+/* Short windows: compact ranking rows so the five always fit. */
+@media (max-height: 580px) {
+  .wr-slide {
+    gap: 6px;
+    padding-top: 6px;
+    padding-bottom: 10px;
+  }
+  .wr-rank {
+    gap: 3px;
+  }
+  .wr-rank__row {
+    padding: 3px 12px;
+  }
+  .wr-rank__main {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+  .wr-rank__main > .marquee:first-child {
+    flex: 0 1 auto;
+  }
+  .wr-rank__main .muted {
+    flex: 1 1 0;
+  }
+  .wr-chart {
+    height: 70px;
+  }
 }
 
-.wrapped-link:hover {
-  color: var(--ink);
+/* ---------- Arrows ---------- */
+.wr-nav.px-btn--ctl {
+  position: absolute;
+  top: 50%;
+  margin-top: calc(var(--s) * -8px);
+}
+.wr-nav.px-btn--ctl:disabled {
+  opacity: 0;
+}
+.wr-nav--prev {
+  left: 14px;
+}
+.wr-nav--next {
+  right: 14px;
 }
 
-.wrapped-link:focus-visible {
-  outline: calc(var(--px) * 1) solid var(--accent);
+/* Text on the stage is always white, the accent buttons inside it become white pills. */
+.wr-slide .px-btn--primary-solid {
+  background: #fff;
+  color: var(--accent-deep);
 }
 
-/* December: filled, like an active button. Static on purpose (nothing animates at rest). */
-.wrapped-link--hot {
-  padding: 0 calc(var(--px) * 3);
-  background: var(--accent);
-  color: #fff;
-}
-
-.wrapped-link--hot:hover {
-  background: var(--accent-hi);
-  color: #fff;
-}
+/* ---------- Link from Stats lives in views.css (.wrapped-cta) ---------- */

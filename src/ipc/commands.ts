@@ -6,7 +6,6 @@ import type {
   ImportStarted,
   Lyrics,
   MonthStats,
-  ParsedLink,
   Playlist,
   PlaylistMember,
   ScanReport,
@@ -21,11 +20,6 @@ export const listTracks = (filter?: TrackFilter) =>
   invoke<Track[]>("list_tracks", { filter });
 
 export const listPlaylists = () => invoke<Playlist[]>("list_playlists");
-
-export const getMusicDir = () => invoke<string>("get_music_dir");
-
-/** Validates a pasted link without touching the network. Rejects with an error code. */
-export const parseSpotifyUrl = (url: string) => invoke<ParsedLink>("parse_spotify_url", { url });
 
 /** Rejects with a stable error code such as "embed.not_found" or "import.busy". */
 export const startImport = (url: string) => invoke<ImportStarted>("start_import", { url });
@@ -161,8 +155,6 @@ export const minimizeWindow = (): Promise<void> =>
 export const toggleMaximizeWindow = (): Promise<void> =>
   getCurrentWindow().toggleMaximize();
 export const closeWindow = (): Promise<void> => getCurrentWindow().close();
-export const isWindowMaximized = (): Promise<boolean> =>
-  getCurrentWindow().isMaximized();
 export const setAlwaysOnTop = (value: boolean): Promise<void> =>
   getCurrentWindow().setAlwaysOnTop(value);
 /** Paints the native window/webview background (what shows while the webview repaints on resize). */

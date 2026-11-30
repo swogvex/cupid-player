@@ -51,3 +51,11 @@ export function monthName(key: string, locale: string): string {
 export function isDecember(now: Date = new Date()): boolean {
   return now.getMonth() === 11;
 }
+/** The 12 months of the year ("YYYY-01".."YYYY-12") with their minutes (0 when nothing was heard). */
+export function yearMonths(w: Wrapped): { monthKey: string; minutes: number }[] {
+  const byKey = new Map(w.months.map((m) => [m.monthKey, m.minutes]));
+  return Array.from({ length: 12 }, (_, i) => {
+    const monthKey = `${w.year}-${String(i + 1).padStart(2, "0")}`;
+    return { monthKey, minutes: byKey.get(monthKey) ?? 0 };
+  });
+}

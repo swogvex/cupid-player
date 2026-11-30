@@ -1,7 +1,5 @@
-..sssss..
-.sllllls.
-sqqqqqqqs
-sqqqqqqqs
-sqqqqqqqs
-.sqqqqqs.
-..sssss..
+..sss..
+.sllls.
+sllllls
+.sllls.
+..sss..

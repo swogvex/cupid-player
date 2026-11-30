@@ -1,8 +1,9 @@
-.EE...EE.
-EGfE.EGfE
-EffE.EffE
-.EE.D.EE.
-.EE.D.EE.
-EGfE.EGfE
-EffE.EffE
-.EE...EE.
+.OO...OO.
+OIHO.OHHO
+OHHHOHHGO
+.OHHGHGO.
+...GGG...
+.OHHGHGO.
+OHHHOHGGO
+OHGO.OGGO
+.OO...OO.

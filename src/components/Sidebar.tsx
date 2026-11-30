@@ -4,7 +4,6 @@ import { AnimSprite } from "./AnimSprite";
 import { ImportBox } from "./ImportBox";
 import { Mascot } from "./Mascot";
 import { PixelButton } from "./PixelButton";
-import { PixelPanel } from "./PixelPanel";
 import { Sprite } from "./Sprite";
 
 const ITEMS: ReadonlyArray<readonly [View, string]> = [
@@ -20,17 +19,20 @@ export function Sidebar() {
   const go = useNavStore((s) => s.go);
 
   return (
-    <PixelPanel className="sidebar">
-      <nav className="nav" aria-label={t("app.title")}>
+    <aside className="sidebar px-panel">
+      <nav className="nav" aria-label={t("nav.label")}>
         {ITEMS.map(([id, icon]) => (
           <PixelButton
             key={id}
             variant="nav"
             className="nav-item"
+            data-nav={id}
             active={view === id}
             onClick={() => go(id)}
           >
-            <Sprite name={icon} w={9} h={9} />
+            <span className="nav-item__icon">
+              <Sprite name={icon} w={9} h={9} />
+            </span>
             <span className="ellipsis">{t(`nav.${id}`)}</span>
           </PixelButton>
         ))}
@@ -39,16 +41,16 @@ export function Sidebar() {
       <div className="divider" aria-hidden="true">
         <i className="divider__line" />
         <AnimSprite name="twinkle-5" w={5} h={5} frames={5} fps={8} />
-        <Sprite name="deco-heart" w={9} h={8} />
+        <Sprite name="deco-heart" w={9} h={8} className="divider__motif" />
         <AnimSprite name="twinkle-5" w={5} h={5} frames={5} fps={8} delay={0.3} />
         <i className="divider__line" />
       </div>
 
       <ImportBox />
 
-      <div className="sidebar__wings">
+      <div className="sidebar__mascot">
         <Mascot />
       </div>
-    </PixelPanel>
+    </aside>
   );
 }

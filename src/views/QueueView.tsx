@@ -26,7 +26,11 @@ export function QueueView() {
     <aside className="queue" aria-label={t("queue.title")}>
       <PixelPanel className="queue__panel">
         <div className="queue__head">
-          <span>{t("queue.title")}</span>
+          <h2 className="queue__title">{t("queue.title")}</h2>
+          <span className="queue__count">{t("library.count", { count: queue.length })}</span>
+          <PixelButton variant="mini" aria-label={t("queue.close")} onClick={() => setQueueOpen(false)}>
+            <Sprite name="win-icon-close" w={7} h={7} />
+          </PixelButton>
         </div>
         {queue.length === 0 ? (
           <p className="muted queue__empty">{t("queue.empty")}</p>

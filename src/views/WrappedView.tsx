@@ -1,126 +1,17 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { Marquee } from "../components/Marquee";
+import { EmptyState } from "../components/EmptyState";
 import { PixelButton } from "../components/PixelButton";
 import { Sprite } from "../components/Sprite";
+import { ViewHeader } from "../components/ViewHeader";
 import { getWrapped, listStatMonths } from "../ipc/commands";
 import type { Wrapped } from "../ipc/types";
-import { formatListened } from "../lib/stats";
-import { buildSlides, clampSlide, monthName, wrappedYears, type SlideKind } from "../lib/wrapped";
+import { buildSlides, clampSlide, wrappedYears } from "../lib/wrapped";
+import { Slide } from "./wrappedSlides";
 import { useNavStore } from "../state/navStore";
 import "../styles/wrapped.css";
 
 const KNOWN_ERRORS = new Set(["stats.bad_year", "stats.db"]);
-
-interface SlideProps {
-  kind: SlideKind;
-  data: Wrapped;
-  locale: string;
-  onReplay: () => void;
-}
-
-function Slide({ kind, data, locale, onReplay }: SlideProps) {
-  const { t } = useTranslation();
-  const number = new Intl.NumberFormat(locale);
-  const artist = data.topArtists[0];
-  const song = data.topTracks[0];
-
-  switch (kind) {
-    case "intro":
-      return (
-        <>
-          <Sprite name="deco-heart" w={9} h={8} />
-          <span className="wrapped__kicker">{t("wrapped.introKicker")}</span>
-          <strong className="wrapped__big ellipsis">{t("wrapped.introTitle", { year: data.year })}</strong>
-          <span className="wrapped__kicker">{t("wrapped.hint")}</span>
-        </>
-      );
-    case "minutes":
-      return (
-        <>
-          <span className="wrapped__kicker">{t("wrapped.minutesLabel")}</span>
-          <strong className="wrapped__big ellipsis">{number.format(data.minutes)}</strong>
-          {data.minutes >= 60 && <span>{formatListened(data.minutes * 60)}</span>}
-        </>
-      );
-    case "artist":
-      return (
-        <>
-          <span className="wrapped__kicker">{t("wrapped.artistLabel")}</span>
-          <Marquee text={artist?.artist ?? ""} always className="wrapped__big" />
-          <span>{formatListened(artist?.seconds ?? 0)}</span>
-        </>
-      );
-    case "song":
-      return (
-        <>
-          <span className="wrapped__kicker">{t("wrapped.songLabel")}</span>
-          <Marquee text={song?.title ?? ""} always className="wrapped__big" />
-          <Marquee text={song?.artist ?? ""} always />
-          <span className="wrapped__kicker">
-            {formatListened(song?.seconds ?? 0)} · {t("stats.plays", { count: song?.plays ?? 0 })}
-          </span>
-        </>
-      );
-    case "month":
-      return (
-        <>
-          <span className="wrapped__kicker">{t("wrapped.monthLabel")}</span>
-          <strong className="wrapped__big ellipsis">
-            {monthName(data.topMonth?.monthKey ?? "", locale)}
-          </strong>
-          <span>{formatListened((data.topMonth?.minutes ?? 0) * 60)}</span>
-        </>
-      );
-    case "artists":
-      return (
-        <>
-          <span className="wrapped__kicker">{t("wrapped.topArtists")}</span>
-          <ol className="wrapped__rank">
-            {data.topArtists.map((a, i) => (
-              <li key={`${i}-${a.artist}`} className="wrapped__row" data-marquee-host>
-                <span className="wrapped__pos">{i + 1}</span>
-                <Marquee text={a.artist} />
-                <span className="wrapped__time">{formatListened(a.seconds)}</span>
-              </li>
-            ))}
-          </ol>
-        </>
-      );
-    case "songs":
-      return (
-        <>
-          <span className="wrapped__kicker">{t("wrapped.topSongs")}</span>
-          <ol className="wrapped__rank">
-            {data.topTracks.map((s, i) => (
-              <li
-                key={`${i}-${s.title}-${s.artist}`}
-                className="wrapped__row wrapped__row--song"
-                data-marquee-host
-                title={t("stats.plays", { count: s.plays })}
-              >
-                <span className="wrapped__pos">{i + 1}</span>
-                <Marquee text={s.title} />
-                <span className="muted">
-                  <Marquee text={s.artist} />
-                </span>
-                <span className="wrapped__time">{formatListened(s.seconds)}</span>
-              </li>
-            ))}
-          </ol>
-        </>
-      );
-    case "outro":
-      return (
-        <>
-          <Sprite name="deco-heart" w={9} h={8} />
-          <strong className="wrapped__big ellipsis">{t("wrapped.outroTitle", { year: data.year })}</strong>
-          <span className="wrapped__kicker">{t("wrapped.outroText")}</span>
-          <PixelButton onClick={onReplay}>{t("wrapped.replay")}</PixelButton>
-        </>
-      );
-  }
-}
 
 export function WrappedView() {
   const { t, i18n } = useTranslation();
@@ -197,6 +88,8 @@ export function WrappedView() {
   };
 
   const kind = slides[current];
+  // Stories advance on their own (the segment fill is a CSS animation), except with reduced motion.
+  const auto = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   return (
     <section
@@ -206,87 +99,76 @@ export function WrappedView() {
       tabIndex={-1}
       onKeyDown={onKeyDown}
     >
-      <header className="view__head view__head--back">
-        <PixelButton onClick={closeWrapped}>{t("common.back")}</PixelButton>
-        <h2 id="view-wrapped" className="view__title ellipsis">
-          {t("wrapped.title")}
-        </h2>
-        <div className="month-nav">
-          <button
-            type="button"
-            className="month-nav__btn"
+      <ViewHeader id="view-wrapped" icon="deco-heart" title={t("wrapped.title")} sub={String(year)} onBack={closeWrapped}>
+        <div className="stepper" role="group" aria-label={t("wrapped.year")}>
+          <PixelButton
+            variant="mini"
             onClick={() => goYear(olderYear)}
             disabled={olderYear === undefined}
             aria-label={t("wrapped.prevYear")}
           >
-            &lt;
-          </button>
-          <span className="month-nav__label">{year}</span>
-          <button
-            type="button"
-            className="month-nav__btn"
+            <Sprite name="icon-back" w={7} h={7} />
+          </PixelButton>
+          <PixelButton
+            variant="mini"
             onClick={() => goYear(newerYear)}
             disabled={newerYear === undefined}
             aria-label={t("wrapped.nextYear")}
           >
-            &gt;
-          </button>
+            <Sprite name="icon-back" w={7} h={7} className="px-flip" />
+          </PixelButton>
         </div>
-      </header>
+      </ViewHeader>
       {errorCode !== null && (
-        <p className="modal__error">
-          {t(KNOWN_ERRORS.has(errorCode) ? `errors.${errorCode}` : "errors.unknown")}
-        </p>
+        <p className="error-text">{t(KNOWN_ERRORS.has(errorCode) ? `errors.${errorCode}` : "errors.unknown")}</p>
       )}
-      {empty && <p className="stats__empty muted">{t("wrapped.empty", { year })}</p>}
+      {empty && <EmptyState title={t("wrapped.emptyTitle")} text={t("wrapped.empty", { year })} />}
       {shown !== null && kind !== undefined && (
-        <>
-          <div className="wrapped__stage">
-            <button
-              type="button"
-              className="month-nav__btn"
-              onClick={() => step(-1)}
-              disabled={current === 0}
-              aria-label={t("wrapped.prev")}
-            >
-              &lt;
-            </button>
-            <div
-              key={kind}
-              className="wrapped__slide"
-              aria-live="polite"
-              aria-label={t("wrapped.slide", { n: current + 1, total: slides.length })}
-            >
-              <Slide
-                kind={kind}
-                data={shown}
-                locale={locale}
-                onReplay={() => setIndex(0)}
-              />
-            </div>
-            <button
-              type="button"
-              className="month-nav__btn"
-              onClick={() => step(1)}
-              disabled={current === slides.length - 1}
-              aria-label={t("wrapped.next")}
-            >
-              &gt;
-            </button>
-          </div>
-          <div className="wrapped__dots">
+        <div className="wr-stage" data-slide={kind}>
+          <div className="wr-segments">
             {slides.map((k, i) => (
               <button
                 key={k}
                 type="button"
-                className="wrapped__dot"
+                className={i < current ? "wr-seg is-done" : i === current ? "wr-seg is-current" : "wr-seg"}
                 aria-current={i === current}
                 aria-label={t("wrapped.slide", { n: i + 1, total: slides.length })}
                 onClick={() => setIndex(i)}
-              />
+              >
+                <i
+                  className="wr-seg__fill"
+                  onAnimationEnd={auto && i === current && current < slides.length - 1 ? () => step(1) : undefined}
+                />
+              </button>
             ))}
           </div>
-        </>
+          <div
+            key={`${year}-${kind}`}
+            className="wr-slide"
+            aria-live="polite"
+            aria-label={t("wrapped.slide", { n: current + 1, total: slides.length })}
+          >
+            <Slide kind={kind} data={shown} locale={locale} onReplay={() => setIndex(0)} />
+          </div>
+          <PixelButton
+            variant="ctl"
+            className="wr-nav wr-nav--prev"
+            onClick={() => step(-1)}
+            disabled={current === 0}
+            aria-label={t("wrapped.prev")}
+          >
+            <Sprite name="icon-back" w={7} h={7} />
+          </PixelButton>
+          <PixelButton
+            variant="ctl"
+            className="wr-nav wr-nav--next"
+            onClick={() => step(1)}
+            disabled={current === slides.length - 1}
+            aria-label={t("wrapped.next")}
+          >
+            <Sprite name="icon-back" w={7} h={7} className="px-flip" />
+          </PixelButton>
+        </div>
       )}
     </section>
   );

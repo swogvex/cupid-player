@@ -44,6 +44,51 @@ export const THEMES = [
       "#9A5A46",
       "#5A3328"
     ]
+  },
+  {
+    "id": "abyss",
+    "name": "Abyss",
+    "swatches": [
+      "#081719",
+      "#36B394",
+      "#D5F2E9"
+    ]
+  },
+  {
+    "id": "dragon",
+    "name": "Dragon",
+    "swatches": [
+      "#160B09",
+      "#D13E2C",
+      "#F6E3C6"
+    ]
+  },
+  {
+    "id": "oni",
+    "name": "Oni",
+    "swatches": [
+      "#0D0909",
+      "#C8272D",
+      "#F4E6E1"
+    ]
+  },
+  {
+    "id": "axolotl",
+    "name": "Axolotl",
+    "swatches": [
+      "#CFE1FA",
+      "#E8749F",
+      "#47458A"
+    ]
+  },
+  {
+    "id": "terminal",
+    "name": "Terminal",
+    "swatches": [
+      "#020A05",
+      "#2BD965",
+      "#B9FFCB"
+    ]
   }
 ] as const;
 
@@ -53,50 +98,44 @@ export type ThemeId = (typeof THEMES)[number]["id"];
 export const SPRITES: Record<string, Record<string, { w: number; h: number; f: number; r: number }>> = {
   "pink": {
     "bar-fill": {
-      "w": 9,
-      "h": 7,
+      "w": 7,
+      "h": 5,
       "f": 1,
       "r": 8
     },
     "bar-track": {
-      "w": 9,
-      "h": 7,
+      "w": 7,
+      "h": 5,
       "f": 1,
       "r": 8
     },
-    "bow-20x7": {
-      "w": 20,
-      "h": 7,
+    "bg-tile": {
+      "w": 48,
+      "h": 48,
       "f": 1,
       "r": 8
     },
-    "bow-40x16": {
-      "w": 40,
+    "btn-ghost": {
+      "w": 14,
+      "h": 14,
+      "f": 1,
+      "r": 8
+    },
+    "btn-round": {
+      "w": 16,
       "h": 16,
       "f": 1,
       "r": 8
     },
-    "button-disabled": {
-      "w": 8,
-      "h": 8,
+    "btn-round-hover": {
+      "w": 16,
+      "h": 16,
       "f": 1,
       "r": 8
     },
-    "button-hover": {
-      "w": 8,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "button-normal": {
-      "w": 8,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "button-pressed": {
-      "w": 8,
-      "h": 8,
+    "btn-round-lg": {
+      "w": 18,
+      "h": 18,
       "f": 1,
       "r": 8
     },
@@ -115,83 +154,59 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
     "cover-shine": {
       "w": 30,
       "h": 30,
-      "f": 12,
+      "f": 16,
       "r": 12
-    },
-    "ctl-disabled": {
-      "w": 12,
-      "h": 12,
-      "f": 1,
-      "r": 8
-    },
-    "ctl-hover": {
-      "w": 12,
-      "h": 12,
-      "f": 1,
-      "r": 8
-    },
-    "ctl-normal": {
-      "w": 12,
-      "h": 12,
-      "f": 1,
-      "r": 8
-    },
-    "ctl-pressed": {
-      "w": 12,
-      "h": 12,
-      "f": 1,
-      "r": 8
-    },
-    "dash-4x1": {
-      "w": 4,
-      "h": 1,
-      "f": 1,
-      "r": 8
     },
     "deco-heart": {
       "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "frame-btn": {
+      "w": 8,
       "h": 8,
       "f": 1,
       "r": 8
     },
-    "deco-star": {
-      "w": 11,
-      "h": 11,
+    "frame-btn-hover": {
+      "w": 8,
+      "h": 8,
       "f": 1,
       "r": 8
     },
-    "fill": {
-      "w": 2,
-      "h": 6,
+    "frame-btn-on": {
+      "w": 8,
+      "h": 8,
       "f": 1,
       "r": 8
     },
-    "glint-7": {
-      "w": 7,
-      "h": 7,
-      "f": 21,
+    "frame-card": {
+      "w": 10,
+      "h": 10,
+      "f": 1,
       "r": 8
     },
-    "heart-16": {
-      "w": 16,
-      "h": 16,
+    "frame-input": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-input-focus": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-panel": {
+      "w": 12,
+      "h": 12,
       "f": 1,
       "r": 8
     },
     "heart-8": {
       "w": 8,
-      "h": 7,
-      "f": 1,
-      "r": 8
-    },
-    "heart-beat": {
-      "w": 16,
-      "h": 14,
-      "f": 8,
-      "r": 8
-    },
-    "heart-wings-24x7": {
-      "w": 24,
       "h": 7,
       "f": 1,
       "r": 8
@@ -227,12 +242,6 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "r": 8
     },
     "icon-lyrics": {
-      "w": 7,
-      "h": 7,
-      "f": 1,
-      "r": 8
-    },
-    "icon-lyrics-on": {
       "w": 7,
       "h": 7,
       "f": 1,
@@ -292,6 +301,12 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "f": 1,
       "r": 8
     },
+    "icon-search": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
     "icon-shuffle": {
       "w": 7,
       "h": 7,
@@ -317,40 +332,28 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "r": 8
     },
     "icon-vol-high": {
-      "w": 7,
+      "w": 9,
       "h": 7,
       "f": 1,
       "r": 8
     },
     "icon-vol-low": {
-      "w": 7,
+      "w": 9,
       "h": 7,
       "f": 1,
       "r": 8
     },
     "icon-vol-mute": {
-      "w": 7,
+      "w": 9,
       "h": 7,
-      "f": 1,
-      "r": 8
-    },
-    "input-focus": {
-      "w": 8,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "input-normal": {
-      "w": 8,
-      "h": 8,
       "f": 1,
       "r": 8
     },
     "knob-download": {
       "w": 9,
-      "h": 8,
-      "f": 1,
-      "r": 8
+      "h": 11,
+      "f": 4,
+      "r": 6
     },
     "knob-music": {
       "w": 11,
@@ -372,98 +375,104 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
     },
     "knob-volume": {
       "w": 9,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "lace-6x3": {
-      "w": 6,
-      "h": 3,
+      "h": 9,
       "f": 1,
       "r": 8
     },
     "mascot-compact-back": {
-      "w": 70,
-      "h": 28,
+      "w": 84,
+      "h": 32,
       "f": 1,
       "r": 8
     },
     "mascot-compact-body": {
-      "w": 70,
-      "h": 28,
+      "w": 84,
+      "h": 32,
       "f": 24,
-      "r": 12
+      "r": 8
     },
     "mascot-compact-ears": {
-      "w": 70,
-      "h": 28,
-      "f": 52,
+      "w": 84,
+      "h": 32,
+      "f": 72,
       "r": 12
     },
     "mascot-compact-front": {
-      "w": 70,
-      "h": 28,
+      "w": 84,
+      "h": 32,
       "f": 1,
       "r": 8
     },
     "mascot-compact-hearts": {
-      "w": 70,
-      "h": 28,
+      "w": 84,
+      "h": 32,
+      "f": 48,
+      "r": 12
+    },
+    "mascot-compact-scene": {
+      "w": 84,
+      "h": 32,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-sparks": {
+      "w": 84,
+      "h": 32,
       "f": 36,
       "r": 12
     },
-    "mascot-compact-sparks": {
-      "w": 70,
-      "h": 28,
-      "f": 24,
-      "r": 12
-    },
     "mascot-compact-tail": {
-      "w": 70,
-      "h": 28,
-      "f": 47,
+      "w": 84,
+      "h": 32,
+      "f": 60,
       "r": 12
     },
     "mascot-full-back": {
-      "w": 70,
-      "h": 50,
+      "w": 84,
+      "h": 56,
       "f": 1,
       "r": 8
     },
     "mascot-full-body": {
-      "w": 70,
-      "h": 50,
+      "w": 84,
+      "h": 56,
       "f": 24,
-      "r": 12
+      "r": 8
     },
     "mascot-full-ears": {
-      "w": 70,
-      "h": 50,
-      "f": 52,
+      "w": 84,
+      "h": 56,
+      "f": 72,
       "r": 12
     },
     "mascot-full-front": {
-      "w": 70,
-      "h": 50,
+      "w": 84,
+      "h": 56,
       "f": 1,
       "r": 8
     },
     "mascot-full-hearts": {
-      "w": 70,
-      "h": 50,
+      "w": 84,
+      "h": 56,
+      "f": 48,
+      "r": 12
+    },
+    "mascot-full-scene": {
+      "w": 84,
+      "h": 56,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-full-sparks": {
+      "w": 84,
+      "h": 56,
       "f": 36,
       "r": 12
     },
-    "mascot-full-sparks": {
-      "w": 70,
-      "h": 50,
-      "f": 24,
-      "r": 12
-    },
     "mascot-full-tail": {
-      "w": 70,
-      "h": 50,
-      "f": 47,
+      "w": 84,
+      "h": 56,
+      "f": 60,
       "r": 12
     },
     "nav-heart": {
@@ -472,27 +481,21 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "f": 1,
       "r": 8
     },
-    "nav-heart-on": {
-      "w": 5,
-      "h": 5,
+    "switch-knob": {
+      "w": 8,
+      "h": 8,
       "f": 1,
       "r": 8
     },
-    "panel": {
-      "w": 12,
-      "h": 12,
+    "switch-off": {
+      "w": 20,
+      "h": 10,
       "f": 1,
       "r": 8
     },
-    "star-9": {
-      "w": 9,
-      "h": 9,
-      "f": 1,
-      "r": 8
-    },
-    "star-9-drag": {
-      "w": 9,
-      "h": 9,
+    "switch-on": {
+      "w": 20,
+      "h": 10,
       "f": 1,
       "r": 8
     },
@@ -503,22 +506,10 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "r": 8
     },
     "title-heart": {
-      "w": 64,
+      "w": 120,
       "h": 22,
       "f": 24,
       "r": 12
-    },
-    "title-heart-s": {
-      "w": 9,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "track": {
-      "w": 2,
-      "h": 6,
-      "f": 1,
-      "r": 8
     },
     "twinkle-5": {
       "w": 5,
@@ -530,18 +521,6 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "w": 7,
       "h": 7,
       "f": 8,
-      "r": 8
-    },
-    "win-btn-hover": {
-      "w": 13,
-      "h": 13,
-      "f": 1,
-      "r": 8
-    },
-    "win-btn-normal": {
-      "w": 13,
-      "h": 13,
-      "f": 1,
       "r": 8
     },
     "win-icon-close": {
@@ -566,61 +545,49 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "w": 7,
       "h": 7,
       "f": 1,
-      "r": 8
-    },
-    "wing": {
-      "w": 14,
-      "h": 14,
-      "f": 4,
       "r": 8
     }
   },
   "midnight": {
     "bar-fill": {
-      "w": 9,
-      "h": 7,
+      "w": 7,
+      "h": 5,
       "f": 1,
       "r": 8
     },
     "bar-track": {
-      "w": 9,
-      "h": 7,
+      "w": 7,
+      "h": 5,
       "f": 1,
       "r": 8
     },
-    "bow-20x7": {
-      "w": 20,
-      "h": 7,
+    "bg-tile": {
+      "w": 48,
+      "h": 48,
       "f": 1,
       "r": 8
     },
-    "bow-40x16": {
-      "w": 40,
+    "btn-ghost": {
+      "w": 14,
+      "h": 14,
+      "f": 1,
+      "r": 8
+    },
+    "btn-round": {
+      "w": 16,
       "h": 16,
       "f": 1,
       "r": 8
     },
-    "button-disabled": {
-      "w": 8,
-      "h": 8,
+    "btn-round-hover": {
+      "w": 16,
+      "h": 16,
       "f": 1,
       "r": 8
     },
-    "button-hover": {
-      "w": 8,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "button-normal": {
-      "w": 8,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "button-pressed": {
-      "w": 8,
-      "h": 8,
+    "btn-round-lg": {
+      "w": 18,
+      "h": 18,
       "f": 1,
       "r": 8
     },
@@ -639,83 +606,59 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
     "cover-shine": {
       "w": 30,
       "h": 30,
-      "f": 12,
+      "f": 16,
       "r": 12
-    },
-    "ctl-disabled": {
-      "w": 12,
-      "h": 12,
-      "f": 1,
-      "r": 8
-    },
-    "ctl-hover": {
-      "w": 12,
-      "h": 12,
-      "f": 1,
-      "r": 8
-    },
-    "ctl-normal": {
-      "w": 12,
-      "h": 12,
-      "f": 1,
-      "r": 8
-    },
-    "ctl-pressed": {
-      "w": 12,
-      "h": 12,
-      "f": 1,
-      "r": 8
-    },
-    "dash-4x1": {
-      "w": 4,
-      "h": 1,
-      "f": 1,
-      "r": 8
     },
     "deco-heart": {
       "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "frame-btn": {
+      "w": 8,
       "h": 8,
       "f": 1,
       "r": 8
     },
-    "deco-star": {
-      "w": 11,
-      "h": 11,
+    "frame-btn-hover": {
+      "w": 8,
+      "h": 8,
       "f": 1,
       "r": 8
     },
-    "fill": {
-      "w": 2,
-      "h": 6,
+    "frame-btn-on": {
+      "w": 8,
+      "h": 8,
       "f": 1,
       "r": 8
     },
-    "glint-7": {
-      "w": 7,
-      "h": 7,
-      "f": 21,
+    "frame-card": {
+      "w": 10,
+      "h": 10,
+      "f": 1,
       "r": 8
     },
-    "heart-16": {
-      "w": 16,
-      "h": 16,
+    "frame-input": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-input-focus": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-panel": {
+      "w": 12,
+      "h": 12,
       "f": 1,
       "r": 8
     },
     "heart-8": {
       "w": 8,
-      "h": 7,
-      "f": 1,
-      "r": 8
-    },
-    "heart-beat": {
-      "w": 16,
-      "h": 14,
-      "f": 8,
-      "r": 8
-    },
-    "heart-wings-24x7": {
-      "w": 24,
       "h": 7,
       "f": 1,
       "r": 8
@@ -751,12 +694,6 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "r": 8
     },
     "icon-lyrics": {
-      "w": 7,
-      "h": 7,
-      "f": 1,
-      "r": 8
-    },
-    "icon-lyrics-on": {
       "w": 7,
       "h": 7,
       "f": 1,
@@ -816,6 +753,12 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "f": 1,
       "r": 8
     },
+    "icon-search": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
     "icon-shuffle": {
       "w": 7,
       "h": 7,
@@ -841,40 +784,28 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "r": 8
     },
     "icon-vol-high": {
-      "w": 7,
+      "w": 9,
       "h": 7,
       "f": 1,
       "r": 8
     },
     "icon-vol-low": {
-      "w": 7,
+      "w": 9,
       "h": 7,
       "f": 1,
       "r": 8
     },
     "icon-vol-mute": {
-      "w": 7,
+      "w": 9,
       "h": 7,
-      "f": 1,
-      "r": 8
-    },
-    "input-focus": {
-      "w": 8,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "input-normal": {
-      "w": 8,
-      "h": 8,
       "f": 1,
       "r": 8
     },
     "knob-download": {
       "w": 9,
-      "h": 8,
-      "f": 1,
-      "r": 8
+      "h": 11,
+      "f": 4,
+      "r": 6
     },
     "knob-music": {
       "w": 11,
@@ -896,98 +827,104 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
     },
     "knob-volume": {
       "w": 9,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "lace-6x3": {
-      "w": 6,
-      "h": 3,
+      "h": 9,
       "f": 1,
       "r": 8
     },
     "mascot-compact-back": {
-      "w": 70,
-      "h": 28,
+      "w": 84,
+      "h": 36,
       "f": 1,
       "r": 8
     },
     "mascot-compact-body": {
-      "w": 70,
-      "h": 28,
+      "w": 84,
+      "h": 36,
       "f": 24,
-      "r": 12
+      "r": 8
     },
     "mascot-compact-ears": {
-      "w": 70,
-      "h": 28,
-      "f": 48,
+      "w": 84,
+      "h": 36,
+      "f": 72,
       "r": 12
     },
     "mascot-compact-front": {
-      "w": 70,
-      "h": 28,
+      "w": 84,
+      "h": 36,
       "f": 1,
       "r": 8
     },
     "mascot-compact-hearts": {
-      "w": 70,
-      "h": 28,
-      "f": 36,
-      "r": 12
-    },
-    "mascot-compact-sparks": {
-      "w": 70,
-      "h": 28,
-      "f": 24,
-      "r": 12
-    },
-    "mascot-compact-tail": {
-      "w": 70,
-      "h": 28,
+      "w": 84,
+      "h": 36,
       "f": 48,
       "r": 12
     },
+    "mascot-compact-scene": {
+      "w": 84,
+      "h": 36,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-sparks": {
+      "w": 84,
+      "h": 36,
+      "f": 36,
+      "r": 12
+    },
+    "mascot-compact-tail": {
+      "w": 84,
+      "h": 36,
+      "f": 60,
+      "r": 12
+    },
     "mascot-full-back": {
-      "w": 70,
-      "h": 50,
+      "w": 84,
+      "h": 56,
       "f": 1,
       "r": 8
     },
     "mascot-full-body": {
-      "w": 70,
-      "h": 50,
+      "w": 84,
+      "h": 56,
       "f": 24,
-      "r": 12
+      "r": 8
     },
     "mascot-full-ears": {
-      "w": 70,
-      "h": 50,
-      "f": 48,
+      "w": 84,
+      "h": 56,
+      "f": 72,
       "r": 12
     },
     "mascot-full-front": {
-      "w": 70,
-      "h": 50,
+      "w": 84,
+      "h": 56,
       "f": 1,
       "r": 8
     },
     "mascot-full-hearts": {
-      "w": 70,
-      "h": 50,
+      "w": 84,
+      "h": 56,
+      "f": 48,
+      "r": 12
+    },
+    "mascot-full-scene": {
+      "w": 84,
+      "h": 56,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-full-sparks": {
+      "w": 84,
+      "h": 56,
       "f": 36,
       "r": 12
     },
-    "mascot-full-sparks": {
-      "w": 70,
-      "h": 50,
-      "f": 24,
-      "r": 12
-    },
     "mascot-full-tail": {
-      "w": 70,
-      "h": 50,
-      "f": 48,
+      "w": 84,
+      "h": 56,
+      "f": 60,
       "r": 12
     },
     "nav-heart": {
@@ -996,27 +933,21 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "f": 1,
       "r": 8
     },
-    "nav-heart-on": {
-      "w": 5,
-      "h": 5,
+    "switch-knob": {
+      "w": 8,
+      "h": 8,
       "f": 1,
       "r": 8
     },
-    "panel": {
-      "w": 12,
-      "h": 12,
+    "switch-off": {
+      "w": 20,
+      "h": 10,
       "f": 1,
       "r": 8
     },
-    "star-9": {
-      "w": 9,
-      "h": 9,
-      "f": 1,
-      "r": 8
-    },
-    "star-9-drag": {
-      "w": 9,
-      "h": 9,
+    "switch-on": {
+      "w": 20,
+      "h": 10,
       "f": 1,
       "r": 8
     },
@@ -1027,22 +958,10 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "r": 8
     },
     "title-heart": {
-      "w": 64,
+      "w": 120,
       "h": 22,
-      "f": 48,
+      "f": 24,
       "r": 12
-    },
-    "title-heart-s": {
-      "w": 9,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "track": {
-      "w": 2,
-      "h": 6,
-      "f": 1,
-      "r": 8
     },
     "twinkle-5": {
       "w": 5,
@@ -1054,18 +973,6 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "w": 7,
       "h": 7,
       "f": 8,
-      "r": 8
-    },
-    "win-btn-hover": {
-      "w": 13,
-      "h": 13,
-      "f": 1,
-      "r": 8
-    },
-    "win-btn-normal": {
-      "w": 13,
-      "h": 13,
-      "f": 1,
       "r": 8
     },
     "win-icon-close": {
@@ -1090,61 +997,49 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "w": 7,
       "h": 7,
       "f": 1,
-      "r": 8
-    },
-    "wing": {
-      "w": 14,
-      "h": 14,
-      "f": 4,
       "r": 8
     }
   },
   "lavender": {
     "bar-fill": {
-      "w": 9,
-      "h": 7,
+      "w": 7,
+      "h": 5,
       "f": 1,
       "r": 8
     },
     "bar-track": {
-      "w": 9,
-      "h": 7,
+      "w": 7,
+      "h": 5,
       "f": 1,
       "r": 8
     },
-    "bow-20x7": {
-      "w": 20,
-      "h": 7,
+    "bg-tile": {
+      "w": 48,
+      "h": 48,
       "f": 1,
       "r": 8
     },
-    "bow-40x16": {
-      "w": 40,
+    "btn-ghost": {
+      "w": 14,
+      "h": 14,
+      "f": 1,
+      "r": 8
+    },
+    "btn-round": {
+      "w": 16,
       "h": 16,
       "f": 1,
       "r": 8
     },
-    "button-disabled": {
-      "w": 8,
-      "h": 8,
+    "btn-round-hover": {
+      "w": 16,
+      "h": 16,
       "f": 1,
       "r": 8
     },
-    "button-hover": {
-      "w": 8,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "button-normal": {
-      "w": 8,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "button-pressed": {
-      "w": 8,
-      "h": 8,
+    "btn-round-lg": {
+      "w": 18,
+      "h": 18,
       "f": 1,
       "r": 8
     },
@@ -1163,83 +1058,59 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
     "cover-shine": {
       "w": 30,
       "h": 30,
-      "f": 48,
+      "f": 16,
       "r": 12
-    },
-    "ctl-disabled": {
-      "w": 12,
-      "h": 12,
-      "f": 1,
-      "r": 8
-    },
-    "ctl-hover": {
-      "w": 12,
-      "h": 12,
-      "f": 1,
-      "r": 8
-    },
-    "ctl-normal": {
-      "w": 12,
-      "h": 12,
-      "f": 1,
-      "r": 8
-    },
-    "ctl-pressed": {
-      "w": 12,
-      "h": 12,
-      "f": 1,
-      "r": 8
-    },
-    "dash-4x1": {
-      "w": 4,
-      "h": 1,
-      "f": 1,
-      "r": 8
     },
     "deco-heart": {
       "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "frame-btn": {
+      "w": 8,
       "h": 8,
       "f": 1,
       "r": 8
     },
-    "deco-star": {
-      "w": 11,
-      "h": 11,
+    "frame-btn-hover": {
+      "w": 8,
+      "h": 8,
       "f": 1,
       "r": 8
     },
-    "fill": {
-      "w": 2,
-      "h": 6,
+    "frame-btn-on": {
+      "w": 8,
+      "h": 8,
       "f": 1,
       "r": 8
     },
-    "glint-7": {
-      "w": 7,
-      "h": 7,
-      "f": 21,
+    "frame-card": {
+      "w": 10,
+      "h": 10,
+      "f": 1,
       "r": 8
     },
-    "heart-16": {
-      "w": 16,
-      "h": 16,
+    "frame-input": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-input-focus": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-panel": {
+      "w": 12,
+      "h": 12,
       "f": 1,
       "r": 8
     },
     "heart-8": {
       "w": 8,
-      "h": 7,
-      "f": 1,
-      "r": 8
-    },
-    "heart-beat": {
-      "w": 16,
-      "h": 14,
-      "f": 8,
-      "r": 8
-    },
-    "heart-wings-24x7": {
-      "w": 24,
       "h": 7,
       "f": 1,
       "r": 8
@@ -1275,12 +1146,6 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "r": 8
     },
     "icon-lyrics": {
-      "w": 7,
-      "h": 7,
-      "f": 1,
-      "r": 8
-    },
-    "icon-lyrics-on": {
       "w": 7,
       "h": 7,
       "f": 1,
@@ -1340,6 +1205,12 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "f": 1,
       "r": 8
     },
+    "icon-search": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
     "icon-shuffle": {
       "w": 7,
       "h": 7,
@@ -1365,40 +1236,28 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "r": 8
     },
     "icon-vol-high": {
-      "w": 7,
+      "w": 9,
       "h": 7,
       "f": 1,
       "r": 8
     },
     "icon-vol-low": {
-      "w": 7,
+      "w": 9,
       "h": 7,
       "f": 1,
       "r": 8
     },
     "icon-vol-mute": {
-      "w": 7,
+      "w": 9,
       "h": 7,
-      "f": 1,
-      "r": 8
-    },
-    "input-focus": {
-      "w": 8,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "input-normal": {
-      "w": 8,
-      "h": 8,
       "f": 1,
       "r": 8
     },
     "knob-download": {
       "w": 9,
-      "h": 8,
-      "f": 1,
-      "r": 8
+      "h": 11,
+      "f": 4,
+      "r": 6
     },
     "knob-music": {
       "w": 11,
@@ -1420,98 +1279,104 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
     },
     "knob-volume": {
       "w": 9,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "lace-6x3": {
-      "w": 6,
-      "h": 3,
+      "h": 9,
       "f": 1,
       "r": 8
     },
     "mascot-compact-back": {
-      "w": 70,
-      "h": 28,
+      "w": 84,
+      "h": 36,
       "f": 1,
       "r": 8
     },
     "mascot-compact-body": {
-      "w": 70,
-      "h": 28,
+      "w": 84,
+      "h": 36,
       "f": 24,
-      "r": 12
+      "r": 8
     },
     "mascot-compact-ears": {
-      "w": 70,
-      "h": 28,
-      "f": 48,
+      "w": 84,
+      "h": 36,
+      "f": 72,
       "r": 12
     },
     "mascot-compact-front": {
-      "w": 70,
-      "h": 28,
+      "w": 84,
+      "h": 36,
       "f": 1,
       "r": 8
     },
     "mascot-compact-hearts": {
-      "w": 70,
-      "h": 28,
-      "f": 36,
-      "r": 12
-    },
-    "mascot-compact-sparks": {
-      "w": 70,
-      "h": 28,
-      "f": 24,
-      "r": 12
-    },
-    "mascot-compact-tail": {
-      "w": 70,
-      "h": 28,
+      "w": 84,
+      "h": 36,
       "f": 48,
       "r": 12
     },
+    "mascot-compact-scene": {
+      "w": 84,
+      "h": 36,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-sparks": {
+      "w": 84,
+      "h": 36,
+      "f": 36,
+      "r": 12
+    },
+    "mascot-compact-tail": {
+      "w": 84,
+      "h": 36,
+      "f": 60,
+      "r": 12
+    },
     "mascot-full-back": {
-      "w": 70,
-      "h": 50,
+      "w": 84,
+      "h": 56,
       "f": 1,
       "r": 8
     },
     "mascot-full-body": {
-      "w": 70,
-      "h": 50,
+      "w": 84,
+      "h": 56,
       "f": 24,
-      "r": 12
+      "r": 8
     },
     "mascot-full-ears": {
-      "w": 70,
-      "h": 50,
-      "f": 48,
+      "w": 84,
+      "h": 56,
+      "f": 72,
       "r": 12
     },
     "mascot-full-front": {
-      "w": 70,
-      "h": 50,
+      "w": 84,
+      "h": 56,
       "f": 1,
       "r": 8
     },
     "mascot-full-hearts": {
-      "w": 70,
-      "h": 50,
+      "w": 84,
+      "h": 56,
+      "f": 48,
+      "r": 12
+    },
+    "mascot-full-scene": {
+      "w": 84,
+      "h": 56,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-full-sparks": {
+      "w": 84,
+      "h": 56,
       "f": 36,
       "r": 12
     },
-    "mascot-full-sparks": {
-      "w": 70,
-      "h": 50,
-      "f": 24,
-      "r": 12
-    },
     "mascot-full-tail": {
-      "w": 70,
-      "h": 50,
-      "f": 48,
+      "w": 84,
+      "h": 56,
+      "f": 60,
       "r": 12
     },
     "nav-heart": {
@@ -1520,27 +1385,21 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "f": 1,
       "r": 8
     },
-    "nav-heart-on": {
-      "w": 5,
-      "h": 5,
+    "switch-knob": {
+      "w": 8,
+      "h": 8,
       "f": 1,
       "r": 8
     },
-    "panel": {
-      "w": 12,
-      "h": 12,
+    "switch-off": {
+      "w": 20,
+      "h": 10,
       "f": 1,
       "r": 8
     },
-    "star-9": {
-      "w": 9,
-      "h": 9,
-      "f": 1,
-      "r": 8
-    },
-    "star-9-drag": {
-      "w": 9,
-      "h": 9,
+    "switch-on": {
+      "w": 20,
+      "h": 10,
       "f": 1,
       "r": 8
     },
@@ -1551,22 +1410,10 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "r": 8
     },
     "title-heart": {
-      "w": 96,
+      "w": 120,
       "h": 22,
-      "f": 48,
+      "f": 24,
       "r": 12
-    },
-    "title-heart-s": {
-      "w": 9,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "track": {
-      "w": 2,
-      "h": 6,
-      "f": 1,
-      "r": 8
     },
     "twinkle-5": {
       "w": 5,
@@ -1578,18 +1425,6 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "w": 7,
       "h": 7,
       "f": 8,
-      "r": 8
-    },
-    "win-btn-hover": {
-      "w": 13,
-      "h": 13,
-      "f": 1,
-      "r": 8
-    },
-    "win-btn-normal": {
-      "w": 13,
-      "h": 13,
-      "f": 1,
       "r": 8
     },
     "win-icon-close": {
@@ -1614,61 +1449,49 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "w": 7,
       "h": 7,
       "f": 1,
-      "r": 8
-    },
-    "wing": {
-      "w": 14,
-      "h": 14,
-      "f": 4,
       "r": 8
     }
   },
   "mint": {
     "bar-fill": {
-      "w": 9,
-      "h": 7,
+      "w": 7,
+      "h": 5,
       "f": 1,
       "r": 8
     },
     "bar-track": {
-      "w": 9,
-      "h": 7,
+      "w": 7,
+      "h": 5,
       "f": 1,
       "r": 8
     },
-    "bow-20x7": {
-      "w": 20,
-      "h": 7,
+    "bg-tile": {
+      "w": 48,
+      "h": 48,
       "f": 1,
       "r": 8
     },
-    "bow-40x16": {
-      "w": 40,
+    "btn-ghost": {
+      "w": 14,
+      "h": 14,
+      "f": 1,
+      "r": 8
+    },
+    "btn-round": {
+      "w": 16,
       "h": 16,
       "f": 1,
       "r": 8
     },
-    "button-disabled": {
-      "w": 8,
-      "h": 8,
+    "btn-round-hover": {
+      "w": 16,
+      "h": 16,
       "f": 1,
       "r": 8
     },
-    "button-hover": {
-      "w": 8,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "button-normal": {
-      "w": 8,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "button-pressed": {
-      "w": 8,
-      "h": 8,
+    "btn-round-lg": {
+      "w": 18,
+      "h": 18,
       "f": 1,
       "r": 8
     },
@@ -1687,83 +1510,59 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
     "cover-shine": {
       "w": 30,
       "h": 30,
-      "f": 48,
+      "f": 16,
       "r": 12
-    },
-    "ctl-disabled": {
-      "w": 12,
-      "h": 12,
-      "f": 1,
-      "r": 8
-    },
-    "ctl-hover": {
-      "w": 12,
-      "h": 12,
-      "f": 1,
-      "r": 8
-    },
-    "ctl-normal": {
-      "w": 12,
-      "h": 12,
-      "f": 1,
-      "r": 8
-    },
-    "ctl-pressed": {
-      "w": 12,
-      "h": 12,
-      "f": 1,
-      "r": 8
-    },
-    "dash-4x1": {
-      "w": 4,
-      "h": 1,
-      "f": 1,
-      "r": 8
     },
     "deco-heart": {
       "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "frame-btn": {
+      "w": 8,
       "h": 8,
       "f": 1,
       "r": 8
     },
-    "deco-star": {
-      "w": 11,
-      "h": 11,
+    "frame-btn-hover": {
+      "w": 8,
+      "h": 8,
       "f": 1,
       "r": 8
     },
-    "fill": {
-      "w": 2,
-      "h": 6,
+    "frame-btn-on": {
+      "w": 8,
+      "h": 8,
       "f": 1,
       "r": 8
     },
-    "glint-7": {
-      "w": 7,
-      "h": 7,
-      "f": 21,
+    "frame-card": {
+      "w": 10,
+      "h": 10,
+      "f": 1,
       "r": 8
     },
-    "heart-16": {
-      "w": 16,
-      "h": 16,
+    "frame-input": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-input-focus": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-panel": {
+      "w": 12,
+      "h": 12,
       "f": 1,
       "r": 8
     },
     "heart-8": {
       "w": 8,
-      "h": 7,
-      "f": 1,
-      "r": 8
-    },
-    "heart-beat": {
-      "w": 16,
-      "h": 14,
-      "f": 8,
-      "r": 8
-    },
-    "heart-wings-24x7": {
-      "w": 24,
       "h": 7,
       "f": 1,
       "r": 8
@@ -1799,12 +1598,6 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "r": 8
     },
     "icon-lyrics": {
-      "w": 7,
-      "h": 7,
-      "f": 1,
-      "r": 8
-    },
-    "icon-lyrics-on": {
       "w": 7,
       "h": 7,
       "f": 1,
@@ -1864,6 +1657,12 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "f": 1,
       "r": 8
     },
+    "icon-search": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
     "icon-shuffle": {
       "w": 7,
       "h": 7,
@@ -1889,40 +1688,28 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "r": 8
     },
     "icon-vol-high": {
-      "w": 7,
+      "w": 9,
       "h": 7,
       "f": 1,
       "r": 8
     },
     "icon-vol-low": {
-      "w": 7,
+      "w": 9,
       "h": 7,
       "f": 1,
       "r": 8
     },
     "icon-vol-mute": {
-      "w": 7,
+      "w": 9,
       "h": 7,
-      "f": 1,
-      "r": 8
-    },
-    "input-focus": {
-      "w": 8,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "input-normal": {
-      "w": 8,
-      "h": 8,
       "f": 1,
       "r": 8
     },
     "knob-download": {
       "w": 9,
-      "h": 8,
-      "f": 29,
-      "r": 12
+      "h": 11,
+      "f": 4,
+      "r": 6
     },
     "knob-music": {
       "w": 11,
@@ -1944,98 +1731,104 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
     },
     "knob-volume": {
       "w": 9,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "lace-6x3": {
-      "w": 6,
-      "h": 3,
+      "h": 9,
       "f": 1,
       "r": 8
     },
     "mascot-compact-back": {
-      "w": 70,
-      "h": 28,
+      "w": 84,
+      "h": 36,
       "f": 1,
       "r": 8
     },
     "mascot-compact-body": {
-      "w": 70,
-      "h": 28,
+      "w": 84,
+      "h": 36,
       "f": 24,
-      "r": 12
+      "r": 8
     },
     "mascot-compact-ears": {
-      "w": 70,
-      "h": 28,
-      "f": 48,
+      "w": 84,
+      "h": 36,
+      "f": 72,
       "r": 12
     },
     "mascot-compact-front": {
-      "w": 70,
-      "h": 28,
+      "w": 84,
+      "h": 36,
       "f": 1,
       "r": 8
     },
     "mascot-compact-hearts": {
-      "w": 70,
-      "h": 28,
-      "f": 36,
-      "r": 12
-    },
-    "mascot-compact-sparks": {
-      "w": 70,
-      "h": 28,
-      "f": 24,
-      "r": 12
-    },
-    "mascot-compact-tail": {
-      "w": 70,
-      "h": 28,
+      "w": 84,
+      "h": 36,
       "f": 48,
       "r": 12
     },
+    "mascot-compact-scene": {
+      "w": 84,
+      "h": 36,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-sparks": {
+      "w": 84,
+      "h": 36,
+      "f": 36,
+      "r": 12
+    },
+    "mascot-compact-tail": {
+      "w": 84,
+      "h": 36,
+      "f": 60,
+      "r": 12
+    },
     "mascot-full-back": {
-      "w": 70,
-      "h": 50,
+      "w": 84,
+      "h": 56,
       "f": 1,
       "r": 8
     },
     "mascot-full-body": {
-      "w": 70,
-      "h": 50,
+      "w": 84,
+      "h": 56,
       "f": 24,
-      "r": 12
+      "r": 8
     },
     "mascot-full-ears": {
-      "w": 70,
-      "h": 50,
-      "f": 48,
+      "w": 84,
+      "h": 56,
+      "f": 72,
       "r": 12
     },
     "mascot-full-front": {
-      "w": 70,
-      "h": 50,
+      "w": 84,
+      "h": 56,
       "f": 1,
       "r": 8
     },
     "mascot-full-hearts": {
-      "w": 70,
-      "h": 50,
+      "w": 84,
+      "h": 56,
+      "f": 48,
+      "r": 12
+    },
+    "mascot-full-scene": {
+      "w": 84,
+      "h": 56,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-full-sparks": {
+      "w": 84,
+      "h": 56,
       "f": 36,
       "r": 12
     },
-    "mascot-full-sparks": {
-      "w": 70,
-      "h": 50,
-      "f": 24,
-      "r": 12
-    },
     "mascot-full-tail": {
-      "w": 70,
-      "h": 50,
-      "f": 48,
+      "w": 84,
+      "h": 56,
+      "f": 60,
       "r": 12
     },
     "nav-heart": {
@@ -2044,27 +1837,21 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "f": 1,
       "r": 8
     },
-    "nav-heart-on": {
-      "w": 5,
-      "h": 5,
+    "switch-knob": {
+      "w": 8,
+      "h": 8,
       "f": 1,
       "r": 8
     },
-    "panel": {
-      "w": 12,
-      "h": 12,
+    "switch-off": {
+      "w": 20,
+      "h": 10,
       "f": 1,
       "r": 8
     },
-    "star-9": {
-      "w": 9,
-      "h": 9,
-      "f": 1,
-      "r": 8
-    },
-    "star-9-drag": {
-      "w": 9,
-      "h": 9,
+    "switch-on": {
+      "w": 20,
+      "h": 10,
       "f": 1,
       "r": 8
     },
@@ -2075,22 +1862,10 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "r": 8
     },
     "title-heart": {
-      "w": 96,
+      "w": 120,
       "h": 22,
-      "f": 48,
+      "f": 24,
       "r": 12
-    },
-    "title-heart-s": {
-      "w": 9,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "track": {
-      "w": 2,
-      "h": 6,
-      "f": 1,
-      "r": 8
     },
     "twinkle-5": {
       "w": 5,
@@ -2102,18 +1877,6 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "w": 7,
       "h": 7,
       "f": 8,
-      "r": 8
-    },
-    "win-btn-hover": {
-      "w": 13,
-      "h": 13,
-      "f": 1,
-      "r": 8
-    },
-    "win-btn-normal": {
-      "w": 13,
-      "h": 13,
-      "f": 1,
       "r": 8
     },
     "win-icon-close": {
@@ -2138,61 +1901,49 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "w": 7,
       "h": 7,
       "f": 1,
-      "r": 8
-    },
-    "wing": {
-      "w": 14,
-      "h": 14,
-      "f": 4,
       "r": 8
     }
   },
   "classic": {
     "bar-fill": {
-      "w": 9,
-      "h": 7,
+      "w": 7,
+      "h": 5,
       "f": 1,
       "r": 8
     },
     "bar-track": {
-      "w": 9,
-      "h": 7,
+      "w": 7,
+      "h": 5,
       "f": 1,
       "r": 8
     },
-    "bow-20x7": {
-      "w": 20,
-      "h": 7,
+    "bg-tile": {
+      "w": 48,
+      "h": 48,
       "f": 1,
       "r": 8
     },
-    "bow-40x16": {
-      "w": 40,
+    "btn-ghost": {
+      "w": 14,
+      "h": 14,
+      "f": 1,
+      "r": 8
+    },
+    "btn-round": {
+      "w": 16,
       "h": 16,
       "f": 1,
       "r": 8
     },
-    "button-disabled": {
-      "w": 8,
-      "h": 8,
+    "btn-round-hover": {
+      "w": 16,
+      "h": 16,
       "f": 1,
       "r": 8
     },
-    "button-hover": {
-      "w": 8,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "button-normal": {
-      "w": 8,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "button-pressed": {
-      "w": 8,
-      "h": 8,
+    "btn-round-lg": {
+      "w": 18,
+      "h": 18,
       "f": 1,
       "r": 8
     },
@@ -2211,83 +1962,59 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
     "cover-shine": {
       "w": 30,
       "h": 30,
-      "f": 48,
+      "f": 16,
       "r": 12
-    },
-    "ctl-disabled": {
-      "w": 12,
-      "h": 12,
-      "f": 1,
-      "r": 8
-    },
-    "ctl-hover": {
-      "w": 12,
-      "h": 12,
-      "f": 1,
-      "r": 8
-    },
-    "ctl-normal": {
-      "w": 12,
-      "h": 12,
-      "f": 1,
-      "r": 8
-    },
-    "ctl-pressed": {
-      "w": 12,
-      "h": 12,
-      "f": 1,
-      "r": 8
-    },
-    "dash-4x1": {
-      "w": 4,
-      "h": 1,
-      "f": 1,
-      "r": 8
     },
     "deco-heart": {
       "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "frame-btn": {
+      "w": 8,
       "h": 8,
       "f": 1,
       "r": 8
     },
-    "deco-star": {
-      "w": 11,
-      "h": 11,
+    "frame-btn-hover": {
+      "w": 8,
+      "h": 8,
       "f": 1,
       "r": 8
     },
-    "fill": {
-      "w": 2,
-      "h": 6,
+    "frame-btn-on": {
+      "w": 8,
+      "h": 8,
       "f": 1,
       "r": 8
     },
-    "glint-7": {
-      "w": 7,
-      "h": 7,
-      "f": 21,
+    "frame-card": {
+      "w": 10,
+      "h": 10,
+      "f": 1,
       "r": 8
     },
-    "heart-16": {
-      "w": 16,
-      "h": 16,
+    "frame-input": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-input-focus": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-panel": {
+      "w": 12,
+      "h": 12,
       "f": 1,
       "r": 8
     },
     "heart-8": {
       "w": 8,
-      "h": 7,
-      "f": 1,
-      "r": 8
-    },
-    "heart-beat": {
-      "w": 16,
-      "h": 14,
-      "f": 8,
-      "r": 8
-    },
-    "heart-wings-24x7": {
-      "w": 24,
       "h": 7,
       "f": 1,
       "r": 8
@@ -2323,12 +2050,6 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "r": 8
     },
     "icon-lyrics": {
-      "w": 7,
-      "h": 7,
-      "f": 1,
-      "r": 8
-    },
-    "icon-lyrics-on": {
       "w": 7,
       "h": 7,
       "f": 1,
@@ -2388,6 +2109,12 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "f": 1,
       "r": 8
     },
+    "icon-search": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
     "icon-shuffle": {
       "w": 7,
       "h": 7,
@@ -2413,40 +2140,28 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "r": 8
     },
     "icon-vol-high": {
-      "w": 7,
+      "w": 9,
       "h": 7,
       "f": 1,
       "r": 8
     },
     "icon-vol-low": {
-      "w": 7,
+      "w": 9,
       "h": 7,
       "f": 1,
       "r": 8
     },
     "icon-vol-mute": {
-      "w": 7,
+      "w": 9,
       "h": 7,
-      "f": 1,
-      "r": 8
-    },
-    "input-focus": {
-      "w": 8,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "input-normal": {
-      "w": 8,
-      "h": 8,
       "f": 1,
       "r": 8
     },
     "knob-download": {
       "w": 9,
-      "h": 8,
-      "f": 26,
-      "r": 12
+      "h": 11,
+      "f": 4,
+      "r": 6
     },
     "knob-music": {
       "w": 11,
@@ -2468,98 +2183,104 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
     },
     "knob-volume": {
       "w": 9,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "lace-6x3": {
-      "w": 6,
-      "h": 3,
+      "h": 9,
       "f": 1,
       "r": 8
     },
     "mascot-compact-back": {
-      "w": 70,
-      "h": 28,
+      "w": 84,
+      "h": 36,
       "f": 1,
       "r": 8
     },
     "mascot-compact-body": {
-      "w": 70,
-      "h": 28,
+      "w": 84,
+      "h": 36,
       "f": 24,
-      "r": 12
+      "r": 8
     },
     "mascot-compact-ears": {
-      "w": 70,
-      "h": 28,
-      "f": 48,
+      "w": 84,
+      "h": 36,
+      "f": 72,
       "r": 12
     },
     "mascot-compact-front": {
-      "w": 70,
-      "h": 28,
+      "w": 84,
+      "h": 36,
       "f": 1,
       "r": 8
     },
     "mascot-compact-hearts": {
-      "w": 70,
-      "h": 28,
-      "f": 36,
-      "r": 12
-    },
-    "mascot-compact-sparks": {
-      "w": 70,
-      "h": 28,
-      "f": 24,
-      "r": 12
-    },
-    "mascot-compact-tail": {
-      "w": 70,
-      "h": 28,
+      "w": 84,
+      "h": 36,
       "f": 48,
       "r": 12
     },
+    "mascot-compact-scene": {
+      "w": 84,
+      "h": 36,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-sparks": {
+      "w": 84,
+      "h": 36,
+      "f": 36,
+      "r": 12
+    },
+    "mascot-compact-tail": {
+      "w": 84,
+      "h": 36,
+      "f": 60,
+      "r": 12
+    },
     "mascot-full-back": {
-      "w": 70,
-      "h": 50,
+      "w": 84,
+      "h": 56,
       "f": 1,
       "r": 8
     },
     "mascot-full-body": {
-      "w": 70,
-      "h": 50,
+      "w": 84,
+      "h": 56,
       "f": 24,
-      "r": 12
+      "r": 8
     },
     "mascot-full-ears": {
-      "w": 70,
-      "h": 50,
-      "f": 48,
+      "w": 84,
+      "h": 56,
+      "f": 72,
       "r": 12
     },
     "mascot-full-front": {
-      "w": 70,
-      "h": 50,
+      "w": 84,
+      "h": 56,
       "f": 1,
       "r": 8
     },
     "mascot-full-hearts": {
-      "w": 70,
-      "h": 50,
+      "w": 84,
+      "h": 56,
+      "f": 48,
+      "r": 12
+    },
+    "mascot-full-scene": {
+      "w": 84,
+      "h": 56,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-full-sparks": {
+      "w": 84,
+      "h": 56,
       "f": 36,
       "r": 12
     },
-    "mascot-full-sparks": {
-      "w": 70,
-      "h": 50,
-      "f": 24,
-      "r": 12
-    },
     "mascot-full-tail": {
-      "w": 70,
-      "h": 50,
-      "f": 48,
+      "w": 84,
+      "h": 56,
+      "f": 60,
       "r": 12
     },
     "nav-heart": {
@@ -2568,27 +2289,21 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "f": 1,
       "r": 8
     },
-    "nav-heart-on": {
-      "w": 5,
-      "h": 5,
+    "switch-knob": {
+      "w": 8,
+      "h": 8,
       "f": 1,
       "r": 8
     },
-    "panel": {
-      "w": 12,
-      "h": 12,
+    "switch-off": {
+      "w": 20,
+      "h": 10,
       "f": 1,
       "r": 8
     },
-    "star-9": {
-      "w": 9,
-      "h": 9,
-      "f": 1,
-      "r": 8
-    },
-    "star-9-drag": {
-      "w": 9,
-      "h": 9,
+    "switch-on": {
+      "w": 20,
+      "h": 10,
       "f": 1,
       "r": 8
     },
@@ -2599,22 +2314,10 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "r": 8
     },
     "title-heart": {
-      "w": 96,
+      "w": 120,
       "h": 22,
-      "f": 48,
+      "f": 24,
       "r": 12
-    },
-    "title-heart-s": {
-      "w": 9,
-      "h": 8,
-      "f": 1,
-      "r": 8
-    },
-    "track": {
-      "w": 2,
-      "h": 6,
-      "f": 1,
-      "r": 8
     },
     "twinkle-5": {
       "w": 5,
@@ -2626,18 +2329,6 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "w": 7,
       "h": 7,
       "f": 8,
-      "r": 8
-    },
-    "win-btn-hover": {
-      "w": 13,
-      "h": 13,
-      "f": 1,
-      "r": 8
-    },
-    "win-btn-normal": {
-      "w": 13,
-      "h": 13,
-      "f": 1,
       "r": 8
     },
     "win-icon-close": {
@@ -2663,11 +2354,2253 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "h": 7,
       "f": 1,
       "r": 8
+    }
+  },
+  "abyss": {
+    "bar-fill": {
+      "w": 7,
+      "h": 5,
+      "f": 1,
+      "r": 8
     },
-    "wing": {
+    "bar-track": {
+      "w": 7,
+      "h": 5,
+      "f": 1,
+      "r": 8
+    },
+    "bg-tile": {
+      "w": 48,
+      "h": 48,
+      "f": 1,
+      "r": 8
+    },
+    "btn-ghost": {
       "w": 14,
       "h": 14,
+      "f": 1,
+      "r": 8
+    },
+    "btn-round": {
+      "w": 16,
+      "h": 16,
+      "f": 1,
+      "r": 8
+    },
+    "btn-round-hover": {
+      "w": 16,
+      "h": 16,
+      "f": 1,
+      "r": 8
+    },
+    "btn-round-lg": {
+      "w": 18,
+      "h": 18,
+      "f": 1,
+      "r": 8
+    },
+    "corner-7": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "cover-ph-30": {
+      "w": 30,
+      "h": 30,
+      "f": 1,
+      "r": 8
+    },
+    "cover-shine": {
+      "w": 30,
+      "h": 30,
+      "f": 16,
+      "r": 12
+    },
+    "deco-heart": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "frame-btn": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-btn-hover": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-btn-on": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-card": {
+      "w": 10,
+      "h": 10,
+      "f": 1,
+      "r": 8
+    },
+    "frame-input": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-input-focus": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-panel": {
+      "w": 12,
+      "h": 12,
+      "f": 1,
+      "r": 8
+    },
+    "heart-8": {
+      "w": 8,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-back": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-down": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-download": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-link": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-list": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-lyrics": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-next": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-note": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-pause": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-play": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-prev": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-queue": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-remove": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-repeat": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-repeat-one": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-search": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-shuffle": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-sliders": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-star": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-up": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-vol-high": {
+      "w": 9,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-vol-low": {
+      "w": 9,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-vol-mute": {
+      "w": 9,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "knob-download": {
+      "w": 9,
+      "h": 11,
       "f": 4,
+      "r": 6
+    },
+    "knob-music": {
+      "w": 11,
+      "h": 11,
+      "f": 1,
+      "r": 8
+    },
+    "knob-music-beat": {
+      "w": 11,
+      "h": 11,
+      "f": 12,
+      "r": 12
+    },
+    "knob-music-drag": {
+      "w": 11,
+      "h": 11,
+      "f": 1,
+      "r": 8
+    },
+    "knob-volume": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-back": {
+      "w": 84,
+      "h": 36,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-body": {
+      "w": 84,
+      "h": 36,
+      "f": 8,
+      "r": 8
+    },
+    "mascot-compact-ears": {
+      "w": 84,
+      "h": 36,
+      "f": 72,
+      "r": 12
+    },
+    "mascot-compact-front": {
+      "w": 84,
+      "h": 36,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-hearts": {
+      "w": 84,
+      "h": 36,
+      "f": 48,
+      "r": 12
+    },
+    "mascot-compact-scene": {
+      "w": 84,
+      "h": 36,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-sparks": {
+      "w": 84,
+      "h": 36,
+      "f": 36,
+      "r": 12
+    },
+    "mascot-compact-tail": {
+      "w": 84,
+      "h": 36,
+      "f": 60,
+      "r": 12
+    },
+    "mascot-full-back": {
+      "w": 84,
+      "h": 56,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-full-body": {
+      "w": 84,
+      "h": 56,
+      "f": 8,
+      "r": 8
+    },
+    "mascot-full-ears": {
+      "w": 84,
+      "h": 56,
+      "f": 72,
+      "r": 12
+    },
+    "mascot-full-front": {
+      "w": 84,
+      "h": 56,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-full-hearts": {
+      "w": 84,
+      "h": 56,
+      "f": 48,
+      "r": 12
+    },
+    "mascot-full-scene": {
+      "w": 84,
+      "h": 56,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-full-sparks": {
+      "w": 84,
+      "h": 56,
+      "f": 36,
+      "r": 12
+    },
+    "mascot-full-tail": {
+      "w": 84,
+      "h": 56,
+      "f": 60,
+      "r": 12
+    },
+    "nav-heart": {
+      "w": 5,
+      "h": 5,
+      "f": 1,
+      "r": 8
+    },
+    "switch-knob": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "switch-off": {
+      "w": 20,
+      "h": 10,
+      "f": 1,
+      "r": 8
+    },
+    "switch-on": {
+      "w": 20,
+      "h": 10,
+      "f": 1,
+      "r": 8
+    },
+    "title-clouds": {
+      "w": 128,
+      "h": 12,
+      "f": 1,
+      "r": 8
+    },
+    "title-heart": {
+      "w": 120,
+      "h": 22,
+      "f": 24,
+      "r": 12
+    },
+    "twinkle-5": {
+      "w": 5,
+      "h": 5,
+      "f": 5,
+      "r": 8
+    },
+    "twinkle-7": {
+      "w": 7,
+      "h": 7,
+      "f": 8,
+      "r": 8
+    },
+    "win-icon-close": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "win-icon-max": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "win-icon-min": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "win-icon-mini": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    }
+  },
+  "dragon": {
+    "bar-fill": {
+      "w": 7,
+      "h": 5,
+      "f": 1,
+      "r": 8
+    },
+    "bar-track": {
+      "w": 7,
+      "h": 5,
+      "f": 1,
+      "r": 8
+    },
+    "bg-tile": {
+      "w": 48,
+      "h": 48,
+      "f": 1,
+      "r": 8
+    },
+    "btn-ghost": {
+      "w": 14,
+      "h": 14,
+      "f": 1,
+      "r": 8
+    },
+    "btn-round": {
+      "w": 16,
+      "h": 16,
+      "f": 1,
+      "r": 8
+    },
+    "btn-round-hover": {
+      "w": 16,
+      "h": 16,
+      "f": 1,
+      "r": 8
+    },
+    "btn-round-lg": {
+      "w": 18,
+      "h": 18,
+      "f": 1,
+      "r": 8
+    },
+    "corner-7": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "cover-ph-30": {
+      "w": 30,
+      "h": 30,
+      "f": 1,
+      "r": 8
+    },
+    "cover-shine": {
+      "w": 30,
+      "h": 30,
+      "f": 16,
+      "r": 12
+    },
+    "deco-heart": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "frame-btn": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-btn-hover": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-btn-on": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-card": {
+      "w": 10,
+      "h": 10,
+      "f": 1,
+      "r": 8
+    },
+    "frame-input": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-input-focus": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-panel": {
+      "w": 12,
+      "h": 12,
+      "f": 1,
+      "r": 8
+    },
+    "heart-8": {
+      "w": 8,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-back": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-down": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-download": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-link": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-list": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-lyrics": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-next": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-note": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-pause": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-play": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-prev": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-queue": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-remove": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-repeat": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-repeat-one": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-search": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-shuffle": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-sliders": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-star": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-up": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-vol-high": {
+      "w": 9,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-vol-low": {
+      "w": 9,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-vol-mute": {
+      "w": 9,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "knob-download": {
+      "w": 9,
+      "h": 11,
+      "f": 4,
+      "r": 6
+    },
+    "knob-music": {
+      "w": 11,
+      "h": 11,
+      "f": 1,
+      "r": 8
+    },
+    "knob-music-beat": {
+      "w": 11,
+      "h": 11,
+      "f": 12,
+      "r": 12
+    },
+    "knob-music-drag": {
+      "w": 11,
+      "h": 11,
+      "f": 1,
+      "r": 8
+    },
+    "knob-volume": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-back": {
+      "w": 84,
+      "h": 36,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-body": {
+      "w": 84,
+      "h": 36,
+      "f": 16,
+      "r": 8
+    },
+    "mascot-compact-ears": {
+      "w": 84,
+      "h": 36,
+      "f": 72,
+      "r": 12
+    },
+    "mascot-compact-front": {
+      "w": 84,
+      "h": 36,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-hearts": {
+      "w": 84,
+      "h": 36,
+      "f": 48,
+      "r": 12
+    },
+    "mascot-compact-scene": {
+      "w": 84,
+      "h": 36,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-sparks": {
+      "w": 84,
+      "h": 36,
+      "f": 36,
+      "r": 12
+    },
+    "mascot-compact-tail": {
+      "w": 84,
+      "h": 36,
+      "f": 60,
+      "r": 12
+    },
+    "mascot-full-back": {
+      "w": 84,
+      "h": 56,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-full-body": {
+      "w": 84,
+      "h": 56,
+      "f": 16,
+      "r": 8
+    },
+    "mascot-full-ears": {
+      "w": 84,
+      "h": 56,
+      "f": 72,
+      "r": 12
+    },
+    "mascot-full-front": {
+      "w": 84,
+      "h": 56,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-full-hearts": {
+      "w": 84,
+      "h": 56,
+      "f": 48,
+      "r": 12
+    },
+    "mascot-full-scene": {
+      "w": 84,
+      "h": 56,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-full-sparks": {
+      "w": 84,
+      "h": 56,
+      "f": 36,
+      "r": 12
+    },
+    "mascot-full-tail": {
+      "w": 84,
+      "h": 56,
+      "f": 60,
+      "r": 12
+    },
+    "nav-heart": {
+      "w": 5,
+      "h": 5,
+      "f": 1,
+      "r": 8
+    },
+    "switch-knob": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "switch-off": {
+      "w": 20,
+      "h": 10,
+      "f": 1,
+      "r": 8
+    },
+    "switch-on": {
+      "w": 20,
+      "h": 10,
+      "f": 1,
+      "r": 8
+    },
+    "title-clouds": {
+      "w": 128,
+      "h": 12,
+      "f": 1,
+      "r": 8
+    },
+    "title-heart": {
+      "w": 120,
+      "h": 22,
+      "f": 24,
+      "r": 12
+    },
+    "twinkle-5": {
+      "w": 5,
+      "h": 5,
+      "f": 5,
+      "r": 8
+    },
+    "twinkle-7": {
+      "w": 7,
+      "h": 7,
+      "f": 8,
+      "r": 8
+    },
+    "win-icon-close": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "win-icon-max": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "win-icon-min": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "win-icon-mini": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    }
+  },
+  "oni": {
+    "bar-fill": {
+      "w": 7,
+      "h": 5,
+      "f": 1,
+      "r": 8
+    },
+    "bar-track": {
+      "w": 7,
+      "h": 5,
+      "f": 1,
+      "r": 8
+    },
+    "bg-tile": {
+      "w": 48,
+      "h": 48,
+      "f": 1,
+      "r": 8
+    },
+    "btn-ghost": {
+      "w": 14,
+      "h": 14,
+      "f": 1,
+      "r": 8
+    },
+    "btn-round": {
+      "w": 16,
+      "h": 16,
+      "f": 1,
+      "r": 8
+    },
+    "btn-round-hover": {
+      "w": 16,
+      "h": 16,
+      "f": 1,
+      "r": 8
+    },
+    "btn-round-lg": {
+      "w": 18,
+      "h": 18,
+      "f": 1,
+      "r": 8
+    },
+    "corner-7": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "cover-ph-30": {
+      "w": 30,
+      "h": 30,
+      "f": 1,
+      "r": 8
+    },
+    "cover-shine": {
+      "w": 30,
+      "h": 30,
+      "f": 16,
+      "r": 12
+    },
+    "deco-heart": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "frame-btn": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-btn-hover": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-btn-on": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-card": {
+      "w": 10,
+      "h": 10,
+      "f": 1,
+      "r": 8
+    },
+    "frame-input": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-input-focus": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-panel": {
+      "w": 12,
+      "h": 12,
+      "f": 1,
+      "r": 8
+    },
+    "heart-8": {
+      "w": 8,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-back": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-down": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-download": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-link": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-list": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-lyrics": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-next": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-note": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-pause": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-play": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-prev": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-queue": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-remove": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-repeat": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-repeat-one": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-search": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-shuffle": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-sliders": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-star": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-up": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-vol-high": {
+      "w": 9,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-vol-low": {
+      "w": 9,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-vol-mute": {
+      "w": 9,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "knob-download": {
+      "w": 9,
+      "h": 11,
+      "f": 4,
+      "r": 6
+    },
+    "knob-music": {
+      "w": 11,
+      "h": 11,
+      "f": 1,
+      "r": 8
+    },
+    "knob-music-beat": {
+      "w": 11,
+      "h": 11,
+      "f": 12,
+      "r": 12
+    },
+    "knob-music-drag": {
+      "w": 11,
+      "h": 11,
+      "f": 1,
+      "r": 8
+    },
+    "knob-volume": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-back": {
+      "w": 84,
+      "h": 36,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-body": {
+      "w": 84,
+      "h": 36,
+      "f": 16,
+      "r": 8
+    },
+    "mascot-compact-ears": {
+      "w": 84,
+      "h": 36,
+      "f": 72,
+      "r": 12
+    },
+    "mascot-compact-front": {
+      "w": 84,
+      "h": 36,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-hearts": {
+      "w": 84,
+      "h": 36,
+      "f": 48,
+      "r": 12
+    },
+    "mascot-compact-scene": {
+      "w": 84,
+      "h": 36,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-sparks": {
+      "w": 84,
+      "h": 36,
+      "f": 36,
+      "r": 12
+    },
+    "mascot-compact-tail": {
+      "w": 84,
+      "h": 36,
+      "f": 60,
+      "r": 12
+    },
+    "mascot-full-back": {
+      "w": 84,
+      "h": 56,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-full-body": {
+      "w": 84,
+      "h": 56,
+      "f": 16,
+      "r": 8
+    },
+    "mascot-full-ears": {
+      "w": 84,
+      "h": 56,
+      "f": 72,
+      "r": 12
+    },
+    "mascot-full-front": {
+      "w": 84,
+      "h": 56,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-full-hearts": {
+      "w": 84,
+      "h": 56,
+      "f": 48,
+      "r": 12
+    },
+    "mascot-full-scene": {
+      "w": 84,
+      "h": 56,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-full-sparks": {
+      "w": 84,
+      "h": 56,
+      "f": 36,
+      "r": 12
+    },
+    "mascot-full-tail": {
+      "w": 84,
+      "h": 56,
+      "f": 60,
+      "r": 12
+    },
+    "nav-heart": {
+      "w": 5,
+      "h": 5,
+      "f": 1,
+      "r": 8
+    },
+    "switch-knob": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "switch-off": {
+      "w": 20,
+      "h": 10,
+      "f": 1,
+      "r": 8
+    },
+    "switch-on": {
+      "w": 20,
+      "h": 10,
+      "f": 1,
+      "r": 8
+    },
+    "title-clouds": {
+      "w": 128,
+      "h": 12,
+      "f": 1,
+      "r": 8
+    },
+    "title-heart": {
+      "w": 120,
+      "h": 22,
+      "f": 24,
+      "r": 12
+    },
+    "twinkle-5": {
+      "w": 5,
+      "h": 5,
+      "f": 5,
+      "r": 8
+    },
+    "twinkle-7": {
+      "w": 7,
+      "h": 7,
+      "f": 8,
+      "r": 8
+    },
+    "win-icon-close": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "win-icon-max": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "win-icon-min": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "win-icon-mini": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    }
+  },
+  "axolotl": {
+    "bar-fill": {
+      "w": 7,
+      "h": 5,
+      "f": 1,
+      "r": 8
+    },
+    "bar-track": {
+      "w": 7,
+      "h": 5,
+      "f": 1,
+      "r": 8
+    },
+    "bg-tile": {
+      "w": 48,
+      "h": 48,
+      "f": 1,
+      "r": 8
+    },
+    "btn-ghost": {
+      "w": 14,
+      "h": 14,
+      "f": 1,
+      "r": 8
+    },
+    "btn-round": {
+      "w": 16,
+      "h": 16,
+      "f": 1,
+      "r": 8
+    },
+    "btn-round-hover": {
+      "w": 16,
+      "h": 16,
+      "f": 1,
+      "r": 8
+    },
+    "btn-round-lg": {
+      "w": 18,
+      "h": 18,
+      "f": 1,
+      "r": 8
+    },
+    "corner-7": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "cover-ph-30": {
+      "w": 30,
+      "h": 30,
+      "f": 1,
+      "r": 8
+    },
+    "cover-shine": {
+      "w": 30,
+      "h": 30,
+      "f": 16,
+      "r": 12
+    },
+    "deco-heart": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "frame-btn": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-btn-hover": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-btn-on": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-card": {
+      "w": 10,
+      "h": 10,
+      "f": 1,
+      "r": 8
+    },
+    "frame-input": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-input-focus": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-panel": {
+      "w": 12,
+      "h": 12,
+      "f": 1,
+      "r": 8
+    },
+    "heart-8": {
+      "w": 8,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-back": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-down": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-download": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-link": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-list": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-lyrics": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-next": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-note": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-pause": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-play": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-prev": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-queue": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-remove": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-repeat": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-repeat-one": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-search": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-shuffle": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-sliders": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-star": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-up": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-vol-high": {
+      "w": 9,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-vol-low": {
+      "w": 9,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-vol-mute": {
+      "w": 9,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "knob-download": {
+      "w": 9,
+      "h": 11,
+      "f": 4,
+      "r": 6
+    },
+    "knob-music": {
+      "w": 11,
+      "h": 11,
+      "f": 1,
+      "r": 8
+    },
+    "knob-music-beat": {
+      "w": 11,
+      "h": 11,
+      "f": 12,
+      "r": 12
+    },
+    "knob-music-drag": {
+      "w": 11,
+      "h": 11,
+      "f": 1,
+      "r": 8
+    },
+    "knob-volume": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-back": {
+      "w": 84,
+      "h": 36,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-body": {
+      "w": 84,
+      "h": 36,
+      "f": 24,
+      "r": 8
+    },
+    "mascot-compact-ears": {
+      "w": 84,
+      "h": 36,
+      "f": 72,
+      "r": 12
+    },
+    "mascot-compact-front": {
+      "w": 84,
+      "h": 36,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-hearts": {
+      "w": 84,
+      "h": 36,
+      "f": 48,
+      "r": 12
+    },
+    "mascot-compact-scene": {
+      "w": 84,
+      "h": 36,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-sparks": {
+      "w": 84,
+      "h": 36,
+      "f": 36,
+      "r": 12
+    },
+    "mascot-compact-tail": {
+      "w": 84,
+      "h": 36,
+      "f": 60,
+      "r": 12
+    },
+    "mascot-full-back": {
+      "w": 84,
+      "h": 56,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-full-body": {
+      "w": 84,
+      "h": 56,
+      "f": 24,
+      "r": 8
+    },
+    "mascot-full-ears": {
+      "w": 84,
+      "h": 56,
+      "f": 72,
+      "r": 12
+    },
+    "mascot-full-front": {
+      "w": 84,
+      "h": 56,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-full-hearts": {
+      "w": 84,
+      "h": 56,
+      "f": 48,
+      "r": 12
+    },
+    "mascot-full-scene": {
+      "w": 84,
+      "h": 56,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-full-sparks": {
+      "w": 84,
+      "h": 56,
+      "f": 36,
+      "r": 12
+    },
+    "mascot-full-tail": {
+      "w": 84,
+      "h": 56,
+      "f": 60,
+      "r": 12
+    },
+    "nav-heart": {
+      "w": 5,
+      "h": 5,
+      "f": 1,
+      "r": 8
+    },
+    "switch-knob": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "switch-off": {
+      "w": 20,
+      "h": 10,
+      "f": 1,
+      "r": 8
+    },
+    "switch-on": {
+      "w": 20,
+      "h": 10,
+      "f": 1,
+      "r": 8
+    },
+    "title-clouds": {
+      "w": 128,
+      "h": 12,
+      "f": 1,
+      "r": 8
+    },
+    "title-heart": {
+      "w": 120,
+      "h": 22,
+      "f": 24,
+      "r": 12
+    },
+    "twinkle-5": {
+      "w": 5,
+      "h": 5,
+      "f": 5,
+      "r": 8
+    },
+    "twinkle-7": {
+      "w": 7,
+      "h": 7,
+      "f": 8,
+      "r": 8
+    },
+    "win-icon-close": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "win-icon-max": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "win-icon-min": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "win-icon-mini": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    }
+  },
+  "terminal": {
+    "bar-fill": {
+      "w": 7,
+      "h": 5,
+      "f": 1,
+      "r": 8
+    },
+    "bar-track": {
+      "w": 7,
+      "h": 5,
+      "f": 1,
+      "r": 8
+    },
+    "bg-tile": {
+      "w": 48,
+      "h": 48,
+      "f": 1,
+      "r": 8
+    },
+    "btn-ghost": {
+      "w": 14,
+      "h": 14,
+      "f": 1,
+      "r": 8
+    },
+    "btn-round": {
+      "w": 16,
+      "h": 16,
+      "f": 1,
+      "r": 8
+    },
+    "btn-round-hover": {
+      "w": 16,
+      "h": 16,
+      "f": 1,
+      "r": 8
+    },
+    "btn-round-lg": {
+      "w": 18,
+      "h": 18,
+      "f": 1,
+      "r": 8
+    },
+    "corner-7": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "cover-ph-30": {
+      "w": 30,
+      "h": 30,
+      "f": 1,
+      "r": 8
+    },
+    "cover-shine": {
+      "w": 30,
+      "h": 30,
+      "f": 16,
+      "r": 12
+    },
+    "deco-heart": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "frame-btn": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-btn-hover": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-btn-on": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-card": {
+      "w": 10,
+      "h": 10,
+      "f": 1,
+      "r": 8
+    },
+    "frame-input": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-input-focus": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "frame-panel": {
+      "w": 12,
+      "h": 12,
+      "f": 1,
+      "r": 8
+    },
+    "heart-8": {
+      "w": 8,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-back": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-down": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-download": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-link": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-list": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-lyrics": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-next": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-note": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-pause": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-play": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-prev": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-queue": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-remove": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-repeat": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-repeat-one": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-search": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-shuffle": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-sliders": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-star": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "icon-up": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-vol-high": {
+      "w": 9,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-vol-low": {
+      "w": 9,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-vol-mute": {
+      "w": 9,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "knob-download": {
+      "w": 9,
+      "h": 11,
+      "f": 4,
+      "r": 6
+    },
+    "knob-music": {
+      "w": 11,
+      "h": 11,
+      "f": 1,
+      "r": 8
+    },
+    "knob-music-beat": {
+      "w": 11,
+      "h": 11,
+      "f": 12,
+      "r": 12
+    },
+    "knob-music-drag": {
+      "w": 11,
+      "h": 11,
+      "f": 1,
+      "r": 8
+    },
+    "knob-volume": {
+      "w": 9,
+      "h": 9,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-back": {
+      "w": 84,
+      "h": 36,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-compact-body": {
+      "w": 84,
+      "h": 36,
+      "f": 8,
+      "r": 8
+    },
+    "mascot-compact-ears": {
+      "w": 84,
+      "h": 36,
+      "f": 72,
+      "r": 12
+    },
+    "mascot-compact-hearts": {
+      "w": 84,
+      "h": 36,
+      "f": 48,
+      "r": 12
+    },
+    "mascot-compact-scene": {
+      "w": 84,
+      "h": 36,
+      "f": 12,
+      "r": 6
+    },
+    "mascot-compact-sparks": {
+      "w": 84,
+      "h": 36,
+      "f": 36,
+      "r": 12
+    },
+    "mascot-compact-tail": {
+      "w": 84,
+      "h": 36,
+      "f": 60,
+      "r": 12
+    },
+    "mascot-full-back": {
+      "w": 84,
+      "h": 56,
+      "f": 1,
+      "r": 8
+    },
+    "mascot-full-body": {
+      "w": 84,
+      "h": 56,
+      "f": 8,
+      "r": 8
+    },
+    "mascot-full-ears": {
+      "w": 84,
+      "h": 56,
+      "f": 72,
+      "r": 12
+    },
+    "mascot-full-hearts": {
+      "w": 84,
+      "h": 56,
+      "f": 48,
+      "r": 12
+    },
+    "mascot-full-scene": {
+      "w": 84,
+      "h": 56,
+      "f": 12,
+      "r": 6
+    },
+    "mascot-full-sparks": {
+      "w": 84,
+      "h": 56,
+      "f": 36,
+      "r": 12
+    },
+    "mascot-full-tail": {
+      "w": 84,
+      "h": 56,
+      "f": 60,
+      "r": 12
+    },
+    "nav-heart": {
+      "w": 5,
+      "h": 5,
+      "f": 1,
+      "r": 8
+    },
+    "switch-knob": {
+      "w": 8,
+      "h": 8,
+      "f": 1,
+      "r": 8
+    },
+    "switch-off": {
+      "w": 20,
+      "h": 10,
+      "f": 1,
+      "r": 8
+    },
+    "switch-on": {
+      "w": 20,
+      "h": 10,
+      "f": 1,
+      "r": 8
+    },
+    "title-clouds": {
+      "w": 128,
+      "h": 12,
+      "f": 1,
+      "r": 8
+    },
+    "title-heart": {
+      "w": 120,
+      "h": 22,
+      "f": 24,
+      "r": 12
+    },
+    "twinkle-5": {
+      "w": 5,
+      "h": 5,
+      "f": 5,
+      "r": 8
+    },
+    "twinkle-7": {
+      "w": 7,
+      "h": 7,
+      "f": 8,
+      "r": 8
+    },
+    "win-icon-close": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "win-icon-max": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "win-icon-min": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "win-icon-mini": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
       "r": 8
     }
   }

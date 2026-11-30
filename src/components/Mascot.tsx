@@ -2,14 +2,13 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { hasSprite, spriteInfo } from "../lib/sprites";
 import { useSettingsStore } from "../state/settingsStore";
 import { Sprite } from "./Sprite";
-import { WingedHeart } from "./WingedHeart";
 
 type Variant = "full" | "compact";
 
 /** Layers of one mascot, bottom to top. All share the same canvas, so they stack at (0, 0). */
-const LAYERS = ["back", "body", "tail", "ears", "front", "hearts", "sparks"] as const;
+const LAYERS = ["scene", "back", "body", "tail", "ears", "front", "hearts", "sparks"] as const;
 
-/** Sidebar mascot: the theme's sleeping animal, compact or full depending on the free height. */
+/** Sidebar mascot: the theme's animal in its little scene, compact or full depending on the free height. */
 export function Mascot() {
   const theme = useSettingsStore((s) => s.theme);
   const hostRef = useRef<HTMLDivElement>(null);
@@ -31,8 +30,7 @@ export function Mascot() {
     return () => observer.disconnect();
   }, [supported, fullH]);
 
-  // Themes without their own mascot yet keep the winged heart.
-  if (!supported) return <WingedHeart />;
+  if (!supported) return null;
 
   const prefix = variant === "full" ? "mascot-full" : "mascot-compact";
   const base = variant ? spriteInfo(theme, `${prefix}-back`) : undefined;
@@ -45,7 +43,7 @@ export function Mascot() {
           style={{ width: `calc(var(--s) * ${base.w}px)`, height: `calc(var(--s) * ${base.h}px)` }}
         >
           {LAYERS.map((layer) => (
-            <span key={layer} className="mascot__layer">
+            <span key={layer} className={`mascot__layer mascot__layer--${layer}`}>
               <Sprite name={`${prefix}-${layer}`} />
             </span>
           ))}

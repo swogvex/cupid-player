@@ -1,5 +1,5 @@
-aa.aa
-ah.ha
-..s..
-ah.ha
-aa.aa
+.H.H.
+HIHIH
+.HGH.
+HIHIH
+.H.H.

@@ -9,6 +9,8 @@ import {
   type ReactNode,
 } from "react";
 import { useTranslation } from "react-i18next";
+import { PixelButton } from "../components/PixelButton";
+import { ViewHeader } from "../components/ViewHeader";
 import type { Lyrics } from "../ipc/types";
 import { formatOffset, seekSecondsForLine } from "../lib/lyricsSync";
 import { detectLyricsLang } from "../lib/lyricsText";
@@ -38,14 +40,9 @@ function Message({ text, action }: { text: string; action?: MessageAction }) {
     <div className="lyrics__msg-box" role="status">
       <p className="lyrics__msg muted">{text}</p>
       {action && (
-        <button
-          type="button"
-          className="lyrics__btn"
-          onClick={action.onClick}
-          disabled={action.disabled}
-        >
+        <PixelButton className="px-btn--primary-solid" onClick={action.onClick} disabled={action.disabled}>
           {action.label}
-        </button>
+        </PixelButton>
       )}
     </div>
   );
@@ -166,9 +163,9 @@ function SyncedLyrics({ lyrics }: { lyrics: Lyrics }) {
         ))}
       </div>
       {free && (
-        <button type="button" className="lyrics__btn lyrics__back" onClick={release}>
+        <PixelButton className="px-btn--primary-solid lyrics__back" onClick={release}>
           {t("lyrics.backToLine")}
-        </button>
+        </PixelButton>
       )}
     </div>
   );
@@ -206,20 +203,18 @@ function LyricsTools({
   return (
     <div className="lyrics__tools">
       {synced && (
-        <>
-          <button
-            type="button"
-            className="lyrics__btn lyrics__btn--sm"
+        <div className="stepper" role="group" aria-label={t("lyrics.sync")}>
+          <PixelButton
+            variant="mini"
             onClick={() => nudge(-OFFSET_STEP_MS)}
             disabled={offsetMs <= -OFFSET_LIMIT_MS}
             aria-label={t("lyrics.earlier")}
-            title={t("lyrics.earlier")}
           >
-            -
-          </button>
+            −
+          </PixelButton>
           <button
             type="button"
-            className="lyrics__btn lyrics__btn--sm lyrics__offset"
+            className="lyrics__offset"
             onClick={() => setOffset(0)}
             disabled={offsetMs === 0}
             aria-label={t("lyrics.resetOffset")}
@@ -227,33 +222,27 @@ function LyricsTools({
           >
             {formatOffset(offsetMs)}
           </button>
-          <button
-            type="button"
-            className="lyrics__btn lyrics__btn--sm"
+          <PixelButton
+            variant="mini"
             onClick={() => nudge(OFFSET_STEP_MS)}
             disabled={offsetMs >= OFFSET_LIMIT_MS}
             aria-label={t("lyrics.later")}
-            title={t("lyrics.later")}
           >
             +
-          </button>
-        </>
+          </PixelButton>
+        </div>
       )}
-      <button
-        type="button"
-        className="lyrics__btn lyrics__btn--sm"
-        onClick={onRefresh}
-        disabled={busy}
-      >
+      <PixelButton onClick={onRefresh} disabled={busy}>
         {t("lyrics.searchAgain")}
-      </button>
+      </PixelButton>
     </div>
   );
 }
 
 export function LyricsView() {
   const { t } = useTranslation();
-  const trackId = usePlayerStore((s) => selectCurrent(s)?.id ?? null);
+  const track = usePlayerStore(selectCurrent);
+  const trackId = track?.id ?? null;
   const load = useLyricsStore((s) => s.load);
   const storeTrack = useLyricsStore((s) => s.trackId);
   const phase = useLyricsStore((s) => s.phase);
@@ -298,19 +287,17 @@ export function LyricsView() {
   }
 
   return (
-    <section className="view" aria-labelledby="view-lyrics">
-      <header className="view__head">
-        <h2 id="view-lyrics" className="view__title">
-          {t("lyrics.title")}
-        </h2>
+    <section className="view view--lyrics" aria-labelledby="view-lyrics">
+      <ViewHeader
+        id="view-lyrics"
+        icon="icon-lyrics"
+        title={t("lyrics.title")}
+        sub={track ? `${track.title} · ${track.artist}` : undefined}
+      >
         {lyrics !== null && trackId !== null && (
-          <LyricsTools
-            lyrics={lyrics}
-            busy={phase === "loading"}
-            onRefresh={() => load(trackId, true)}
-          />
+          <LyricsTools lyrics={lyrics} busy={phase === "loading"} onRefresh={() => load(trackId, true)} />
         )}
-      </header>
+      </ViewHeader>
       {body}
     </section>
   );

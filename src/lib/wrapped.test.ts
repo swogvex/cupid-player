@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Wrapped } from "../ipc/types";
-import { buildSlides, clampSlide, isDecember, monthName, wrappedYears } from "./wrapped";
+import { buildSlides, clampSlide, isDecember, monthName, wrappedYears, yearMonths } from "./wrapped";
 
 function wrapped(overrides: Partial<Wrapped> = {}): Wrapped {
   return {
@@ -71,5 +71,25 @@ describe("isDecember", () => {
     expect(isDecember(new Date(2026, 11, 1))).toBe(true);
     expect(isDecember(new Date(2026, 10, 30))).toBe(false);
     expect(isDecember(new Date(2027, 0, 1))).toBe(false);
+  });
+});
+describe("yearMonths", () => {
+  it("fills the 12 months of the year, in order, with 0 where nothing was heard", () => {
+    const months = yearMonths({
+      year: 2026,
+      minutes: 30,
+      months: [
+        { monthKey: "2026-03", minutes: 10 },
+        { monthKey: "2026-11", minutes: 20 },
+      ],
+      topMonth: null,
+      topArtists: [],
+      topTracks: [],
+    });
+    expect(months).toHaveLength(12);
+    expect(months[0]).toEqual({ monthKey: "2026-01", minutes: 0 });
+    expect(months[2].minutes).toBe(10);
+    expect(months[10].minutes).toBe(20);
+    expect(months[11].monthKey).toBe("2026-12");
   });
 });

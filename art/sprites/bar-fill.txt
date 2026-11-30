@@ -1,7 +1,5 @@
-..sssss..
-.shhhhhs.
-shaaaaaas
-saaaaaaas
-saaaaaaas
-.saaaaas.
-..sssss..
+..sss..
+.shhhs.
+saaaaas
+.saaas.
+..sss..

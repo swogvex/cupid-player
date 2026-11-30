@@ -1,5 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
+import { Marquee } from "../components/Marquee";
+import { PixelButton } from "../components/PixelButton";
+import { Sprite } from "../components/Sprite";
+import { ViewHeader } from "../components/ViewHeader";
 import { getStats, listStatMonths } from "../ipc/commands";
 import type { MonthStats } from "../ipc/types";
 import { currentMonthKey, formatListened, mergeMonths, monthLabel } from "../lib/stats";
@@ -66,82 +70,76 @@ export function StatsView() {
   const thisYear = new Date().getFullYear();
   const december = isDecember();
 
+  const maxSeconds = data?.topTracks[0]?.seconds ?? 1;
+
   return (
     <section className="view" aria-labelledby="view-stats">
-      <header className="view__head">
-        <h2 id="view-stats" className="view__title">
-          {t("stats.title")}
-        </h2>
-        <div className="month-nav">
-          <button
-            type="button"
-            className="month-nav__btn"
-            onClick={goOlder}
-            disabled={!older}
-            aria-label={t("stats.prevMonth")}
-          >
-            &lt;
-          </button>
-          <span className="month-nav__label ellipsis">{monthLabel(monthKey, locale)}</span>
-          <button
-            type="button"
-            className="month-nav__btn"
-            onClick={goNewer}
-            disabled={!newer}
-            aria-label={t("stats.nextMonth")}
-          >
-            &gt;
-          </button>
+      <ViewHeader id="view-stats" icon="icon-list" title={t("stats.title")} sub={monthLabel(monthKey, locale)}>
+        <div className="stepper" role="group" aria-label={t("stats.month")}>
+          <PixelButton variant="mini" onClick={goOlder} disabled={!older} aria-label={t("stats.prevMonth")}>
+            <Sprite name="icon-back" w={7} h={7} />
+          </PixelButton>
+          <PixelButton variant="mini" onClick={goNewer} disabled={!newer} aria-label={t("stats.nextMonth")}>
+            <Sprite name="icon-back" w={7} h={7} className="px-flip" />
+          </PixelButton>
         </div>
-      </header>
+      </ViewHeader>
       {errorCode !== null && (
-        <p className="modal__error">
-          {t(KNOWN_ERRORS.has(errorCode) ? `errors.${errorCode}` : "errors.unknown")}
-        </p>
+        <p className="error-text">{t(KNOWN_ERRORS.has(errorCode) ? `errors.${errorCode}` : "errors.unknown")}</p>
       )}
-      <div className="stats">
-        <div className="stat">
-          <span className="muted ellipsis">{t("stats.minutes")}</span>
-          <strong className="ellipsis">{minutesText}</strong>
+      <div className="view__scroll stats-body">
+        <div className="stats">
+          <div className="stat stat--hero">
+            <span className="stat__label">{t("stats.minutes")}</span>
+            <strong className="stat__value">{minutesText}</strong>
+          </div>
+          <div className="stat" data-marquee-host>
+            <span className="stat__label">{t("stats.topArtist")}</span>
+            <Marquee className="stat__value stat__value--text" text={topArtist} />
+          </div>
+          <div className="stat" data-marquee-host>
+            <span className="stat__label">{t("stats.topSong")}</span>
+            <Marquee className="stat__value stat__value--text" text={topSong} />
+          </div>
         </div>
-        <div className="stat">
-          <span className="muted ellipsis">{t("stats.topArtist")}</span>
-          <strong className="ellipsis">{topArtist}</strong>
-        </div>
-        <div className="stat">
-          <span className="muted ellipsis">{t("stats.topSong")}</span>
-          <strong className="ellipsis">{topSong}</strong>
-        </div>
-      </div>
-      <div className="stats__subhead">
-        <h3 className="view__sub">{t("stats.topSongs")}</h3>
+
         <button
           type="button"
-          className={december ? "wrapped-link wrapped-link--hot" : "wrapped-link"}
+          className={december ? "wrapped-cta wrapped-cta--hot" : "wrapped-cta"}
           onClick={openWrapped}
         >
-          {t(december ? "stats.wrappedDecember" : "stats.wrapped", { year: thisYear })}
+          <Sprite name="deco-heart" className="wrapped-cta__art" />
+          <span className="wrapped-cta__text">
+            <strong>{t(december ? "stats.wrappedDecember" : "stats.wrapped", { year: thisYear })}</strong>
+            <span>{t("stats.wrappedHint")}</span>
+          </span>
+          <Sprite name="icon-back" w={7} h={7} className="px-flip wrapped-cta__go" />
         </button>
+
+        <h3 className="section-title">{t("stats.topSongs")}</h3>
+        {noListening ? (
+          <p className="muted">{t("stats.emptyMonth")}</p>
+        ) : (
+          <ol className="rank">
+            {data?.topTracks.map((s, i) => (
+              <li
+                key={`${i}-${s.title}-${s.artist}`}
+                className="rank__row"
+                title={t("stats.plays", { count: s.plays })}
+                style={{ "--w": Math.max(0.04, s.seconds / maxSeconds), "--i": i } as CSSProperties}
+              >
+                <span className="rank__pos">{i + 1}</span>
+                <span className="rank__main">
+                  <span className="ellipsis">{s.title}</span>
+                  <span className="ellipsis muted">{s.artist}</span>
+                </span>
+                <span className="rank__time">{formatListened(s.seconds)}</span>
+                <i className="rank__bar" aria-hidden="true" />
+              </li>
+            ))}
+          </ol>
+        )}
       </div>
-      {noListening ? (
-        <p className="stats__empty muted">{t("stats.emptyMonth")}</p>
-      ) : (
-        <ol className="list view__scroll">
-          {data?.topTracks.map((s, i) => (
-            <li
-              key={`${i}-${s.title}-${s.artist}`}
-              className="row"
-              title={t("stats.plays", { count: s.plays })}
-            >
-              <span className="ellipsis">
-                {i + 1}. {s.title}
-              </span>
-              <span className="ellipsis muted">{s.artist}</span>
-              <span>{formatListened(s.seconds)}</span>
-            </li>
-          ))}
-        </ol>
-      )}
     </section>
   );
 }

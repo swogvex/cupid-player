@@ -1,4 +1,3 @@
-use serde::Serialize;
 use tauri::{AppHandle, Manager, State};
 
 use crate::{
@@ -35,11 +34,6 @@ pub async fn list_playlists(db: State<'_, Database>) -> AppResult<Vec<PlaylistRo
     collections::list(&conn).map_err(list_err)
 }
 
-#[tauri::command]
-pub fn get_music_dir(paths: State<'_, AppPaths>) -> String {
-    paths.music_dir.to_string_lossy().into_owned()
-}
-
 /// For the importer and library commands the error string that reaches the
 /// frontend is a stable code ("embed.not_found", "import.busy",
 /// "library.outside_music"...) that the UI translates.
@@ -70,22 +64,6 @@ fn cache_err(e: CacheError) -> AppError {
 fn list_err(e: ListError) -> AppError {
     log::warn!("[playlist] {e}");
     coded(e.code())
-}
-
-#[derive(Debug, Serialize)]
-pub struct ParsedLink {
-    kind: &'static str,
-    id: String,
-}
-
-/// Validates a pasted link without touching the network.
-#[tauri::command]
-pub fn parse_spotify_url(url: String) -> AppResult<ParsedLink> {
-    let r = parse_url(&url).map_err(|e| coded(e.code()))?;
-    Ok(ParsedLink {
-        kind: r.kind.as_str(),
-        id: r.id,
-    })
 }
 
 /// Reads the list, creates the rows and starts downloading in the background.

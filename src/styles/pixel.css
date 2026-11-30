@@ -1,5 +1,5 @@
-/* All sizes are logical pixels multiplied by --s.
-   Sprite images come from --spr-<name> variables (generated per theme in themes.css). */
+/* Building blocks drawn with the theme's pixel art: 9-slice frames for panels, buttons and fields,
+   round pixel buttons, pixel bars and switch. Every art pixel is var(--s) CSS px (kept crisp by scale.ts). */
 
 .px-sprite {
   display: inline-block;
@@ -7,8 +7,7 @@
   image-rendering: pixelated;
 }
 
-/* ---------- Frame animation: a horizontal strip + steps() ----------
-   AnimSprite sets --sheet-w (strip width in logical px), --frames and the duration. */
+/* Frame animation: a horizontal strip + steps(). AnimSprite sets --sheet-w, --frames and the duration. */
 .px-anim {
   display: inline-block;
   flex: none;
@@ -21,30 +20,43 @@
   animation-iteration-count: infinite;
 }
 @keyframes px-sheet {
-  from { background-position: 0 0; }
-  to { background-position: calc(var(--s) * var(--sheet-w) * -1px) 0; }
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: calc(var(--s) * var(--sheet-w) * -1px) 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .px-anim {
-    animation: none; /* shows the first frame */
+    animation: none !important; /* first frame */
   }
 }
 
-/* ---------- Panel (9-slice 12x12, corner 4) ---------- */
-.px-panel {
-  box-sizing: border-box;
-  border: calc(var(--s) * 4px) solid transparent;
-  border-image: var(--spr-panel) 4 fill / calc(var(--s) * 4px) stretch;
-  image-rendering: pixelated;
-  padding: calc(var(--s) * 2px);
-  color: var(--ink);
+.px-flip {
+  transform: scaleX(-1);
 }
 
-/* Panel with corner ornaments (4 <i> children added by PixelPanel) */
-.px-panel--deco {
-  position: relative;
-  padding: calc(var(--s) * 3px);
+/* ---------- Frames ---------- */
+.px-panel {
+  border: calc(var(--s) * 4px) solid transparent;
+  border-image: var(--spr-frame-panel) 4 / calc(var(--s) * 4px) stretch;
+  background-clip: padding-box;
+  image-rendering: pixelated;
 }
+
+/* ---------- Panel ---------- */
+.px-panel {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 6px;
+  color: var(--ink);
+  background-color: var(--surface);
+  background-image: linear-gradient(180deg, var(--panel-2), var(--surface) 60%);
+}
+
+/* Corner ornaments (4 <i> added by PixelPanel `deco`): the theme's tiny motif, softly twinkling. */
 .px-corner {
   position: absolute;
   z-index: 0;
@@ -53,120 +65,187 @@
   background: var(--spr-corner-7) no-repeat center / 100% 100%;
   image-rendering: pixelated;
   pointer-events: none;
+  opacity: 0.8;
 }
-.px-corner--tl { top: 0; left: 0; }
-.px-corner--tr { top: 0; right: 0; transform: scaleX(-1); }
-.px-corner--bl { bottom: 0; left: 0; transform: scaleY(-1); }
-.px-corner--br { bottom: 0; right: 0; transform: scale(-1, -1); }
+.px-corner--tl {
+  top: 2px;
+  left: 2px;
+}
+.px-corner--tr {
+  top: 2px;
+  right: 2px;
+  transform: scaleX(-1);
+}
+.px-corner--bl {
+  bottom: 2px;
+  left: 2px;
+  transform: scaleY(-1);
+}
+.px-corner--br {
+  bottom: 2px;
+  right: 2px;
+  transform: scale(-1, -1);
+}
 
-/* ---------- Button (9-slice 8x8, corner 3) ---------- */
+/* ---------- Buttons (9-slice, filled) ---------- */
 .px-btn {
-  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 0 8px;
   border: calc(var(--s) * 3px) solid transparent;
-  border-image: var(--spr-button-normal) 3 fill / calc(var(--s) * 3px) stretch;
-  image-rendering: pixelated;
+  border-image: var(--spr-frame-btn) 3 fill / calc(var(--s) * 3px) stretch;
   background: none;
-  padding: calc(var(--s) * 1px) calc(var(--s) * 4px);
-  font: inherit;
-  font-size: calc(var(--s) * 8px);
+  image-rendering: pixelated;
+  font-weight: 800;
   line-height: 1;
+  white-space: nowrap;
   color: var(--ink);
   cursor: pointer;
+  transition: transform var(--t-fast) var(--ease-out), color var(--t-fast);
 }
 .px-btn:hover:not(:disabled) {
-  border-image-source: var(--spr-button-hover);
+  border-image-source: var(--spr-frame-btn-hover);
+  transform: translateY(calc(var(--s) * -0.5px));
 }
-.px-btn:active:not(:disabled),
-.px-btn.is-active {
-  border-image-source: var(--spr-button-pressed);
+.px-btn:active:not(:disabled) {
+  transform: translateY(calc(var(--s) * 0.5px));
+}
+.px-btn.is-active,
+.px-btn--primary-solid,
+.px-btn.is-active:hover:not(:disabled),
+.px-btn--primary-solid:hover:not(:disabled) {
+  border-image-source: var(--spr-frame-btn-on);
+  color: var(--on-accent);
+}
+.px-btn--primary-solid:hover:not(:disabled) {
+  filter: brightness(1.05);
 }
 .px-btn:disabled {
-  border-image-source: var(--spr-button-disabled);
-  color: var(--ink-soft);
+  opacity: 0.5;
   cursor: not-allowed;
 }
 .px-btn:focus-visible {
-  outline: calc(var(--s) * 1px) solid var(--ink);
-  outline-offset: calc(var(--s) * 1px);
-}
-.px-btn--icon {
-  padding: calc(var(--s) * 2px);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.px-btn--nav {
-  width: 100%;
-  text-align: left;
+  box-shadow: var(--focus-ring);
 }
 
-/* ---------- Round buttons (9-slice 12x12, corner 5). FIXED sizes. ----------
-   ctl = player controls (20 / 24 px), mini = small round button (14 px). */
+/* Round pixel buttons: ctl = player controls (16 / 20 art px), mini = small ghost icon button. */
 .px-btn--ctl,
 .px-btn--mini {
+  flex: none;
+  min-height: 0;
   padding: 0;
-  border-width: calc(var(--s) * 5px);
-  border-image: var(--spr-ctl-normal) 5 fill / calc(var(--s) * 5px) stretch;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  overflow: visible;
+  border: 0;
+  border-image: none;
+  border-radius: 50%;
+  background: no-repeat center / 100% 100%;
 }
 .px-btn--ctl {
-  width: calc(var(--s) * 20px);
-  height: calc(var(--s) * 20px);
+  width: calc(var(--s) * 16px);
+  height: calc(var(--s) * 16px);
+  background-image: var(--spr-btn-round);
 }
-.px-btn--ctl.px-btn--lg {
-  width: calc(var(--s) * 24px);
-  height: calc(var(--s) * 24px);
+.px-btn--ctl:hover:not(:disabled) {
+  background-image: var(--spr-btn-round-hover);
+  border-image: none;
+}
+.px-btn--ctl.px-btn--lg,
+.px-btn--ctl.px-btn--lg:hover:not(:disabled) {
+  width: calc(var(--s) * 18px);
+  height: calc(var(--s) * 18px);
+  background-image: var(--spr-btn-round-lg);
+}
+.px-btn--ctl.px-btn--lg:hover:not(:disabled) {
+  transform: scale(1.06);
+  filter: brightness(1.05);
+}
+.px-btn--ctl.px-btn--lg .px-sprite {
+  filter: brightness(0) invert(1); /* white glyph on the accent */
 }
 .px-btn--mini {
   width: calc(var(--s) * 14px);
   height: calc(var(--s) * 14px);
-  flex: none;
 }
-.px-btn--ctl:hover:not(:disabled),
-.px-btn--mini:hover:not(:disabled) {
-  border-image-source: var(--spr-ctl-hover);
-}
-.px-btn--ctl:active:not(:disabled),
-.px-btn--mini:active:not(:disabled) {
-  border-image-source: var(--spr-ctl-pressed);
-}
-
-/* Toggled-on round buttons: same pressed look as the active nav/language buttons.
-   The :hover variant keeps it pressed while the pointer is over it. */
-.px-btn--ctl.is-active,
+.px-btn--mini:hover:not(:disabled),
 .px-btn--mini.is-active,
-.px-btn--ctl.is-active:hover:not(:disabled),
 .px-btn--mini.is-active:hover:not(:disabled) {
-  border-image-source: var(--spr-ctl-pressed);
+  background-image: var(--spr-btn-ghost);
+  border-image: none;
+  color: var(--accent);
+}
+.px-btn--mini.is-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: calc(var(--s) * 2px);
+  height: calc(var(--s) * 1px);
+  margin-left: calc(var(--s) * -1px);
+  background: var(--accent);
 }
 
-/* ---------- Input (9-slice 8x8, corner 3) ---------- */
+/* Navigation item: no frame at rest. */
+.px-btn--nav {
+  width: 100%;
+  justify-content: flex-start;
+  min-height: 32px;
+  padding: 0 7px;
+  border-color: transparent;
+  border-image: none;
+  font-weight: 800;
+}
+.px-btn--nav:hover:not(:disabled) {
+  transform: none;
+  border-image: var(--spr-frame-card) 3 fill / calc(var(--s) * 3px) stretch;
+}
+
+/* ---------- Text input ---------- */
 .px-input {
-  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  padding: 0 6px;
   border: calc(var(--s) * 3px) solid transparent;
-  border-image: var(--spr-input-normal) 3 fill / calc(var(--s) * 3px) stretch;
-  image-rendering: pixelated;
+  border-image: var(--spr-frame-input) 3 fill / calc(var(--s) * 3px) stretch;
   background: none;
-  padding: calc(var(--s) * 1px) calc(var(--s) * 2px);
-  font: inherit;
-  font-size: calc(var(--s) * 8px);
-  line-height: 1;
+  image-rendering: pixelated;
+  font-weight: 700;
   color: var(--ink);
   outline: none;
-}
-.px-input:focus {
-  border-image-source: var(--spr-input-focus);
+  user-select: text;
 }
 .px-input::placeholder {
-  color: var(--ink-soft);
+  color: var(--ink-faint);
+}
+.px-input:focus {
+  border-image-source: var(--spr-frame-input-focus);
 }
 
-/* ---------- Rounded progress bar + knob ----------
-   Track and fill are 9x7 sprites: 3 px rounded cap | 3 px body | 3 px cap.
-   --p (0..1) and --pad (half the knob, logical px) are set inline by the component. */
+/* Input with a sprite icon on the left (search, link). */
+.input-icon {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.input-icon > .px-sprite,
+.input-icon > .px-anim {
+  position: absolute;
+  z-index: 1;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 0.85;
+}
+.input-icon > .px-input {
+  padding-left: calc(12px + var(--s) * 7px);
+}
+
+/* ---------- Slider / progress: pixel tube + the theme's pixel knob ----------
+   --p (0..1) and --pad (half the knob, art px) are set inline by the component. */
 .px-progress {
   --pad: 6;
   position: relative;
@@ -177,60 +256,120 @@
 }
 .px-progress[aria-disabled="true"] {
   cursor: not-allowed;
-  opacity: 0.6;
-}
-.px-progress:focus-visible {
-  outline: calc(var(--s) * 1px) solid var(--ink);
-  outline-offset: calc(var(--s) * 1px);
+  opacity: 0.55;
 }
 .px-progress__track,
 .px-progress__fill {
   position: absolute;
-  left: 0;
-  top: calc(var(--s) * 2px);
-  height: calc(var(--s) * 7px);
+  top: 50%;
+  left: calc(var(--s) * (var(--pad) - 3) * 1px);
+  height: calc(var(--s) * 5px);
+  margin-top: calc(var(--s) * -2.5px);
   border-style: solid;
   border-color: transparent;
   border-width: 0 calc(var(--s) * 3px);
   image-rendering: pixelated;
 }
 .px-progress__track {
-  right: 0;
+  right: calc(var(--s) * (var(--pad) - 3) * 1px);
   border-image: var(--spr-bar-track) 0 3 fill / 0 calc(var(--s) * 3px) stretch;
 }
 .px-progress__fill {
-  min-width: calc(var(--s) * 6px); /* never narrower than the two caps */
-  width: calc(var(--s) * var(--pad) * 1px + (100% - var(--s) * var(--pad) * 2px) * var(--p, 0));
+  width: calc(var(--s) * 6px + (100% - var(--s) * var(--pad) * 2px) * var(--p, 0));
   border-image: var(--spr-bar-fill) 0 3 fill / 0 calc(var(--s) * 3px) stretch;
 }
 .px-progress__star {
   position: absolute;
   top: 0;
   left: calc(var(--s) * var(--pad) * 1px + (100% - var(--s) * var(--pad) * 2px) * var(--p, 0));
-  margin-left: calc(var(--s) * -5px);
   pointer-events: none;
+  line-height: 0;
+  transition: transform var(--t-fast) var(--ease-spring);
+}
+.px-progress:hover:not([aria-disabled="true"]) .px-progress__star {
+  transform: translateY(calc(var(--s) * -1px));
 }
 
-/* ---------- Window buttons (13x13 sprite + 7x7 icon) ---------- */
+/* ---------- Switch ---------- */
+.switch {
+  position: relative;
+  flex: none;
+  width: calc(var(--s) * 20px);
+  height: calc(var(--s) * 10px);
+  padding: 0;
+  border: 0;
+  background: var(--spr-switch-off) no-repeat center / 100% 100%;
+  image-rendering: pixelated;
+  cursor: pointer;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--s) * 1px);
+  left: calc(var(--s) * 1px);
+  width: calc(var(--s) * 8px);
+  height: calc(var(--s) * 8px);
+  background: var(--spr-switch-knob) no-repeat center / 100% 100%;
+  image-rendering: pixelated;
+  transition: transform var(--t-med) var(--ease-spring);
+}
+.switch[aria-checked="true"] {
+  background-image: var(--spr-switch-on);
+}
+.switch[aria-checked="true"]::after {
+  transform: translateX(calc(var(--s) * 10px));
+}
+
+/* ---------- Segmented control: a card holding plain options; the chosen one gets a button frame ---------- */
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 1px;
+  border: calc(var(--s) * 3px) solid transparent;
+  border-image: var(--spr-frame-input) 3 fill / calc(var(--s) * 3px) stretch;
+  image-rendering: pixelated;
+}
+.segmented .px-btn {
+  min-height: 24px;
+  padding: 0 6px;
+  border-image: none;
+  color: var(--ink-soft);
+}
+.segmented .px-btn:hover:not(:disabled) {
+  transform: none;
+  border-image: none;
+  color: var(--ink);
+}
+.segmented .px-btn.is-active,
+.segmented .px-btn.is-active:hover:not(:disabled) {
+  border-image: var(--spr-frame-btn) 3 fill / calc(var(--s) * 3px) stretch;
+  color: var(--ink);
+}
+
+/* ---------- Window buttons ---------- */
 .win-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: calc(var(--s) * 13px);
-  height: calc(var(--s) * 13px);
+  width: 30px;
+  height: 26px;
   padding: 0;
-  border: 0;
-  background: var(--spr-win-btn-normal) no-repeat center / 100% 100%;
+  border: calc(var(--s) * 3px) solid transparent;
+  border-image: var(--spr-frame-btn) 3 fill / calc(var(--s) * 3px) stretch;
+  background: none;
   image-rendering: pixelated;
   cursor: pointer;
+  transition: transform var(--t-fast);
 }
 .win-btn:hover {
-  background-image: var(--spr-win-btn-hover);
+  border-image-source: var(--spr-frame-btn-hover);
 }
 .win-btn:active {
-  transform: translateY(calc(var(--s) * 1px));
+  transform: translateY(calc(var(--s) * 0.5px));
 }
-.win-btn:focus-visible {
-  outline: calc(var(--s) * 1px) solid var(--ink);
-  outline-offset: calc(var(--s) * 1px);
+.win-btn--close:hover {
+  border-image-source: var(--spr-frame-btn-on);
+}
+.win-btn--close:hover .px-sprite {
+  filter: brightness(0) invert(1);
 }

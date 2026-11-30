@@ -1,15 +1,39 @@
 import { useMemo, type MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
+import { convertFileSrc } from "@tauri-apps/api/core";
+import { EmptyState } from "../components/EmptyState";
 import { Marquee } from "../components/Marquee";
 import { PixelButton } from "../components/PixelButton";
 import { Sprite } from "../components/Sprite";
+import { TrackListHeader } from "../components/TrackListHeader";
 import { TrackMenus } from "../components/TrackMenus";
+import { ViewHeader } from "../components/ViewHeader";
 import { VirtualTrackList } from "../components/VirtualTrackList";
+import type { Playlist } from "../ipc/types";
 import { tracksOfPlaylist } from "../lib/playlists";
 import { useLibraryStore } from "../state/libraryStore";
 import { useNavStore } from "../state/navStore";
 import { usePlayerStore } from "../state/playerStore";
 import { usePlaylistMenuStore } from "../state/playlistMenuStore";
+
+function PlaylistCard({ playlist, onMenu }: { playlist: Playlist; onMenu: (e: MouseEvent<HTMLElement>) => void }) {
+  const { t } = useTranslation();
+  const openPlaylist = useNavStore((s) => s.openPlaylist);
+  const cover = useMemo(() => (playlist.coverPath ? convertFileSrc(playlist.coverPath) : null), [playlist.coverPath]);
+  return (
+    <button
+      type="button"
+      className="pl-card"
+      data-marquee-host
+      onClick={() => openPlaylist(playlist.id)}
+      onContextMenu={onMenu}
+    >
+      <span className="pl-card__cover">{cover && <img src={cover} alt="" loading="lazy" draggable={false} />}</span>
+      <Marquee className="pl-card__name" text={playlist.name} />
+      <span className="pl-card__meta muted">{t("playlists.tracks", { count: playlist.trackCount })}</span>
+    </button>
+  );
+}
 
 export function PlaylistsView() {
   const { t } = useTranslation();
@@ -27,78 +51,78 @@ export function PlaylistsView() {
     [tracks, members, openedId],
   );
 
-  // Right click on empty space: `playlistId` null = the list, otherwise that playlist.
+  // Right click: `playlistId` null = the list, otherwise that playlist.
   const openMenu = (e: MouseEvent<HTMLElement>, playlistId: number | null) => {
     e.preventDefault();
     e.stopPropagation();
     usePlaylistMenuStore.getState().openMenu(e.clientX, e.clientY, playlistId);
   };
+  const play = () => usePlayerStore.getState().playTracks(playlistTracks);
+  const addSongs = (id: number) => usePlaylistMenuStore.getState().openPicker(id);
 
   const body = playlist ? (
-    <section
-      className="view"
-      aria-labelledby="view-playlist"
-      onContextMenu={(e) => openMenu(e, playlist.id)}
-    >
-      <header className="view__head view__head--back" data-marquee-host>
-        <PixelButton variant="mini" aria-label={t("common.back")} onClick={() => openPlaylist(null)}>
-          <Sprite name="icon-back" w={7} h={7} />
+    <section className="view" aria-labelledby="view-playlist" onContextMenu={(e) => openMenu(e, playlist.id)}>
+      <ViewHeader
+        id="view-playlist"
+        icon="icon-star"
+        title={<Marquee text={playlist.name} always />}
+        sub={t("playlists.tracks", { count: playlistTracks.length })}
+        onBack={() => openPlaylist(null)}
+      >
+        <PixelButton onClick={() => addSongs(playlist.id)}>{t("playlists.addSongs")}</PixelButton>
+        <PixelButton className="px-btn--primary-solid" onClick={play} disabled={playlistTracks.length === 0}>
+          <Sprite name="icon-play" w={9} h={9} className="btn-glyph" />
+          {t("playlistMenu.play")}
         </PixelButton>
-        <h2 id="view-playlist" className="view__title ellipsis">
-          <Marquee text={playlist.name} always />
-        </h2>
-      </header>
+      </ViewHeader>
       {error ? (
-        <p className="muted">{error}</p>
+        <EmptyState title={error} />
       ) : playlistTracks.length === 0 ? (
-        <div className="view__empty">
-          <p className="muted">{t("playlists.emptyPlaylist")}</p>
-          <PixelButton onClick={() => usePlaylistMenuStore.getState().openPicker(playlist.id)}>
+        <EmptyState title={t("playlists.emptyPlaylist")} text={t("playlists.emptyPlaylistHint")}>
+          <PixelButton className="px-btn--primary-solid" onClick={() => addSongs(playlist.id)}>
             {t("playlists.addSongs")}
           </PixelButton>
-        </div>
+        </EmptyState>
       ) : (
-        <VirtualTrackList
-          tracks={playlistTracks}
-          playlistId={playlist.id}
-          onPlay={(picked) => usePlayerStore.getState().playTracks(playlistTracks, picked.id)}
-        />
+        <>
+          <TrackListHeader />
+          <VirtualTrackList
+            tracks={playlistTracks}
+            playlistId={playlist.id}
+            onPlay={(picked) => usePlayerStore.getState().playTracks(playlistTracks, picked.id)}
+          />
+        </>
       )}
     </section>
   ) : (
-    <section
-      className="view"
-      aria-labelledby="view-playlists"
-      onContextMenu={(e) => openMenu(e, null)}
-    >
-      <header className="view__head">
-        <h2 id="view-playlists" className="view__title">
-          {t("playlists.title")}
-        </h2>
-      </header>
+    <section className="view" aria-labelledby="view-playlists" onContextMenu={(e) => openMenu(e, null)}>
+      <ViewHeader
+        id="view-playlists"
+        icon="icon-star"
+        title={t("playlists.title")}
+        sub={t("playlists.count", { count: playlists.length })}
+      />
       {error ? (
-        <p className="muted">{error}</p>
-      ) : playlists.length === 0 ? (
-        <p className="muted">{t("playlists.empty")}</p>
+        <EmptyState title={error} />
       ) : (
         <>
-          <div className="cards view__scroll">
+          <div className="pl-grid view__scroll">
+            <button
+              type="button"
+              className="pl-card pl-card--new"
+              onClick={() => usePlaylistMenuStore.getState().openName({ mode: "create" })}
+            >
+              <span className="pl-card__cover pl-card__cover--new" aria-hidden="true">
+                +
+              </span>
+              <span className="pl-card__name">{t("playlists.new")}</span>
+              <span className="pl-card__meta muted">{t("playlists.newHint")}</span>
+            </button>
             {playlists.map((p) => (
-              <PixelButton
-                key={p.id}
-                variant="nav"
-                data-marquee-host
-                onClick={() => openPlaylist(p.id)}
-                onContextMenu={(e) => openMenu(e, p.id)}
-              >
-                <Marquee className="card-text" text={p.name} />
-                <span className="card-text muted">{t("playlists.tracks", { count: p.trackCount })}</span>
-              </PixelButton>
+              <PlaylistCard key={p.id} playlist={p} onMenu={(e) => openMenu(e, p.id)} />
             ))}
           </div>
-          <p className="view__hint muted ellipsis" title={t("playlists.hint")}>
-            {t("playlists.hint")}
-          </p>
+          <p className="view__hint">{t("playlists.hint")}</p>
         </>
       )}
     </section>

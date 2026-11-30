@@ -10,13 +10,13 @@
 //   src/lib/themes.generated.ts             theme list for the picker + SPRITES (size of every sprite)
 //
 // Sprite format: one char = one palette letter, "." = transparent.
-// The 12 base letters are required in every theme.json. A theme may add EXTRA letters
+// The 13 base letters are required in every theme.json. A theme may add EXTRA letters
 // (any other single letter or digit) for its own sprites: they only exist in that theme.
 // Animated sprites: several frames in ONE file separated by a line with ---, plus an
 // optional "# order: 0 1 2 1" line (playback order, frames may repeat) and an optional
 // "# fps: 12" line (default 8). The PNG is a
 // horizontal strip with one cell per entry of the order.
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import pngjs from "pngjs";
@@ -28,7 +28,7 @@ const themesDir = join(root, "art", "themes");
 const outRoot = join(root, "public", "assets", "sprites");
 
 const DEFAULT_THEME = "pink";
-const REQUIRED_LETTERS = ["a", "h", "d", "s", "l", "p", "q", "b", "y", "w", "t", "i"];
+const REQUIRED_LETTERS = ["a", "h", "d", "s", "l", "p", "q", "b", "y", "w", "t", "i", "e"];
 
 // Strip BOM (Windows PowerShell 5.1 adds one with -Encoding utf8)
 const readText = (p) => readFileSync(p, "utf8").replace(/^\uFEFF/, "");
@@ -172,6 +172,9 @@ const generated = []; // { theme, names, sizes }
 for (const theme of themes) {
   mkdirSync(join(outRoot, theme.id), { recursive: true });
   const files = spriteFiles(theme.id);
+  // PNGs whose sprite source is gone would be shipped for nothing: remove them.
+  for (const f of readdirSync(join(outRoot, theme.id)))
+    if (f.endsWith(".png") && !files.has(basename(f, ".png"))) rmSync(join(outRoot, theme.id, f));
   const sizes = {};
   for (const [name, path] of [...files].sort(([a], [b]) => a.localeCompare(b))) {
     const info = renderSprite(theme, name, path);

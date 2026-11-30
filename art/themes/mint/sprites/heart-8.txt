@@ -1,7 +1,7 @@
-.EE..EE.
-EGfEEGfE
-EffEEffE
-.EE..EE.
-EGfEEGfE
-EffEEffE
-.EE..EE.
+.OO.OO..
+OIHOHHO.
+OHHGHHO.
+.OGGGO..
+OHHGHHO.
+OHHOHGO.
+.OO.OO..

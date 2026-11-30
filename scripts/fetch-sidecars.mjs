@@ -34,7 +34,8 @@ const HEX64 = /^[0-9a-f]{64}$/;
 // Only these prefixes are allowed (supply-chain hygiene).
 const ALLOWED_PREFIXES = [
   "https://github.com/yt-dlp/yt-dlp/releases/download/",
-  "https://github.com/yt-dlp/FFmpeg-Builds/releases/download/",
+  // Versioned FFmpeg builds by Gyan Doshi: tagged releases are kept, unlike daily autobuilds.
+  "https://github.com/GyanD/codexffmpeg/releases/download/",
 ];
 
 function pinned(value, label) {
@@ -56,7 +57,7 @@ function ffmpegUrl() {
   const { tag, asset } = LOCK.ffmpeg;
   if (!/^[A-Za-z0-9._-]+$/.test(tag ?? "")) throw new Error(`Bad ffmpeg tag: ${tag}`);
   if (!/^[A-Za-z0-9._-]+\.zip$/.test(asset ?? "")) throw new Error(`Bad ffmpeg asset: ${asset}`);
-  return `https://github.com/yt-dlp/FFmpeg-Builds/releases/download/${tag}/${asset}`;
+  return `https://github.com/GyanD/codexffmpeg/releases/download/${tag}/${asset}`;
 }
 
 function assertAllowed(url) {

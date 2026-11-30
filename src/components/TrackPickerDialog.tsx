@@ -3,7 +3,7 @@ import { useDeferredValue, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { addToPlaylist } from "../ipc/commands";
 import { filterTracks } from "../lib/search";
-import { estimateRowHeight } from "../lib/rowHeight";
+import { estimatePickRowHeight } from "../lib/rowHeight";
 import { useErrorText } from "../lib/useErrorText";
 import { useLibraryStore } from "../state/libraryStore";
 import { usePlaylistMenuStore } from "../state/playlistMenuStore";
@@ -45,7 +45,7 @@ function PickerForm({ playlistId, name }: { playlistId: number; name: string }) 
   const virtualizer = useVirtualizer({
     count: visible.length,
     getScrollElement: () => scrollRef.current,
-    estimateSize: estimateRowHeight,
+    estimateSize: estimatePickRowHeight,
     getItemKey: (i) => visible[i].id,
     overscan: 8,
   });

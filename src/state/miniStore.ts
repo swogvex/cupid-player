@@ -1,6 +1,5 @@
 import { create } from "zustand";
 import { setMiniMode } from "../ipc/commands";
-import { applyCssScale, setScaleMode } from "../lib/scale";
 
 type MiniState = {
   mini: boolean;
@@ -19,9 +18,7 @@ export const useMiniStore = create<MiniState>((set, get) => ({
     set({ busy: true });
     try {
       await setMiniMode(on);
-      setScaleMode(on ? "mini" : "full");
       set({ mini: on });
-      applyCssScale();
     } catch (e) {
       console.error("mini: could not switch mode", e);
     } finally {

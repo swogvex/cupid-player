@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "cupid-player",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "identifier": "com.swogvex.cupidplayer",
   "build": {
     "beforeDevCommand": "pnpm dev",
@@ -14,8 +14,8 @@
       {
         "label": "main",
         "title": "cupid player",
-        "width": 880,
-        "height": 520,
+        "width": 960,
+        "height": 600,
         "minWidth": 736,
         "minHeight": 432,
         "decorations": false,
@@ -66,8 +66,7 @@
       "../THIRD-PARTY-NOTICES.md": "licenses/THIRD-PARTY-NOTICES.md",
       "../licenses/GPL-3.0.txt": "licenses/GPL-3.0.txt",
       "../public/assets/fonts/OFL-PixelifySans.txt": "licenses/OFL-PixelifySans.txt",
-      "../public/assets/fonts/OFL-Galmuri.txt": "licenses/OFL-Galmuri.txt",
-      "../public/assets/fonts/OFL-DotGothic16.txt": "licenses/OFL-DotGothic16.txt"
+      "../public/assets/fonts/OFL-Nunito.txt": "licenses/OFL-Nunito.txt"
     },
     "createUpdaterArtifacts": true,
     "externalBin": [

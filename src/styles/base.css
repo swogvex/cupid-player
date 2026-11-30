@@ -1,19 +1,4 @@
-@font-face {
-  font-family: "Pixelify Sans";
-  src: url("/assets/fonts/pixelify-sans-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: block;
-}
-
-:root {
-  font-family: var(--font-pixel);
-  text-rendering: optimizeSpeed;
-}
-
-img {
-  image-rendering: pixelated;
-}
+/* Reset, app frame, title bar and shared motion. */
 
 *,
 *::before,
@@ -28,123 +13,204 @@ body,
   margin: 0;
 }
 
-body {
-  background: var(--bg);
+:root {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
   color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
   overflow: hidden;
-  font-size: calc(var(--s) * 8px);
-  image-rendering: pixelated;
+  background: var(--bg);
   user-select: none;
 }
 
-/* Bars (if any) use --bg; the frame is centred. */
-.letterbox {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  place-items: center;
-  background: var(--bg);
-  overflow: hidden;
+button,
+input {
+  font: inherit;
+  color: inherit;
 }
 
-/* --lw/--lh are unitless logical sizes set by scale.ts (352x208 unless maximized). */
-.frame {
+img {
+  image-rendering: pixelated;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+.ellipsis {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Thin themed scrollbars everywhere. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent) 55%, transparent) transparent;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* ---------- App frame ---------- */
+.app {
   position: relative;
-  width: calc(var(--s) * var(--lw) * 1px);
-  height: calc(var(--s) * var(--lh) * 1px);
+  image-rendering: pixelated;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  background: var(--panel);
-  border: calc(var(--s) * 1px) solid var(--line);
+  overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--accent-hi) 22%, transparent), transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, color-mix(in srgb, var(--panel-2) 55%, transparent), transparent 70%),
+    var(--spr-bg-tile, none) repeat left top / calc(var(--s) * 48px) calc(var(--s) * 48px),
+    var(--bg);
 }
 
-/* ---------- Title bar (24 logical px) ---------- */
+.shell {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) var(--player-h);
+  grid-template-areas:
+    "side main"
+    "player player";
+  gap: var(--gap);
+  padding: var(--gap);
+}
+
+/* ---------- Title bar ---------- */
 .titlebar {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   flex: none;
-  height: calc(var(--s) * 24px);
-  display: flex;
+  height: var(--titlebar-h);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  padding: 0 calc(var(--s) * 4px);
-  background: var(--titlebar-bg, var(--line));
-  box-shadow: inset 0 calc(var(--s) * 1px) 0 var(--titlebar-hi, var(--panel-2));
-  color: var(--titlebar-ink, var(--ink));
-  font-size: calc(var(--s) * 8px);
-  line-height: 1;
+  padding: 0 8px 0 14px;
+  isolation: isolate;
+  overflow: hidden;
+  /* No background of its own: the title bar is part of the same canvas as the app. */
+  color: var(--ink);
 }
 
-/* Picot-lace edge hanging below the bar */
-.titlebar::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 100%;
-  height: calc(var(--s) * 3px);
-  background: var(--spr-lace-6x3) repeat-x left top / calc(var(--s) * 6px) calc(var(--s) * 3px);
-  image-rendering: pixelated;
-  pointer-events: none;
-}
-
-.titlebar .px-sprite {
+.titlebar .px-sprite,
+.titlebar .px-anim {
   pointer-events: none;
 }
 
 .titlebar__title {
   display: flex;
   align-items: center;
-  gap: calc(var(--s) * 3px);
-  text-shadow: calc(var(--s) * 1px) calc(var(--s) * 1px) 0 var(--titlebar-shadow, var(--panel-2));
+  gap: 8px;
+  min-width: 0;
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--panel-2) 70%, transparent);
 }
 
 .titlebar__center {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: calc(var(--s) * 3px);
+  gap: 6px;
   pointer-events: none;
 }
 
 .titlebar__buttons {
+  justify-self: end;
   display: flex;
-  gap: calc(var(--s) * 2px);
+  gap: 4px;
 }
 
-/* ---------- Lazo con destellos ---------- */
-.bow {
-  position: relative;
-  display: flex;
+/* ---------- Shared motion ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
-.bow__glint {
-  position: absolute;
-  top: 0;
-}
-.bow__glint--l { left: calc(var(--s) * 1px); }
-.bow__glint--r { left: calc(var(--s) * 33px); }
 
-/* ---------- Vaivén suave del corazón con alas (8 posiciones en 1 s = 8 fps) ---------- */
-@keyframes bob {
-  0%, 12.49% { transform: translateY(0); }
-  12.5%, 24.99% { transform: translateY(0); }
-  25%, 37.49% { transform: translateY(calc(var(--s) * -1px)); }
-  37.5%, 49.99% { transform: translateY(calc(var(--s) * -1px)); }
-  50%, 62.49% { transform: translateY(calc(var(--s) * -2px)); }
-  62.5%, 74.99% { transform: translateY(calc(var(--s) * -1px)); }
-  75%, 87.49% { transform: translateY(calc(var(--s) * -1px)); }
-  87.5%, 100% { transform: translateY(0); }
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
-.bob {
-  animation: bob 1s steps(1, end) infinite;
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Soft float for ornaments: sub-pixel motion on top of the frame animation. */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(calc(var(--s) * -1.25px));
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Animations stop while the window is hidden or minimised (see lib/visibility.ts). */
+:root[data-paused="true"] *,
+:root[data-paused="true"] *::before,
+:root[data-paused="true"] *::after {
+  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bob {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
   }
 }
