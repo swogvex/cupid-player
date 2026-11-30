@@ -16,13 +16,13 @@ cupid player runs these as separate processes; it does not link against them.
 - Source code: https://github.com/yt-dlp/yt-dlp (release tag `2026.08.19`).
 - Full text of the GPL: `licenses/GPL-3.0.txt`.
 
-### FFmpeg (GPL build)
+### FFmpeg 9.0.2 (GPL build)
 
 - Used to convert the downloaded audio to opus.
-- Build: `ffmpeg-N-127709-g5993347a1b-win64-gpl.zip`, release `autobuild-2026-10-19-19-51` of
-  https://github.com/yt-dlp/FFmpeg-Builds. That repository contains the scripts that produce the
-  build; FFmpeg's own source is at https://github.com/FFmpeg/FFmpeg (revision `5993347a1b`).
-- License: this is the `gpl` variant, licensed under the **GNU General Public License**.
+- Build: `ffmpeg-9.0.2-essentials_build.zip`, release `9.0.2` of
+  https://github.com/GyanD/codexffmpeg (builds by Gyan Doshi, https://www.gyan.dev/ffmpeg/builds/).
+  FFmpeg's own source is at https://github.com/FFmpeg/FFmpeg (tag `n9.0.2`).
+- License: this build is licensed under the **GNU General Public License v3**.
   Full text: `licenses/GPL-3.0.txt`. FFmpeg is a trademark of Fabrice Bellard.
 - If you cannot obtain the source code for these binaries, open an issue at
   https://github.com/swogvex/cupid-player/issues and it will be provided.
