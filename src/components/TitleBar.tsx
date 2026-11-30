@@ -6,11 +6,11 @@ import { useSettingsStore } from "../state/settingsStore";
 import { AnimSprite } from "./AnimSprite";
 import { Sprite } from "./Sprite";
 
-type WinButtonProps = { icon: string; label: string; onClick: () => void };
+type WinButtonProps = { icon: string; label: string; onClick: () => void; danger?: boolean };
 
-function WinButton({ icon, label, onClick }: WinButtonProps) {
+function WinButton({ icon, label, onClick, danger = false }: WinButtonProps) {
   return (
-    <button type="button" className="win-btn" aria-label={label} title={label} onClick={onClick}>
+    <button type="button" className={danger ? "win-btn win-btn--close" : "win-btn"} aria-label={label} title={label} onClick={onClick}>
       <Sprite name={icon} w={7} h={7} />
     </button>
   );
@@ -31,7 +31,7 @@ export function TitleBar() {
         {t("app.title")}
       </span>
 
-      <div className="titlebar__center" aria-hidden="true">
+      <div className="titlebar__center" aria-hidden="true" data-tauri-drag-region>
         {ownArt ? (
           <>
             <AnimSprite name="twinkle-7" />
@@ -69,7 +69,7 @@ export function TitleBar() {
         <WinButton icon="win-icon-mini" label={t("window.mini")} onClick={() => void toggleMini()} />
         <WinButton icon="win-icon-min" label={t("window.minimize")} onClick={() => void minimizeWindow()} />
         <WinButton icon="win-icon-max" label={t("window.maximize")} onClick={() => void toggleMaximizeWindow()} />
-        <WinButton icon="win-icon-close" label={t("window.close")} onClick={() => void closeWindow()} />
+        <WinButton icon="win-icon-close" label={t("window.close")} onClick={() => void closeWindow()} danger />
       </div>
     </header>
   );

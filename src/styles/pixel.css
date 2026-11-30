@@ -1,5 +1,5 @@
-/* All sizes are logical pixels multiplied by --s.
-   Sprite images come from --spr-<name> variables (generated per theme in themes.css). */
+/* Building blocks: sprites, panels, buttons, inputs, sliders, switches.
+   The chrome is drawn with CSS; the pixel art (sprites) keeps its crisp integer pixels via --s. */
 
 .px-sprite {
   display: inline-block;
@@ -7,8 +7,7 @@
   image-rendering: pixelated;
 }
 
-/* ---------- Frame animation: a horizontal strip + steps() ----------
-   AnimSprite sets --sheet-w (strip width in logical px), --frames and the duration. */
+/* Frame animation: a horizontal strip + steps(). AnimSprite sets --sheet-w, --frames and the duration. */
 .px-anim {
   display: inline-block;
   flex: none;
@@ -21,30 +20,37 @@
   animation-iteration-count: infinite;
 }
 @keyframes px-sheet {
-  from { background-position: 0 0; }
-  to { background-position: calc(var(--s) * var(--sheet-w) * -1px) 0; }
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: calc(var(--s) * var(--sheet-w) * -1px) 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .px-anim {
-    animation: none; /* shows the first frame */
+    animation: none !important; /* first frame */
   }
 }
 
-/* ---------- Panel (9-slice 12x12, corner 4) ---------- */
-.px-panel {
-  box-sizing: border-box;
-  border: calc(var(--s) * 4px) solid transparent;
-  border-image: var(--spr-panel) 4 fill / calc(var(--s) * 4px) stretch;
-  image-rendering: pixelated;
-  padding: calc(var(--s) * 2px);
-  color: var(--ink);
+.px-flip {
+  transform: scaleX(-1);
 }
 
-/* Panel with corner ornaments (4 <i> children added by PixelPanel) */
-.px-panel--deco {
+/* ---------- Panel ---------- */
+.px-panel {
   position: relative;
-  padding: calc(var(--s) * 3px);
+  min-width: 0;
+  min-height: 0;
+  padding: 12px;
+  color: var(--ink);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 70%, var(--panel-2)), var(--surface));
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm), var(--inner-hi);
 }
+
+/* Corner ornaments (4 <i> added by PixelPanel `deco`): the theme's tiny motif, softly twinkling. */
 .px-corner {
   position: absolute;
   z-index: 0;
@@ -53,184 +59,354 @@
   background: var(--spr-corner-7) no-repeat center / 100% 100%;
   image-rendering: pixelated;
   pointer-events: none;
+  opacity: 0.5;
 }
-.px-corner--tl { top: 0; left: 0; }
-.px-corner--tr { top: 0; right: 0; transform: scaleX(-1); }
-.px-corner--bl { bottom: 0; left: 0; transform: scaleY(-1); }
-.px-corner--br { bottom: 0; right: 0; transform: scale(-1, -1); }
+.px-corner--tl {
+  top: 6px;
+  left: 6px;
+}
+.px-corner--tr {
+  top: 6px;
+  right: 6px;
+  transform: scaleX(-1);
+}
+.px-corner--bl {
+  bottom: 6px;
+  left: 6px;
+  transform: scaleY(-1);
+}
+.px-corner--br {
+  bottom: 6px;
+  right: 6px;
+  transform: scale(-1, -1);
+}
 
-/* ---------- Button (9-slice 8x8, corner 3) ---------- */
+/* ---------- Buttons ---------- */
 .px-btn {
-  box-sizing: border-box;
-  border: calc(var(--s) * 3px) solid transparent;
-  border-image: var(--spr-button-normal) 3 fill / calc(var(--s) * 3px) stretch;
-  image-rendering: pixelated;
-  background: none;
-  padding: calc(var(--s) * 1px) calc(var(--s) * 4px);
-  font: inherit;
-  font-size: calc(var(--s) * 8px);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: linear-gradient(180deg, var(--panel-2), color-mix(in srgb, var(--panel-2) 80%, var(--panel)));
+  box-shadow: var(--shadow-sm), var(--inner-hi);
+  font-weight: 700;
   line-height: 1;
+  white-space: nowrap;
   color: var(--ink);
   cursor: pointer;
+  transition:
+    transform var(--t-fast) var(--ease-out),
+    background-color var(--t-fast),
+    border-color var(--t-fast),
+    box-shadow var(--t-fast),
+    color var(--t-fast);
 }
 .px-btn:hover:not(:disabled) {
-  border-image-source: var(--spr-button-hover);
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md), var(--inner-hi);
 }
-.px-btn:active:not(:disabled),
-.px-btn.is-active {
-  border-image-source: var(--spr-button-pressed);
+.px-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+  box-shadow: var(--shadow-sm);
+}
+.px-btn.is-active,
+.px-btn--primary-solid {
+  border-color: transparent;
+  background: var(--accent-grad);
+  color: var(--on-accent);
+  box-shadow: 0 4px 12px -4px var(--glow), var(--inner-hi);
+}
+.px-btn.is-active:hover:not(:disabled),
+.px-btn--primary-solid:hover:not(:disabled) {
+  background: var(--accent-grad);
+  filter: brightness(1.05);
 }
 .px-btn:disabled {
-  border-image-source: var(--spr-button-disabled);
-  color: var(--ink-soft);
+  opacity: 0.5;
   cursor: not-allowed;
+  box-shadow: none;
 }
 .px-btn:focus-visible {
-  outline: calc(var(--s) * 1px) solid var(--ink);
-  outline-offset: calc(var(--s) * 1px);
-}
-.px-btn--icon {
-  padding: calc(var(--s) * 2px);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.px-btn--nav {
-  width: 100%;
-  text-align: left;
+  box-shadow: var(--focus-ring);
 }
 
-/* ---------- Round buttons (9-slice 12x12, corner 5). FIXED sizes. ----------
-   ctl = player controls (20 / 24 px), mini = small round button (14 px). */
+/* Round icon buttons: ctl = player controls, mini = small icon button. */
 .px-btn--ctl,
 .px-btn--mini {
+  flex: none;
   padding: 0;
-  border-width: calc(var(--s) * 5px);
-  border-image: var(--spr-ctl-normal) 5 fill / calc(var(--s) * 5px) stretch;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  overflow: visible;
+  border-radius: var(--r-pill);
 }
 .px-btn--ctl {
-  width: calc(var(--s) * 20px);
-  height: calc(var(--s) * 20px);
+  width: 32px;
+  height: 32px;
+  min-height: 0;
 }
 .px-btn--ctl.px-btn--lg {
-  width: calc(var(--s) * 24px);
-  height: calc(var(--s) * 24px);
+  width: 38px;
+  height: 38px;
+  border-color: transparent;
+  background: var(--accent-grad);
+  box-shadow: 0 6px 16px -6px var(--glow), var(--inner-hi);
+}
+.px-btn--ctl.px-btn--lg:hover:not(:disabled) {
+  background: var(--accent-grad);
+  filter: brightness(1.06);
+  transform: scale(1.05);
+}
+.px-btn--ctl.px-btn--lg .px-sprite {
+  filter: brightness(0) invert(1); /* white glyph on the accent */
 }
 .px-btn--mini {
-  width: calc(var(--s) * 14px);
-  height: calc(var(--s) * 14px);
-  flex: none;
+  width: 28px;
+  height: 28px;
+  min-height: 0;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
 }
-.px-btn--ctl:hover:not(:disabled),
 .px-btn--mini:hover:not(:disabled) {
-  border-image-source: var(--spr-ctl-hover);
+  background: var(--surface-hover);
+  border-color: transparent;
+  box-shadow: none;
 }
-.px-btn--ctl:active:not(:disabled),
-.px-btn--mini:active:not(:disabled) {
-  border-image-source: var(--spr-ctl-pressed);
+.px-btn--mini.is-active {
+  background: var(--surface-active);
+  color: var(--accent);
+  box-shadow: none;
+}
+.px-btn--mini.is-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
-/* Toggled-on round buttons: same pressed look as the active nav/language buttons.
-   The :hover variant keeps it pressed while the pointer is over it. */
-.px-btn--ctl.is-active,
-.px-btn--mini.is-active,
-.px-btn--ctl.is-active:hover:not(:disabled),
-.px-btn--mini.is-active:hover:not(:disabled) {
-  border-image-source: var(--spr-ctl-pressed);
+/* Navigation item */
+.px-btn--nav {
+  width: 100%;
+  justify-content: flex-start;
+  min-height: 32px;
+  padding: 0 10px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  font-weight: 700;
+}
+.px-btn--nav:hover:not(:disabled) {
+  transform: none;
+  background: var(--surface-hover);
+  border-color: transparent;
+  box-shadow: none;
 }
 
-/* ---------- Input (9-slice 8x8, corner 3) ---------- */
+/* ---------- Text input ---------- */
 .px-input {
-  box-sizing: border-box;
-  border: calc(var(--s) * 3px) solid transparent;
-  border-image: var(--spr-input-normal) 3 fill / calc(var(--s) * 3px) stretch;
-  image-rendering: pixelated;
-  background: none;
-  padding: calc(var(--s) * 1px) calc(var(--s) * 2px);
-  font: inherit;
-  font-size: calc(var(--s) * 8px);
-  line-height: 1;
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--panel-2) 85%, transparent);
+  box-shadow: inset 0 1px 2px var(--shadow-color);
+  font-weight: 600;
   color: var(--ink);
   outline: none;
-}
-.px-input:focus {
-  border-image-source: var(--spr-input-focus);
+  transition:
+    border-color var(--t-fast),
+    box-shadow var(--t-fast),
+    background-color var(--t-fast);
+  user-select: text;
 }
 .px-input::placeholder {
-  color: var(--ink-soft);
+  color: var(--ink-faint);
+}
+.px-input:hover {
+  border-color: var(--border-strong);
+}
+.px-input:focus {
+  border-color: var(--accent);
+  background: var(--panel-2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
-/* ---------- Rounded progress bar + knob ----------
-   Track and fill are 9x7 sprites: 3 px rounded cap | 3 px body | 3 px cap.
-   --p (0..1) and --pad (half the knob, logical px) are set inline by the component. */
+/* Input with a sprite icon on the left (search, link). */
+.input-icon {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.input-icon > .px-sprite,
+.input-icon > .px-anim {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 0.85;
+}
+.input-icon > .px-input {
+  padding-left: calc(18px + var(--s) * 7px);
+}
+
+/* ---------- Slider / progress: CSS track + the theme's pixel knob ----------
+   --p (0..1) and --pad (half the knob, art px) are set inline by the component. */
 .px-progress {
   --pad: 6;
+  --track: 5px;
   position: relative;
   height: calc(var(--s) * 11px);
   cursor: pointer;
   touch-action: none;
   user-select: none;
+  border-radius: var(--r-pill);
 }
 .px-progress[aria-disabled="true"] {
   cursor: not-allowed;
-  opacity: 0.6;
-}
-.px-progress:focus-visible {
-  outline: calc(var(--s) * 1px) solid var(--ink);
-  outline-offset: calc(var(--s) * 1px);
+  opacity: 0.55;
 }
 .px-progress__track,
 .px-progress__fill {
   position: absolute;
-  left: 0;
-  top: calc(var(--s) * 2px);
-  height: calc(var(--s) * 7px);
-  border-style: solid;
-  border-color: transparent;
-  border-width: 0 calc(var(--s) * 3px);
-  image-rendering: pixelated;
+  top: 50%;
+  left: calc(var(--s) * var(--pad) * 1px - var(--track) / 2);
+  height: var(--track);
+  margin-top: calc(var(--track) / -2);
+  border-radius: var(--r-pill);
+  transition: height var(--t-fast), margin var(--t-fast);
 }
 .px-progress__track {
-  right: 0;
-  border-image: var(--spr-bar-track) 0 3 fill / 0 calc(var(--s) * 3px) stretch;
+  right: calc(var(--s) * var(--pad) * 1px - var(--track) / 2);
+  background: color-mix(in srgb, var(--line) 55%, var(--panel-2));
+  box-shadow: inset 0 1px 1px var(--shadow-color);
 }
 .px-progress__fill {
-  min-width: calc(var(--s) * 6px); /* never narrower than the two caps */
-  width: calc(var(--s) * var(--pad) * 1px + (100% - var(--s) * var(--pad) * 2px) * var(--p, 0));
-  border-image: var(--spr-bar-fill) 0 3 fill / 0 calc(var(--s) * 3px) stretch;
+  width: calc(var(--track) + (100% - var(--s) * var(--pad) * 2px) * var(--p, 0));
+  background: var(--accent-grad);
+  box-shadow: 0 0 8px -1px var(--glow);
+}
+.px-progress:hover:not([aria-disabled="true"]) {
+  --track: 7px;
 }
 .px-progress__star {
   position: absolute;
   top: 0;
   left: calc(var(--s) * var(--pad) * 1px + (100% - var(--s) * var(--pad) * 2px) * var(--p, 0));
-  margin-left: calc(var(--s) * -5px);
   pointer-events: none;
+  line-height: 0;
+  filter: drop-shadow(0 1px 1px var(--shadow-color));
+  transition: transform var(--t-fast) var(--ease-spring);
+}
+.px-progress:hover:not([aria-disabled="true"]) .px-progress__star {
+  transform: scale(1.15);
 }
 
-/* ---------- Window buttons (13x13 sprite + 7x7 icon) ---------- */
+/* ---------- Switch ---------- */
+.switch {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--line) 60%, var(--panel-2));
+  box-shadow: inset 0 1px 2px var(--shadow-color);
+  cursor: pointer;
+  transition: background-color var(--t-med), border-color var(--t-med);
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  transition: transform var(--t-med) var(--ease-spring);
+}
+.switch[aria-checked="true"] {
+  border-color: transparent;
+  background: var(--accent-grad);
+}
+.switch[aria-checked="true"]::after {
+  transform: translateX(16px);
+}
+
+/* ---------- Segmented control ---------- */
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--line) 25%, var(--panel-2));
+}
+.segmented .px-btn {
+  min-height: 26px;
+  padding: 0 12px;
+  border-color: transparent;
+  border-radius: var(--r-xs);
+  background: transparent;
+  box-shadow: none;
+}
+.segmented .px-btn:hover:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- Window buttons ---------- */
 .win-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: calc(var(--s) * 13px);
-  height: calc(var(--s) * 13px);
+  width: 30px;
+  height: 26px;
   padding: 0;
   border: 0;
-  background: var(--spr-win-btn-normal) no-repeat center / 100% 100%;
-  image-rendering: pixelated;
+  border-radius: var(--r-xs);
+  background: color-mix(in srgb, var(--panel-2) 78%, transparent);
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
+  transition: background-color var(--t-fast), transform var(--t-fast);
 }
 .win-btn:hover {
-  background-image: var(--spr-win-btn-hover);
+  background: var(--panel-2);
 }
 .win-btn:active {
-  transform: translateY(calc(var(--s) * 1px));
+  transform: scale(0.92);
 }
-.win-btn:focus-visible {
-  outline: calc(var(--s) * 1px) solid var(--ink);
-  outline-offset: calc(var(--s) * 1px);
+.win-btn--close:hover {
+  background: #e0465f;
+}
+.win-btn--close:hover .px-sprite {
+  filter: brightness(0) invert(1);
+}
+
+/* Selected option of a segmented control: a raised light pill, readable in every theme. */
+.segmented .px-btn.is-active,
+.segmented .px-btn.is-active:hover:not(:disabled) {
+  background: var(--panel-2);
+  color: var(--accent-deep);
+  box-shadow: var(--shadow-sm), var(--inner-hi);
+  filter: none;
+}
+:root[data-theme="midnight"] .segmented .px-btn.is-active {
+  background: var(--accent);
+  color: #fff;
 }

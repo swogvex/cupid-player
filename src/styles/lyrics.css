@@ -1,52 +1,9 @@
-/* H10 Lyrics view. Logical px multiplied by --px (defined on .shell). */
-
-/* Japanese glyphs: Pixelify Sans has none, so DotGothic16 (OFL) is the fallback. */
-@font-face {
-  font-family: "DotGothic16";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/assets/fonts/dotgothic16-japanese-400.woff2") format("woff2");
-}
-
-/* Hangul: Galmuri9 (OFL), a 10 px bitmap-style font. It has more room per syllable than
-   the 8 px Galmuri7, so the strokes look lighter. Korean lyrics are drawn at 10 logical px
-   (see below) so every font pixel lands on whole screen pixels at each scale. */
-@font-face {
-  font-family: "Galmuri9";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/assets/fonts/galmuri9.woff2") format("woff2");
-  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7FF;
-}
+/* Lyrics: karaoke-style, centred lines; the active one grows and glows, the rest fade away. */
 
 .lyrics__box,
 .lyrics__plain {
-  font-family: var(--font-pixel), "Galmuri9", "DotGothic16", sans-serif;
-}
-
-/* Korean songs: 10 px text for Galmuri9 (the view sets lang="ko" when it sees hangul). */
-.lyrics__box[lang="ko"],
-.lyrics__plain[lang="ko"] {
-  font-size: calc(var(--px) * 10);
-}
-
-.lyrics__box[lang="ko"] .lyric {
-  line-height: calc(var(--px) * 12);
-}
-
-.lyrics__box[lang="ko"] .lyric::before {
-  margin-top: calc(var(--px) * 3); /* keeps the marker centered on the taller line */
-}
-
-.lyrics__plain[lang="ko"] .lyrics__plain-text {
-  line-height: calc(var(--px) * 12);
-}
-
-/* Title icon: the theme's own heart-like motif (loaded after themeart.css on purpose). */
-.content-panel[data-view="lyrics"] .view__title::before {
-  background-image: var(--spr-deco-heart);
+  /* Japanese and Korean use the crisp system fonts of Windows. */
+  font-family: var(--font-ui), "Yu Gothic UI", "Meiryo UI", "Malgun Gothic", sans-serif;
 }
 
 .lyrics {
@@ -59,157 +16,126 @@
 }
 
 .lyrics__box {
-  position: relative; /* offsetParent of the lines: used to center the active one */
+  position: relative; /* offsetParent of the lines: used to centre the active one */
   overflow-x: hidden;
-  overscroll-behavior: contain;
-  /* Room above and below so the first and last lines can reach the middle. */
-  padding-block: 30vh;
   padding-block: 40cqh;
+  mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 78%, transparent 100%);
 }
 
 .lyric {
-  appearance: none;
-  box-sizing: border-box;
-  display: flex;
-  align-items: flex-start;
-  gap: calc(var(--px) * 3);
+  display: block;
   width: 100%;
   margin: 0;
-  padding: calc(var(--px) * 2) calc(var(--px) * 3);
+  padding: 6px 24px;
   border: 0;
+  border-radius: var(--r-md);
   background: none;
-  font: inherit;
-  line-height: calc(var(--px) * 10);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
   color: var(--ink-soft);
-  text-align: left;
+  opacity: 0.45;
   cursor: pointer;
+  transform: scale(0.96);
+  transition:
+    opacity var(--t-slow) var(--ease-out),
+    transform var(--t-slow) var(--ease-out),
+    color var(--t-slow),
+    text-shadow var(--t-slow);
 }
-
-/* Marker slot: always reserved so the text never shifts; filled only on the active line. */
-.lyric::before {
-  content: "";
-  flex: none;
-  width: calc(var(--px) * 5);
-  height: calc(var(--px) * 5);
-  margin-top: calc(var(--px) * 2);
-  background: no-repeat center / 100% 100%;
-  image-rendering: pixelated;
-}
-
 .lyric__text {
-  flex: 1;
-  min-width: 0;
   overflow-wrap: anywhere;
 }
-
 .lyric:hover {
-  color: var(--ink);
+  opacity: 0.85;
+  background: color-mix(in srgb, var(--panel-2) 50%, transparent);
 }
-
+/* The lines right next to the active one are a little brighter: the eye reads ahead. */
+.lyric.is-active + .lyric {
+  opacity: 0.65;
+}
 .lyric.is-active {
+  opacity: 1;
   color: var(--ink);
-  background: var(--panel-2);
+  transform: scale(1.06);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
 }
-
-.lyric.is-active::before {
-  background-image: var(--spr-nav-heart);
+.lyric.is-active .lyric__text {
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent), var(--accent-deep));
+  background-clip: text;
+  color: transparent;
 }
-
 .lyric:focus-visible {
-  outline: calc(var(--px) * 1) solid var(--accent);
-  outline-offset: calc(var(--px) * -1);
+  box-shadow: var(--focus-ring);
 }
 
 /* Messages (loading, no lyrics, errors) */
 .lyrics__msg-box {
+  flex: 1;
   display: grid;
-  gap: calc(var(--px) * 3);
-  justify-items: start;
-  align-content: start;
-  padding: 0 calc(var(--px) * 3);
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
 }
-
 .lyrics__msg {
-  margin: 0;
-  line-height: calc(var(--px) * 10);
   overflow-wrap: anywhere;
 }
 
-.lyrics__btn {
-  appearance: none;
-  box-sizing: border-box;
-  margin: 0;
-  padding: calc(var(--px) * 1) calc(var(--px) * 4);
-  border: calc(var(--px) * 1) solid var(--ink);
-  background: var(--panel-2);
-  font: inherit;
-  line-height: calc(var(--px) * 10);
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.lyrics__btn:hover:not(:disabled),
-.lyrics__btn:focus-visible {
-  background: var(--accent);
-  color: #fff;
-  outline: none;
-}
-
-.lyrics__btn:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-/* Header tools: shift buttons and "search again" */
+/* Header tools: shift stepper and "search again" */
 .lyrics__tools {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: calc(var(--px) * 2);
+  gap: 6px;
   min-width: 0;
-  margin-left: auto;
 }
-
-.lyrics__btn--sm {
-  padding: 0 calc(var(--px) * 3);
-  white-space: nowrap;
-}
-
 .lyrics__offset {
-  min-width: calc(var(--px) * 26);
-  text-align: center;
+  min-width: 46px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  cursor: pointer;
+}
+.lyrics__offset:disabled {
+  color: var(--ink-faint);
+  cursor: default;
 }
 
 /* "Back to the current line", floating over the bottom of the lyrics */
 .lyrics__back {
   position: absolute;
   left: 50%;
-  bottom: calc(var(--px) * 3);
+  bottom: 8px;
   z-index: 2;
-  max-width: calc(100% - var(--px) * 8);
+  max-width: calc(100% - 32px);
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
   transform: translateX(-50%);
-  background: var(--accent);
-  color: #fff;
+  animation: toast-in var(--t-med) var(--ease-spring) both;
+}
+.lyrics__back:hover:not(:disabled) {
+  transform: translateX(-50%) translateY(-1px);
 }
 
 /* Unsynced lyrics */
 .lyrics__plain {
-  padding: 0 calc(var(--px) * 3);
+  padding: 0 12px;
+  text-align: center;
 }
-
 .lyrics__hint {
-  margin: 0 0 calc(var(--px) * 2);
-  line-height: calc(var(--px) * 10);
+  margin-bottom: 10px;
+  font-size: 12px;
 }
-
 .lyrics__plain-text {
-  margin: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  line-height: calc(var(--px) * 10);
+  font-size: 15px;
+  line-height: 1.7;
 }

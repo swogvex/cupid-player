@@ -292,6 +292,12 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "f": 1,
       "r": 8
     },
+    "icon-search": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
     "icon-shuffle": {
       "w": 7,
       "h": 7,
@@ -811,6 +817,12 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "r": 8
     },
     "icon-repeat-one": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-search": {
       "w": 7,
       "h": 7,
       "f": 1,
@@ -1340,6 +1352,12 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "f": 1,
       "r": 8
     },
+    "icon-search": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
     "icon-shuffle": {
       "w": 7,
       "h": 7,
@@ -1864,6 +1882,12 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "f": 1,
       "r": 8
     },
+    "icon-search": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
     "icon-shuffle": {
       "w": 7,
       "h": 7,
@@ -2383,6 +2407,12 @@ export const SPRITES: Record<string, Record<string, { w: number; h: number; f: n
       "r": 8
     },
     "icon-repeat-one": {
+      "w": 7,
+      "h": 7,
+      "f": 1,
+      "r": 8
+    },
+    "icon-search": {
       "w": 7,
       "h": 7,
       "f": 1,

@@ -71,42 +71,41 @@ export function ImportBox() {
     phase === "done" && truncated && !cancelled ? `${status}. ${t("import.truncatedHint")}` : status;
 
   return (
-    <div className="import">
-      <div className="import__field">
-        <Sprite name="icon-link" className="import__field-icon" />
-        <PixelInput
-          // The placeholder is drawn by the marquee below (an input cannot scroll it).
-          placeholder=""
-          aria-label={t("import.placeholder")}
-          value={link}
-          onChange={(e) => setLink(e.target.value)}
-          onKeyDown={onKeyDown}
-          autoComplete="off"
-          spellCheck={false}
-        />
-        {link === "" && (
-          <div className="import__ph" aria-hidden="true">
-            <Marquee text={t("import.placeholder")} always />
-          </div>
-        )}
+    <section className="import" aria-labelledby="import-title">
+      <h2 id="import-title" className="import__title">
+        {t("import.title")}
+      </h2>
+      <div className="import__row">
+        <div className="input-icon import__field">
+          <Sprite name="icon-link" />
+          <PixelInput
+            // The placeholder is drawn by the marquee below (an input cannot scroll it).
+            placeholder=""
+            aria-label={t("import.placeholder")}
+            value={link}
+            onChange={(e) => setLink(e.target.value)}
+            onKeyDown={onKeyDown}
+            autoComplete="off"
+            spellCheck={false}
+          />
+          {link === "" && (
+            <div className="import__ph" aria-hidden="true">
+              <Marquee text={t("import.placeholder")} always />
+            </div>
+          )}
+        </div>
+        <PixelButton
+          className={running ? "import__btn" : "import__btn px-btn--primary-solid"}
+          aria-label={running ? t("import.cancel") : t("import.button")}
+          onClick={onAction}
+          disabled={phase === "starting" || cancelling || (!running && link.trim() === "")}
+        >
+          <Sprite name={running ? "win-icon-close" : "icon-download"} className="import__btn-icon" />
+        </PixelButton>
       </div>
-      <PixelButton
-        className="import__btn"
-        onClick={onAction}
-        disabled={phase === "starting" || cancelling || (!running && link.trim() === "")}
-      >
-        {running ? (
-          <span>{t("import.cancel")}</span>
-        ) : (
-          <>
-            <Sprite name="icon-download" />
-            <span>{t("import.button")}</span>
-          </>
-        )}
-      </PixelButton>
       <div
         ref={barRef}
-        className="px-progress import__bar"
+        className={phase === "idle" ? "px-progress import__bar is-idle" : "px-progress import__bar"}
         style={{ "--p": 0 } as CSSProperties}
         role="progressbar"
         aria-label={t("import.button")}
@@ -122,9 +121,9 @@ export function ImportBox() {
           </div>
         )}
       </div>
-      <div className="import__status" aria-live="polite">
+      <div className={`import__status import__status--${phase}`} aria-live="polite">
         <Marquee text={status} title={hint} always />
       </div>
-    </div>
+    </section>
   );
 }

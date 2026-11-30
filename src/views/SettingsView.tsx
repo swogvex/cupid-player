@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import type { CSSProperties, ReactNode } from "react";
 import { PixelButton } from "../components/PixelButton";
+import { ViewHeader } from "../components/ViewHeader";
 import { LANGUAGES, type Language } from "../i18n";
 import {
   clearCache,
@@ -13,6 +15,7 @@ import {
 } from "../ipc/commands";
 import type { CacheInfo, ScanReport } from "../ipc/types";
 import { formatBytes } from "../lib/bytes";
+import { spriteInfo } from "../lib/sprites";
 import { THEMES } from "../lib/theme";
 import { useErrorText } from "../lib/useErrorText";
 import { useImportStore } from "../state/importStore";
@@ -24,6 +27,49 @@ const LANGUAGE_NAMES: Record<Language, string> = {
   es: "Español",
   en: "English",
 };
+
+type RowProps = {
+  label: string;
+  hint?: string;
+  /** Status or error lines under the hint. */
+  extra?: ReactNode;
+  children?: ReactNode;
+};
+
+function Row({ label, hint, extra, children }: RowProps) {
+  return (
+    <div className="setting">
+      <div className="setting__text">
+        <span className="setting__label">{label}</span>
+        {hint && <span className="setting__hint">{hint}</span>}
+        {extra}
+      </div>
+      {children && <div className="setting__control">{children}</div>}
+    </div>
+  );
+}
+
+function Switch({ checked, label, onChange }: { checked: boolean; label: string; onChange: (v: boolean) => void }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      className="switch"
+      aria-checked={checked}
+      aria-label={label}
+      onClick={() => onChange(!checked)}
+    />
+  );
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="settings-card" aria-label={title}>
+      <h3 className="section-title">{title}</h3>
+      {children}
+    </section>
+  );
+}
 
 export function SettingsView() {
   const { t } = useTranslation();
@@ -135,219 +181,147 @@ export function SettingsView() {
     }
   };
 
+
   const updBusy = updPhase === "checking" || updPhase === "installing";
-  const updReady =
-    (updPhase === "available" || updPhase === "installing") && updInfo;
+  const updReady = (updPhase === "available" || updPhase === "installing") && updInfo;
+  const status = (text: string | null, alert = false) =>
+    text && (
+      <span className={alert ? "setting__status error-text" : "setting__status"} role={alert ? "alert" : "status"}>
+        {text}
+      </span>
+    );
 
   return (
     <section className="view" aria-labelledby="view-settings">
-      <header className="view__head">
-        <h2 id="view-settings" className="view__title">
-          {t("settings.title")}
-        </h2>
-      </header>
+      <ViewHeader id="view-settings" icon="icon-sliders" title={t("settings.title")} sub={version ? t("updater.version", { version }) : undefined} />
 
       <div className="view__scroll settings-body">
-        <div className="setting">
-          <span>{t("settings.language")}</span>
-          <div
-            className="btn-group"
-            role="group"
-            aria-label={t("settings.language")}
-          >
-            {LANGUAGES.map((lang) => (
-              <PixelButton
-                key={lang}
-                active={language === lang}
-                aria-pressed={language === lang}
-                onClick={() => void setLanguage(lang)}
-              >
-                {LANGUAGE_NAMES[lang]}
-              </PixelButton>
-            ))}
+        <Section title={t("settings.sections.appearance")}>
+          <div className="theme-grid" role="group" aria-label={t("settings.theme")}>
+            {THEMES.map((th) => {
+              const motif = spriteInfo(th.id, "heart-8");
+              return (
+                <button
+                  key={th.id}
+                  type="button"
+                  className={theme === th.id ? "theme-card is-active" : "theme-card"}
+                  aria-pressed={theme === th.id}
+                  onClick={() => void setTheme(th.id)}
+                  style={{ "--c-bg": th.swatches[0], "--c-accent": th.swatches[1], "--c-ink": th.swatches[2] } as CSSProperties}
+                >
+                  <span className="theme-card__preview" aria-hidden="true">
+                    <i className="theme-card__bar" />
+                    <i className="theme-card__line" />
+                    <i className="theme-card__line theme-card__line--short" />
+                    {motif && (
+                      <img
+                        className="theme-card__motif"
+                        src={`/assets/sprites/${th.id}/heart-8.png`}
+                        alt=""
+                        draggable={false}
+                        style={{ width: `calc(var(--s) * ${motif.w}px)`, height: `calc(var(--s) * ${motif.h}px)` }}
+                      />
+                    )}
+                  </span>
+                  <span className="theme-card__name">{th.name}</span>
+                </button>
+              );
+            })}
           </div>
-        </div>
-
-        <div className="setting setting--stack">
-          <div className="setting">
-            <span>{t("settings.alwaysOnTop")}</span>
-            <PixelButton
-              active={alwaysOnTop}
-              aria-pressed={alwaysOnTop}
-              onClick={() => void setAlwaysOnTop(!alwaysOnTop)}
-            >
-              {alwaysOnTop ? t("common.on") : t("common.off")}
-            </PixelButton>
-          </div>
-          <span className="muted">{t("settings.alwaysOnTopHint")}</span>
-        </div>
-
-        <div className="setting setting--stack">
-          <div className="setting">
-            <span>{t("settings.closeToTray")}</span>
-            <PixelButton
-              active={closeToTray}
-              aria-pressed={closeToTray}
-              onClick={() => void setCloseToTray(!closeToTray)}
-            >
-              {closeToTray ? t("common.on") : t("common.off")}
-            </PixelButton>
-          </div>
-          <span className="muted">{t("settings.closeToTrayHint")}</span>
-        </div>
-
-        <div className="setting setting--stack">
-          <div className="setting">
-            <span>{t("settings.musicFolder")}</span>
-            <PixelButton onClick={openFolder}>
-              {t("settings.openFolder")}
-            </PixelButton>
-          </div>
-          {folderMessage && <span role="alert">{folderMessage}</span>}
-        </div>
-
-        <div className="setting setting--stack">
-          <div className="setting">
-            <span>{t("settings.logs")}</span>
-            <PixelButton onClick={openLogs}>
-              {t("settings.openLogs")}
-            </PixelButton>
-          </div>
-          <span className="muted">{t("settings.logsHint")}</span>
-          {logsMessage && <span role="alert">{logsMessage}</span>}
-        </div>
-
-        <div className="setting setting--stack">
-          <div className="setting">
-            <span>{t("updater.title")}</span>
-            <PixelButton
-              disabled={updBusy}
-              onClick={() => void checkForUpdates()}
-            >
-              {updPhase === "checking"
-                ? t("updater.checking")
-                : t("updater.check")}
-            </PixelButton>
-          </div>
-          {version && (
-            <span className="muted">{t("updater.version", { version })}</span>
-          )}
-          {updPhase === "none" && (
-            <span role="status" aria-live="polite">
-              {t("updater.upToDate")}
-            </span>
-          )}
-          {updReady && (
-            <div className="setting">
-              <span role="status" aria-live="polite">
-                {t("updater.available", { version: updInfo.version })}
-              </span>
-              <PixelButton
-                disabled={updPhase === "installing" || importing}
-                onClick={() => void installUpdateNow()}
-              >
-                {updPhase === "installing"
-                  ? t("updater.installing")
-                  : t("updater.install")}
-              </PixelButton>
+          <Row label={t("settings.language")}>
+            <div className="segmented" role="group" aria-label={t("settings.language")}>
+              {LANGUAGES.map((lang) => (
+                <PixelButton
+                  key={lang}
+                  active={language === lang}
+                  aria-pressed={language === lang}
+                  onClick={() => void setLanguage(lang)}
+                >
+                  {LANGUAGE_NAMES[lang]}
+                </PixelButton>
+              ))}
             </div>
-          )}
-          {updPhase === "installing" && (
-            <span className="muted">{t("updater.installingHint")}</span>
-          )}
-          {updPhase === "available" && importing && (
-            <span className="muted">{t("updater.importBusy")}</span>
-          )}
-          {updError != null && (
-            <span role="alert">{errorText(updError)}</span>
-          )}
-          <span className="muted">{t("updater.hint")}</span>
-        </div>
+          </Row>
+        </Section>
 
-        <div className="setting setting--stack">
-          <div className="setting">
-            <span>{t("settings.importFolder")}</span>
-            <PixelButton
-              disabled={scanning || importing}
-              onClick={() => void importFolder()}
-            >
+        <Section title={t("settings.sections.window")}>
+          <Row label={t("settings.alwaysOnTop")} hint={t("settings.alwaysOnTopHint")}>
+            <Switch checked={alwaysOnTop} label={t("settings.alwaysOnTop")} onChange={(v) => void setAlwaysOnTop(v)} />
+          </Row>
+          <Row label={t("settings.closeToTray")} hint={t("settings.closeToTrayHint")}>
+            <Switch checked={closeToTray} label={t("settings.closeToTray")} onChange={(v) => void setCloseToTray(v)} />
+          </Row>
+        </Section>
+
+        <Section title={t("settings.sections.library")}>
+          <Row label={t("settings.musicFolder")} hint={t("settings.musicFolderHint")} extra={status(folderMessage, true)}>
+            <PixelButton onClick={openFolder}>{t("settings.openFolder")}</PixelButton>
+          </Row>
+          <Row label={t("settings.importFolder")} hint={t("settings.importFolderHint")} extra={status(scanMessage)}>
+            <PixelButton disabled={scanning || importing} onClick={() => void importFolder()}>
               {scanning ? t("scan.running") : t("settings.chooseFolder")}
             </PixelButton>
-          </div>
-          <span className="muted">{t("settings.importFolderHint")}</span>
-          {scanMessage && (
-            <span role="status" aria-live="polite">
-              {scanMessage}
-            </span>
-          )}
-        </div>
-
-        <div className="setting setting--stack">
-          <div className="setting">
-            <span>{t("settings.cache")}</span>
+          </Row>
+          <Row
+            label={t("settings.cache")}
+            hint={t("settings.cacheHint")}
+            extra={
+              <>
+                {cache && (
+                  <span className="setting__status">
+                    {t("cache.summary", { covers: formatBytes(cache.coversBytes), free: formatBytes(cache.reclaimableBytes) })}
+                  </span>
+                )}
+                {status(cacheMessage)}
+              </>
+            }
+          >
             <PixelButton
-              disabled={
-                clearing || importing || !cache || cache.reclaimableCount === 0
-              }
+              disabled={clearing || importing || !cache || cache.reclaimableCount === 0}
               onClick={() => void clear()}
             >
               {t("settings.clearCache")}
             </PixelButton>
-          </div>
-          {cache && (
-            <span className="muted">
-              {t("cache.summary", {
-                covers: formatBytes(cache.coversBytes),
-                free: formatBytes(cache.reclaimableBytes),
-              })}
-            </span>
-          )}
-          <span className="muted">{t("settings.cacheHint")}</span>
-          {cacheMessage && (
-            <span role="status" aria-live="polite">
-              {cacheMessage}
-            </span>
-          )}
-        </div>
+          </Row>
+        </Section>
 
-        <div className="setting setting--stack">
-          <span>{t("settings.theme")}</span>
-          <div
-            className="theme-grid"
-            role="group"
-            aria-label={t("settings.theme")}
+        <Section title={t("settings.sections.about")}>
+          <Row
+            label={t("updater.title")}
+            hint={t("updater.hint")}
+            extra={
+              <>
+                {updPhase === "none" && status(t("updater.upToDate"))}
+                {updReady && status(t("updater.available", { version: updInfo.version }))}
+                {updPhase === "installing" && status(t("updater.installingHint"))}
+                {updPhase === "available" && importing && status(t("updater.importBusy"))}
+                {updError != null && status(errorText(updError), true)}
+              </>
+            }
           >
-            {THEMES.map((th) => (
+            {updReady ? (
               <PixelButton
-                key={th.id}
-                className="theme-btn"
-                active={theme === th.id}
-                aria-pressed={theme === th.id}
-                onClick={() => void setTheme(th.id)}
+                className="px-btn--primary-solid"
+                disabled={updPhase === "installing" || importing}
+                onClick={() => void installUpdateNow()}
               >
-                <span className="swatches" aria-hidden="true">
-                  {th.swatches.map((color, i) => (
-                    <i
-                      key={`${th.id}-${i}`}
-                      className="swatch"
-                      style={{ background: color }}
-                    />
-                  ))}
-                </span>
-                <span className="ellipsis">{th.name}</span>
+                {updPhase === "installing" ? t("updater.installing") : t("updater.install")}
               </PixelButton>
-            ))}
-          </div>
-        </div>
-
-        <div className="setting setting--stack">
-          <div className="setting">
-            <span>{t("settings.support")}</span>
-            <PixelButton onClick={donate}>{t("settings.donate")}</PixelButton>
-          </div>
-          <span className="muted">{t("settings.donateHint")}</span>
-          {donateMessage && <span role="alert">{donateMessage}</span>}
-        </div>
+            ) : (
+              <PixelButton disabled={updBusy} onClick={() => void checkForUpdates()}>
+                {updPhase === "checking" ? t("updater.checking") : t("updater.check")}
+              </PixelButton>
+            )}
+          </Row>
+          <Row label={t("settings.logs")} hint={t("settings.logsHint")} extra={status(logsMessage, true)}>
+            <PixelButton onClick={openLogs}>{t("settings.openLogs")}</PixelButton>
+          </Row>
+          <Row label={t("settings.support")} hint={t("settings.donateHint")} extra={status(donateMessage, true)}>
+            <PixelButton className="px-btn--primary-solid" onClick={donate}>
+              {t("settings.donate")}
+            </PixelButton>
+          </Row>
+        </Section>
       </div>
     </section>
   );

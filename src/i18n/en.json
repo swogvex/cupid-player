@@ -11,7 +11,8 @@
     "library": "Library",
     "playlists": "Playlists",
     "stats": "Stats",
-    "settings": "Settings"
+    "settings": "Settings",
+    "label": "Main navigation"
   },
   "import": {
     "placeholder": "Paste a Spotify link",
@@ -31,7 +32,8 @@
     "problems_one": "1 song has issues",
     "problems_other": "{{count}} songs have issues",
     "truncated": "Showing only the first 100",
-    "truncatedHint": "Spotify only shows the first 100 songs in a playlist. If it contains more, import it in smaller batches."
+    "truncatedHint": "Spotify only shows the first 100 songs in a playlist. If it contains more, import it in smaller batches.",
+    "title": "Add music"
   },
   "row": {
     "retry": "Retry"
@@ -143,7 +145,8 @@
     "empty": "The queue is empty",
     "moveUp": "Move up in queue",
     "moveDown": "Move down in queue",
-    "remove": "Remove from queue"
+    "remove": "Remove from queue",
+    "close": "Close the queue"
   },
   "library": {
     "title": "Library",
@@ -154,7 +157,12 @@
       "artist": "Artist",
       "album": "Album",
       "duration": "Duration"
-    }
+    },
+    "count_one": "{{count}} song",
+    "count_other": "{{count}} songs",
+    "emptyHint": "Paste a Spotify link in “Add music” or import a folder from Settings.",
+    "noResults": "No results",
+    "noResultsHint": "Try another title or artist."
   },
   "playlists": {
     "title": "Playlists",
@@ -164,7 +172,11 @@
     "new": "New playlist",
     "emptyPlaylist": "This playlist is empty",
     "addSongs": "Add songs…",
-    "hint": "Right-click to create or edit playlists"
+    "hint": "Right-click to create or edit playlists",
+    "count_one": "{{count}} playlist",
+    "count_other": "{{count}} playlists",
+    "newHint": "Make your own",
+    "emptyPlaylistHint": "Add songs from your library to get started."
   },
   "stats": {
     "title": "Statistics",
@@ -178,7 +190,9 @@
     "wrapped": "Wrapped {{year}}",
     "wrappedDecember": "Your {{year}} Wrapped!",
     "plays_one": "{{count}} play",
-    "plays_other": "{{count}} plays"
+    "plays_other": "{{count}} plays",
+    "month": "Change month",
+    "wrappedHint": "Your year in eight slides"
   },
   "wrapped": {
     "title": "Wrapped",
@@ -199,7 +213,9 @@
     "next": "Next slide",
     "slide": "Slide {{n}} of {{total}}",
     "prevYear": "Previous year",
-    "nextYear": "Next year"
+    "nextYear": "Next year",
+    "year": "Change year",
+    "emptyTitle": "No Wrapped yet"
   },
   "settings": {
     "title": "Settings",
@@ -222,7 +238,14 @@
     "logsHint": "Having issues? Contact support and attach the diagnostic log.",
     "support": "Support the project",
     "donate": "Buy me a coffee",
-    "donateHint": "Opens your browser on my Ko-fi page. Totally optional."
+    "donateHint": "Opens your browser on my Ko-fi page. Totally optional.",
+    "sections": {
+      "appearance": "Appearance",
+      "window": "Window",
+      "library": "Library",
+      "about": "About"
+    },
+    "musicFolderHint": "Where your downloaded songs are saved."
   },
   "status": {
     "done": "Completed",
@@ -261,7 +284,8 @@
     "backToLine": "Return to current line",
     "earlier": "Move lyrics 0.5 s earlier",
     "later": "Move lyrics 0.5 s later",
-    "resetOffset": "Reset sync offset"
+    "resetOffset": "Reset sync offset",
+    "sync": "Lyrics timing"
   },
   "menu": {
     "label": "Song actions",

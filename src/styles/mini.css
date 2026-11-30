@@ -1,45 +1,45 @@
-/* Mini player: 104x156 logical px at --s (fixed x2). All sizes in logical px.
-   Heights inside the panel (144): top 14 + cover 72 + text 18 + controls 24 + bar 11 = 139. */
+/* Mini player: the whole 208x312 window. Every free area is a drag region (see MiniPlayer). */
 .mini-root {
   width: 100vw;
   height: 100vh;
+  padding: 6px;
   overflow: hidden;
   background: var(--bg);
-  /* The mini player lives outside .shell, so it sets its own text style. */
-  font-family: var(--font-pixel);
-  font-size: calc(var(--s) * 8px);
-  line-height: calc(var(--s) * 9px);
-  color: var(--ink);
 }
 .mini-root .mini {
   width: 100%;
   height: 100%;
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  gap: 8px;
   min-width: 0;
+  padding: 8px 10px 10px;
+  background:
+    radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--accent-hi) 30%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--panel-2), var(--surface));
 }
 .mini__top {
   align-self: stretch;
   display: flex;
   justify-content: flex-end;
-  gap: calc(var(--s) * 2px);
-  height: calc(var(--s) * 14px);
+  gap: 2px;
 }
-/* 72 px box = 1 px frame + the 30 px placeholder drawn at x2 (60 px). */
 .mini__cover {
-  box-sizing: border-box;
+  position: relative;
   flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: calc(var(--s) * 72px);
-  height: calc(var(--s) * 72px);
+  display: grid;
+  place-items: center;
+  width: 128px;
+  height: 128px;
   overflow: hidden;
+  border-radius: var(--r-md);
   background: var(--panel-2);
-  border: calc(var(--s) * 1px) solid var(--line);
+  box-shadow: var(--shadow-lg);
+  animation: float 5s var(--ease-in-out) infinite;
+}
+:root[data-playing="false"] .mini__cover {
+  animation-play-state: paused;
 }
 /* Lets the drag region (and the tooltip) receive the pointer instead of the children. */
 .mini__cover *,
@@ -51,21 +51,32 @@
 }
 .mini__text {
   align-self: stretch;
+  display: grid;
   min-width: 0;
-  height: calc(var(--s) * 18px);
   overflow: hidden;
+  line-height: 1.3;
   text-align: center;
 }
-.mini__text .marquee {
-  height: calc(var(--s) * 9px);
+.mini__text .marquee:first-child {
+  font-size: 14px;
+  font-weight: 800;
+}
+.mini__text .muted {
+  font-size: 12px;
 }
 .mini__controls {
   align-self: stretch;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: calc(var(--s) * 4px);
+  gap: 8px;
+}
+.mini__controls .px-btn--ctl:not(.px-btn--lg) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
 }
 .mini__bar {
   align-self: stretch;
+  margin-top: auto;
 }

@@ -10,8 +10,9 @@
   "nav": {
     "library": "Biblioteca",
     "playlists": "Playlists",
-    "stats": "Stats",
-    "settings": "Ajustes"
+    "stats": "Estadísticas",
+    "settings": "Ajustes",
+    "label": "Navegación principal"
   },
   "import": {
     "placeholder": "Pega un enlace de Spotify",
@@ -31,7 +32,8 @@
     "problems_one": "1 canción presenta problemas",
     "problems_other": "{{count}} canciones presentan problemas",
     "truncated": "Se muestran solo las primeras 100",
-    "truncatedHint": "Spotify solo muestra las primeras 100 canciones de una playlist. Si contiene más, impórtala en varias partes."
+    "truncatedHint": "Spotify solo muestra las primeras 100 canciones de una playlist. Si contiene más, impórtala en varias partes.",
+    "title": "Añadir música"
   },
   "row": {
     "retry": "Reintentar"
@@ -143,7 +145,8 @@
     "empty": "La cola está vacía",
     "moveUp": "Subir en la cola",
     "moveDown": "Bajar en la cola",
-    "remove": "Quitar de la cola"
+    "remove": "Quitar de la cola",
+    "close": "Cerrar la cola"
   },
   "library": {
     "title": "Biblioteca",
@@ -154,7 +157,12 @@
       "artist": "Artista",
       "album": "Álbum",
       "duration": "Duración"
-    }
+    },
+    "count_one": "{{count}} canción",
+    "count_other": "{{count}} canciones",
+    "emptyHint": "Pega un enlace de Spotify en «Añadir música» o importa una carpeta desde Ajustes.",
+    "noResults": "Sin resultados",
+    "noResultsHint": "Prueba con otro título o artista."
   },
   "playlists": {
     "title": "Playlists",
@@ -164,7 +172,11 @@
     "new": "Nueva playlist",
     "emptyPlaylist": "Esta playlist está vacía",
     "addSongs": "Añadir canciones…",
-    "hint": "Haz clic derecho para crear o editar playlists"
+    "hint": "Haz clic derecho para crear o editar playlists",
+    "count_one": "{{count}} playlist",
+    "count_other": "{{count}} playlists",
+    "newHint": "Crea la tuya",
+    "emptyPlaylistHint": "Añade canciones de tu biblioteca para empezar."
   },
   "stats": {
     "title": "Estadísticas",
@@ -178,7 +190,9 @@
     "wrapped": "Wrapped {{year}}",
     "wrappedDecember": "¡Tu Wrapped de {{year}}!",
     "plays_one": "{{count}} reproducción",
-    "plays_other": "{{count}} reproducciones"
+    "plays_other": "{{count}} reproducciones",
+    "month": "Cambiar de mes",
+    "wrappedHint": "Tu resumen del año en ocho diapositivas"
   },
   "wrapped": {
     "title": "Wrapped",
@@ -199,7 +213,9 @@
     "next": "Diapositiva siguiente",
     "slide": "Diapositiva {{n}} de {{total}}",
     "prevYear": "Año anterior",
-    "nextYear": "Año siguiente"
+    "nextYear": "Año siguiente",
+    "year": "Cambiar de año",
+    "emptyTitle": "Aún no hay Wrapped"
   },
   "settings": {
     "title": "Ajustes",
@@ -222,7 +238,14 @@
     "logsHint": "¿Algo falla? Contacta con soporte y adjunta el registro de diagnóstico.",
     "support": "Apoyar el proyecto",
     "donate": "Invítame a un café",
-    "donateHint": "Se abrirá tu navegador en mi página de Ko-fi. Es totalmente opcional."
+    "donateHint": "Se abrirá tu navegador en mi página de Ko-fi. Es totalmente opcional.",
+    "sections": {
+      "appearance": "Apariencia",
+      "window": "Ventana",
+      "library": "Biblioteca",
+      "about": "Acerca de"
+    },
+    "musicFolderHint": "Donde se guardan tus canciones descargadas."
   },
   "status": {
     "done": "Completado",
@@ -248,7 +271,8 @@
     "backToLine": "Volver a la línea actual",
     "earlier": "Adelantar la letra 0,5 s",
     "later": "Retrasar la letra 0,5 s",
-    "resetOffset": "Restablecer sincronización"
+    "resetOffset": "Restablecer sincronización",
+    "sync": "Sincronización de la letra"
   },
   "window": {
     "minimize": "Minimizar",

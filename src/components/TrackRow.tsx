@@ -1,5 +1,6 @@
-import type { CSSProperties, KeyboardEvent, MouseEvent, Ref } from "react";
+import { memo, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type Ref } from "react";
 import { useTranslation } from "react-i18next";
+import { convertFileSrc } from "@tauri-apps/api/core";
 import type { Track } from "../ipc/types";
 import { formatTime } from "../lib/format";
 import { useImportStore } from "../state/importStore";
@@ -19,6 +20,20 @@ type TrackRowProps = {
   index?: number;
   total?: number;
 };
+
+/** 30 px cover thumbnail, or the theme's placeholder art when there is none (or it fails to load). */
+const Thumb = memo(function Thumb({ path }: { path: string | null }) {
+  const [failed, setFailed] = useState(false);
+  // Bumped when a cover is replaced: the file keeps its path, so the URL must change.
+  const rev = usePlayerStore((s) => s.coverRev);
+  return (
+    <span className="row__thumb" aria-hidden="true">
+      {path && !failed && (
+        <img src={`${convertFileSrc(path)}${rev > 0 ? `?v=${rev}` : ""}`} alt="" loading="lazy" draggable={false} onError={() => setFailed(true)} />
+      )}
+    </span>
+  );
+});
 
 export function TrackRow({ track, onPlay, playlistId, style, rowRef, index, total }: TrackRowProps) {
   const { t } = useTranslation();
@@ -69,8 +84,23 @@ export function TrackRow({ track, onPlay, playlistId, style, rowRef, index, tota
       onKeyDown={onKeyDown}
       onContextMenu={onContextMenu}
     >
-      <span className="ellipsis">{track.title}</span>
-      <span className="ellipsis muted">{track.artist}</span>
+      <span className="row__idx">
+        {isCurrent ? (
+          <span className="eq" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+        ) : (
+          (index ?? 0) + 1
+        )}
+      </span>
+      <Thumb key={track.coverPath ?? ""} path={track.coverPath} />
+      <span className="row__main">
+        <span className="row__title ellipsis">{track.title}</span>
+        <span className="row__artist ellipsis muted">{track.artist}</span>
+      </span>
+      <span className="row__album ellipsis muted">{track.album ?? ""}</span>
       <span className="row__end">
         {needsAttention && (
           <button
@@ -81,15 +111,15 @@ export function TrackRow({ track, onPlay, playlistId, style, rowRef, index, tota
             disabled={importing}
             onClick={() => void useImportStore.getState().retry(track.id)}
           >
-            !
+            {t("row.retry")}
           </button>
         )}
         {track.status !== "done" && !needsAttention && (
-          <span className="row__flag" role="img" aria-label={label} title={label}>
-            …
+          <span className="row__flag row__flag--busy" role="img" aria-label={label} title={label}>
+            <i />
           </span>
         )}
-        <span>{formatTime(track.durationMs)}</span>
+        <span className="row__time">{formatTime(track.durationMs)}</span>
       </span>
     </li>
   );

@@ -1,90 +1,115 @@
-/* Theme art support (H4b). Logical px multiplied by --s.
-   Generic rules first; each theme adds its own section at the bottom. */
+/* Theme art: placement plus soft motion layered on top of the frame animations.
+   Sprites stay on whole art pixels; the extra motion is sub-pixel and eased so it reads as natural. */
 
-.px-flip {
-  transform: scaleX(-1);
-}
-
-/* Animations stop while the window is hidden or minimised (see lib/visibility.ts). */
-:root[data-paused="true"] .px-anim {
-  animation-play-state: paused;
-}
-
-/* ---------- Icon before each view title (set through data-view on the content panel) ---------- */
-.content-panel[data-view] .view__title::before {
-  content: "";
-  display: inline-block;
-  width: calc(var(--s) * 9px);
-  height: calc(var(--s) * 9px);
-  margin-right: calc(var(--s) * 3px);
-  vertical-align: calc(var(--s) * -1px);
-  background: no-repeat center / 100% 100%;
-  image-rendering: pixelated;
-}
-
-.content-panel[data-view="library"] .view__title::before {
-  background-image: var(--spr-icon-note);
-}
-
-.content-panel[data-view="playlists"] .view__title::before {
-  background-image: var(--spr-icon-star);
-}
-
-.content-panel[data-view="stats"] .view__title::before {
-  background-image: var(--spr-icon-list);
-}
-
-.content-panel[data-view="settings"] .view__title::before {
-  background-image: var(--spr-icon-sliders);
-}
-
-/* ---------- Import box: link icon inside the field, download icon in the button ---------- */
-.import__field {
-  position: relative;
-  display: block;
-}
-
-.import__field .px-input {
-  width: 100%;
-  padding-left: calc(var(--s) * 11px);
-}
-
-.import__field-icon {
+/* ---------- Title bar ---------- */
+.titlebar__clouds {
   position: absolute;
-  left: calc(var(--s) * 4px);
-  top: calc(var(--s) * 6px);
-  /* input is 16 px tall, icon 4 px */
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  height: calc(var(--s) * 12px);
   pointer-events: none;
+  background: var(--spr-title-clouds) repeat-x left bottom / calc(var(--s) * 128px) calc(var(--s) * 12px);
+  image-rendering: pixelated;
+  opacity: 0.55;
+  animation: drift 60s linear infinite;
+}
+@keyframes drift {
+  to {
+    background-position-x: calc(var(--s) * 128px);
+  }
 }
 
-.import .px-btn.import__btn {
+/* The centre piece floats gently; side ornaments are offset so they never move together. */
+.titlebar__center > * {
+  animation: float 3.2s var(--ease-in-out) infinite;
+}
+.titlebar__center > :nth-child(2n) {
+  animation-duration: 4.1s;
+  animation-delay: -1.3s;
+}
+.titlebar__center > :nth-child(3n) {
+  animation-duration: 3.7s;
+  animation-delay: -2.1s;
+}
+
+.titlebar__title .px-sprite {
+  animation: heartbeat 2.4s var(--ease-in-out) infinite;
+}
+@keyframes heartbeat {
+  0%,
+  60%,
+  100% {
+    transform: scale(1);
+  }
+  10% {
+    transform: scale(1.18);
+  }
+  20% {
+    transform: scale(0.96);
+  }
+  30% {
+    transform: scale(1.1);
+  }
+}
+
+/* Classic bow (themes without their own title art). */
+.bow {
+  position: relative;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: calc(var(--s) * 3px);
+}
+.bow__glint {
+  position: absolute;
+  top: 0;
+}
+.bow__glint--l {
+  left: calc(var(--s) * 1px);
+}
+.bow__glint--r {
+  left: calc(var(--s) * 33px);
 }
 
-.import .px-btn.import__btn:disabled .px-sprite {
-  opacity: 0.5;
-}
-
-/* ---------- Sidebar mascot: layers stacked on one canvas ---------- */
+/* ---------- Sidebar mascot: layers on one canvas, breathing with a soft shadow ---------- */
 .mascot-host {
   align-self: stretch;
   width: 100%;
   min-height: 0;
   overflow: hidden;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
+  padding-bottom: 4px;
 }
-
 .mascot {
   position: relative;
   flex: none;
   line-height: 0;
+  animation: float 4.8s var(--ease-in-out) infinite;
 }
-
+.mascot::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -3px;
+  z-index: -1;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--shadow-color), transparent);
+  animation: shadow-breathe 4.8s var(--ease-in-out) infinite;
+}
+@keyframes shadow-breathe {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scaleX(0.9);
+    opacity: 0.6;
+  }
+}
 .mascot__layer {
   position: absolute;
   left: 0;
@@ -92,138 +117,56 @@
   line-height: 0;
   pointer-events: none;
 }
-
-/* ---------- Empty cover: the glint turns over the vinyl ---------- */
-.cover-art {
-  position: relative;
-  display: inline-block;
-  line-height: 0;
+/* The floating particles drift a little sideways so they do not rise on rails. */
+.mascot__layer:nth-child(6),
+.mascot__layer:nth-child(7) {
+  animation: sway 5s var(--ease-in-out) infinite;
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(calc(var(--s) * 1.5px));
+  }
 }
 
-.cover-art__fx {
-  position: absolute;
-  left: 0;
-  top: 0;
+/* Winged heart (fallback mascot). */
+.winged {
+  display: flex;
+  align-items: center;
+  animation: float 2.4s var(--ease-in-out) infinite;
+}
+.winged__heart {
+  margin: calc(var(--s) * 2px) calc(var(--s) * -3px) 0;
 }
 
-/* ================= Cupid Pink ================= */
-/* Faint clouds along the whole title bar, behind its content. */
-.titlebar--art {
-  position: relative;
-  isolation: isolate;
+/* ---------- Corner ornaments twinkle out of phase ---------- */
+.px-corner {
+  animation: twinkle 5s var(--ease-in-out) infinite;
 }
-
-.titlebar__clouds {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(var(--s) * 3px);
-  /* above the scalloped edge: adjust if it overlaps */
-  height: calc(var(--s) * 12px);
-  z-index: -1;
-  pointer-events: none;
-  background: var(--spr-title-clouds) repeat-x left bottom / calc(var(--s) * 128px) calc(var(--s) * 12px);
-  image-rendering: pixelated;
+.px-corner--tr {
+  animation-delay: -1.2s;
 }
-
-/* Little heart at the right of each navigation button; white when the button is active. */
-:root[data-theme="pink"] .nav-item::after {
-  content: "";
-  flex: none;
-  margin-left: auto;
-  width: calc(var(--s) * 5px);
-  height: calc(var(--s) * 5px);
-  background: var(--spr-nav-heart) no-repeat center / 100% 100%;
-  image-rendering: pixelated;
+.px-corner--bl {
+  animation-delay: -2.5s;
 }
-
-:root[data-theme="pink"] .nav-item.is-active::after {
-  background-image: var(--spr-nav-heart-on);
+.px-corner--br {
+  animation-delay: -3.7s;
 }
-
-/* Pressed and active buttons are strong pink: white text. */
-:root[data-theme="pink"] .px-btn.is-active,
-:root[data-theme="pink"] .px-btn:active:not(:disabled) {
-  color: #fff;
+/* twinkle animates transform: keep each corner's mirroring by animating opacity only there. */
+.px-corner--tr,
+.px-corner--bl,
+.px-corner--br {
+  animation-name: twinkle-fade;
 }
-
-/* ================= Lavender ================= */
-/* Lavender sprigs along the whole title bar, behind its content (same strip mechanism as Cupid Pink). */
-:root[data-theme="lavender"] .titlebar--art .titlebar__clouds {
-  background-image: var(--spr-title-clouds);
-}
-
-/* Little flower at the right of each navigation button; white when the button is active. */
-:root[data-theme="lavender"] .nav-item::after {
-  content: "";
-  flex: none;
-  margin-left: auto;
-  width: calc(var(--s) * 5px);
-  height: calc(var(--s) * 5px);
-  background: var(--spr-nav-heart) no-repeat center / 100% 100%;
-  image-rendering: pixelated;
-}
-
-:root[data-theme="lavender"] .nav-item.is-active::after {
-  background-image: var(--spr-nav-heart-on);
-}
-
-/* Pressed and active buttons are strong violet: white text. */
-:root[data-theme="lavender"] .px-btn.is-active,
-:root[data-theme="lavender"] .px-btn:active:not(:disabled) {
-  color: #fff;
-}
-
-/* ================= Mint ================= */
-/* Faint sprouts and glints along the whole title bar, behind its content (same strip mechanism as the other themes). */
-:root[data-theme="mint"] .titlebar--art .titlebar__clouds {
-  background-image: var(--spr-title-clouds);
-}
-
-/* Little four-leaf clover at the right of each navigation button; white when the button is active. */
-:root[data-theme="mint"] .nav-item::after {
-  content: "";
-  flex: none;
-  margin-left: auto;
-  width: calc(var(--s) * 5px);
-  height: calc(var(--s) * 5px);
-  background: var(--spr-nav-heart) no-repeat center / 100% 100%;
-  image-rendering: pixelated;
-}
-
-:root[data-theme="mint"] .nav-item.is-active::after {
-  background-image: var(--spr-nav-heart-on);
-}
-
-/* Pressed and active buttons are strong green: white text. */
-:root[data-theme="mint"] .px-btn.is-active,
-:root[data-theme="mint"] .px-btn:active:not(:disabled) {
-  color: #fff;
-}
-
-/* ================= Classic ================= */
-/* Faint rosebuds, leaves and gold glints along the whole title bar, behind its content (same strip mechanism as the other themes). */
-:root[data-theme="classic"] .titlebar--art .titlebar__clouds {
-  background-image: var(--spr-title-clouds);
-}
-
-/* Little rose at the right of each navigation button; white when the button is active. */
-:root[data-theme="classic"] .nav-item::after {
-  content: "";
-  flex: none;
-  margin-left: auto;
-  width: calc(var(--s) * 5px);
-  height: calc(var(--s) * 5px);
-  background: var(--spr-nav-heart) no-repeat center / 100% 100%;
-  image-rendering: pixelated;
-}
-
-:root[data-theme="classic"] .nav-item.is-active::after {
-  background-image: var(--spr-nav-heart-on);
-}
-
-/* Pressed and active buttons are strong rose-brown: white text. */
-:root[data-theme="classic"] .px-btn.is-active,
-:root[data-theme="classic"] .px-btn:active:not(:disabled) {
-  color: #fff;
+@keyframes twinkle-fade {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.9;
+  }
 }

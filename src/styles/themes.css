@@ -56,6 +56,7 @@
   --spr-icon-remove: url("/assets/sprites/pink/icon-remove.png");
   --spr-icon-repeat: url("/assets/sprites/pink/icon-repeat.png");
   --spr-icon-repeat-one: url("/assets/sprites/pink/icon-repeat-one.png");
+  --spr-icon-search: url("/assets/sprites/pink/icon-search.png");
   --spr-icon-shuffle: url("/assets/sprites/pink/icon-shuffle.png");
   --spr-icon-sliders: url("/assets/sprites/pink/icon-sliders.png");
   --spr-icon-star: url("/assets/sprites/pink/icon-star.png");
@@ -160,6 +161,7 @@
   --spr-icon-remove: url("/assets/sprites/midnight/icon-remove.png");
   --spr-icon-repeat: url("/assets/sprites/midnight/icon-repeat.png");
   --spr-icon-repeat-one: url("/assets/sprites/midnight/icon-repeat-one.png");
+  --spr-icon-search: url("/assets/sprites/midnight/icon-search.png");
   --spr-icon-shuffle: url("/assets/sprites/midnight/icon-shuffle.png");
   --spr-icon-sliders: url("/assets/sprites/midnight/icon-sliders.png");
   --spr-icon-star: url("/assets/sprites/midnight/icon-star.png");
@@ -264,6 +266,7 @@
   --spr-icon-remove: url("/assets/sprites/lavender/icon-remove.png");
   --spr-icon-repeat: url("/assets/sprites/lavender/icon-repeat.png");
   --spr-icon-repeat-one: url("/assets/sprites/lavender/icon-repeat-one.png");
+  --spr-icon-search: url("/assets/sprites/lavender/icon-search.png");
   --spr-icon-shuffle: url("/assets/sprites/lavender/icon-shuffle.png");
   --spr-icon-sliders: url("/assets/sprites/lavender/icon-sliders.png");
   --spr-icon-star: url("/assets/sprites/lavender/icon-star.png");
@@ -368,6 +371,7 @@
   --spr-icon-remove: url("/assets/sprites/mint/icon-remove.png");
   --spr-icon-repeat: url("/assets/sprites/mint/icon-repeat.png");
   --spr-icon-repeat-one: url("/assets/sprites/mint/icon-repeat-one.png");
+  --spr-icon-search: url("/assets/sprites/mint/icon-search.png");
   --spr-icon-shuffle: url("/assets/sprites/mint/icon-shuffle.png");
   --spr-icon-sliders: url("/assets/sprites/mint/icon-sliders.png");
   --spr-icon-star: url("/assets/sprites/mint/icon-star.png");
@@ -472,6 +476,7 @@
   --spr-icon-remove: url("/assets/sprites/classic/icon-remove.png");
   --spr-icon-repeat: url("/assets/sprites/classic/icon-repeat.png");
   --spr-icon-repeat-one: url("/assets/sprites/classic/icon-repeat-one.png");
+  --spr-icon-search: url("/assets/sprites/classic/icon-search.png");
   --spr-icon-shuffle: url("/assets/sprites/classic/icon-shuffle.png");
   --spr-icon-sliders: url("/assets/sprites/classic/icon-sliders.png");
   --spr-icon-star: url("/assets/sprites/classic/icon-star.png");
