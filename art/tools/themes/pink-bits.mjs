@@ -1,6 +1,6 @@
 // Lovely pieces: hearts, winged heart with a halo, cloud strip, vinyl cover.
 import { canvas, circle, clouds, dome, ellipse, heart, mirrorX, put, shade, softHeight, sparkle, stamp, tone } from "../kit.mjs";
-import { saveBits, twinkles } from "./bits.mjs";
+import { centred, garland, saveBits, TITLE_W, twinkles } from "./bits.mjs";
 
 const CUSHION = ["r", "a", "h", "c"];
 const CLOUD = ["f", "g", "w"];
@@ -16,7 +16,7 @@ const HAND = {
 const motif = (n) => stamp(canvas(n, n), HAND[n]);
 
 /** Heart with fluttering angel wings and a golden halo. */
-function title(k, n) {
+function centrePiece(k, n) {
   const c = canvas(64, 22);
   const flap = Math.sin((Math.PI * 2 * k) / 12); // two flaps per loop
   const wing = canvas(64, 22);
@@ -43,6 +43,17 @@ function title(k, n) {
   const hm = heart(23, 4.5, 18, 17);
   shade(c, { mask: hm, height: softHeight(hm, 64, 22, 1.2), ramp: CUSHION, outline: "D", dither: 0.15, rim: 0.3, spec: { at: 0.94, ch: "w", mask: (x, y) => x < 31 && y < 11 } });
   twinkles(c, [[3, 15, 0], [60, 4, 0.5], [56, 17, 0.25]], k, n);
+  return c;
+}
+
+/** Centre piece, garlands of tiny hearts swaying to both sides, cloud puffs at the ends. */
+function title(k, n) {
+  const c = centred(centrePiece(k, n));
+  const items = [[".r.r.", "rhaar", "raaar", ".rar.", "..r.."], ["a.a", "aha", ".a."], ["y"], ["a.a", "aha", ".a."]];
+  garland(c, { from: [31, 5], to: [3, 3], sag: 4, string: "l", items, k, n, every: 6 });
+  garland(c, { from: [TITLE_W - 31, 5], to: [TITLE_W - 3, 3], sag: 4, string: "l", items, k, n, every: 6, phase: 1.5 });
+  clouds(c, [[3, 19, 4], [9, 20, 3.5], [TITLE_W - 4, 19, 4], [TITLE_W - 10, 20, 3.5]], { ramp: CLOUD, outline: "u", crease: "f", openBottom: true });
+  twinkles(c, [[22, 16, 0.2], [TITLE_W - 22, 15, 0.7]], k, n);
   return c;
 }
 

@@ -236,6 +236,13 @@ export function sequence(timeline, draw) {
   return { frames, order };
 }
 
+/** Writes a whole theme.json: name, picker order, CSS tokens and sprite palette. */
+export function writeTheme(themeId, { name, order, tokens, palette }) {
+  const dir = join(ROOT, "themes", themeId);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "theme.json"), JSON.stringify({ name, order, sprites: palette, tokens }, null, 2) + "\n");
+}
+
 /** Rewrites the "sprites" palette of a theme.json (the CSS tokens stay as they are). */
 export function writePalette(themeId, palette) {
   const file = join(ROOT, "themes", themeId, "theme.json");

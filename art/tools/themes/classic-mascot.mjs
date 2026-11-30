@@ -1,6 +1,7 @@
 // Classic mascot: a red fox curled asleep on a stack of books, by a flickering candle and a cup of tea.
 import { bezier, canvas, dome, ellipse, poly, put, rect, shade, softHeight, sparkle, tube, twinkleSize } from "../kit.mjs";
 import { saveMascot as run } from "./mascot-run.mjs";
+import { classicScene } from "./scenes.mjs";
 
 const FUR = ["j", "k", "o", "n"];
 const WHITE = ["v", "x"];
@@ -56,8 +57,12 @@ export function front(L) {
   const pts = bezier(P(L, 58, 31), P(L, 70, 36), P(L, 54, 44), P(L, 34, 40.5), 40).map(([x, y]) => [x, y]);
   const tb = tube(pts, (t) => R(L, 4.4 - 1.8 * t * t));
   const [ex, ey] = pts[pts.length - 1];
-  const tip = (x, y) => (x + 0.5 - ex) ** 2 + (y + 0.5 - ey) ** 2 < R(L, 5) ** 2;
-  shade(c, { mask: tb.mask, height: tb.height, outline: "m", dither: 0.2, rim: 0.35, ramp: (x, y) => (tip(x, y) ? WHITE : FUR) });
+  const d2 = (x, y) => (x + 0.5 - ex) ** 2 + (y + 0.5 - ey) ** 2;
+  const tip = (x, y) => d2(x, y) < R(L, 5) ** 2;
+  const band = (x, y) => d2(x, y) < R(L, 7.5) ** 2;
+  shade(c, { mask: tb.mask, height: tb.height, outline: "m", dither: 0.2, rim: 0.35, ramp: (x, y) => (tip(x, y) ? WHITE : band(x, y) ? ["m", "j", "k"] : FUR) });
+  // fluffy tufts along the outer edge
+  if (L.k === 1) for (const [x, y] of [[66, 37], [64, 42], [58, 45], [50, 46]]) put(c, ...P(L, x, y), "o");
   return c;
 }
 
@@ -81,6 +86,13 @@ export function body(L, b) {
   const tmp = canvas(L.w, L.h);
   shade(tmp, { mask: head, height: softHeight(head, L.w, L.h, 1), outline: "m", dither: 0.2, rim: 0.3, ramp: (x, y) => (cheek(x, y) ? WHITE : FUR) });
   tmp.forEach((r, y) => r.forEach((ch, x) => ch !== "." && (c[y][x] = ch === "m" && c[y][x] !== "." && c[y][x] !== "m" ? "j" : ch)));
+  // white chest ruff under the chin and dark "sock" paws
+  const ruff = ellipse(hx + R(L, 6), hy + R(L, 5), R(L, 4.5), R(L, 3));
+  shade(c, { mask: ruff, height: dome(hx + R(L, 6), hy + R(L, 5), R(L, 4.5), R(L, 3)), ramp: WHITE, outline: "v", dither: 0 });
+  for (const px of [-5, 1]) {
+    const pm = ellipse(hx + R(L, px), hy + R(L, 6.6), R(L, 2.1), R(L, 1.2));
+    shade(c, { mask: pm, height: dome(hx + R(L, px), hy + R(L, 6.6), R(L, 2.1), R(L, 1.2)), ramp: ["j", "k"], outline: "m", dither: 0 });
+  }
   // nose, sleeping eye, whisker dots
   put(c, hx - R(L, 9) + 0.5, hy + R(L, 2.6), "m");
   const ex = Math.round(hx - R(L, 1)), ey = Math.round(hy - R(L, 0.4));
@@ -113,6 +125,13 @@ export function ears(L, t) {
   for (const [bx, dx, tw] of [[0.5, -1, t], [5, 1.5, 0]]) {
     const m = ear(bx, dx, tw);
     shade(c, { mask: m, height: softHeight(m, L.w, L.h, 0.7), ramp: (x, y) => (y < hy - R(L, 9) ? ["m", "j"] : FUR), outline: "m", dither: 0 });
+  }
+  // inner ear (front ear only, it faces us)
+  if (L.k >= 0.8) for (let i = 0; i < 3; i++) put(c, hx + R(L, 5), hy - R(L, 6.5) - i, "n");
+  // now and then the fox peeks with one eye open
+  if (t > 0.5) {
+    const ex = Math.round(hx - R(L, 1)), ey = Math.round(hy - R(L, 0.6));
+    for (const [dx, dy, ch] of [[-1, 0, "m"], [0, 0, "m"], [1, 0, "m"], [0, -1, "Y"]]) put(c, ex + dx, ey + dy, ch);
   }
   return c;
 }
@@ -155,4 +174,4 @@ export function sparks(L, i, n) {
   return c;
 }
 
-export const saveMascot = (out) => run(out, LAYOUTS, { back, front, body, tail, ears, hearts, sparks });
+export const saveMascot = (out) => run(out, LAYOUTS, { scene: classicScene, back, front, body, tail, ears, hearts, sparks });

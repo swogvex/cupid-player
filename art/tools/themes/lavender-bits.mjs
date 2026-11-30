@@ -1,6 +1,6 @@
 // Lavender pieces: flowers, a butterfly between sprigs, a lavender field at sunset.
 import { canvas, circle, dome, ellipse, put, shade, softHeight, sparkle, stamp, tone, union } from "../kit.mjs";
-import { saveBits, twinkles } from "./bits.mjs";
+import { centred, garland, saveBits, TITLE_W, twinkles } from "./bits.mjs";
 
 const PETAL = ["r", "u", "g"];
 const WING = ["o", "n", "w"];
@@ -38,7 +38,7 @@ function sprigLine(c, x0, y0, x1, y1, bend) {
 }
 
 /** A butterfly between two lavender sprigs; it opens and closes its wings. */
-function title(k, n) {
+function centrePiece(k, n) {
   const c = canvas(64, 22);
   sprigLine(c, 27, 16, 4, 12, 3);
   sprigLine(c, 37, 16, 60, 12, 3);
@@ -56,6 +56,17 @@ function title(k, n) {
   put(c, 31, 3, "j");
   put(c, 33, 3, "j");
   twinkles(c, [[14, 4, 0], [50, 5, 0.5], [44, 19, 0.25]], k, n);
+  return c;
+}
+
+/** Centre piece with flowering vines to both sides and lavender sprigs at the ends. */
+function title(k, n) {
+  const c = centred(centrePiece(k, n));
+  const items = [[".u.u.", "uuyuu", ".uuu.", "..G.."], ["HI", ".G"], [".g.g.", "ggygg", ".ggg.", "..G.."], ["IH", "G."]];
+  garland(c, { from: [32, 15], to: [3, 6], sag: -2, string: "H", items, k, n, every: 6 });
+  garland(c, { from: [TITLE_W - 32, 15], to: [TITLE_W - 3, 6], sag: -2, string: "H", items, k, n, every: 6, phase: 1 });
+  for (const x of [5, 8, TITLE_W - 9, TITLE_W - 6]) for (let i = 0; i < 9; i++) put(c, x + (i > 5 ? 1 : 0), 21 - i, i < 4 ? "G" : i % 2 ? "u" : "r");
+  twinkles(c, [[20, 3, 0.3], [TITLE_W - 20, 4, 0.8]], k, n);
   return c;
 }
 

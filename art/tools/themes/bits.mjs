@@ -1,6 +1,6 @@
 // Theme pieces shared by every theme generator. Each theme passes its own drawings:
 //   motif(n)      the theme's small symbol on an n x n canvas (n = 5, 7, 9, 11)
-//   title(k, n)   frame k of n of the title centre piece
+//   title(k, n)   frame k of n of the 120 x 22 title composition (see centred() and garland())
 //   strip()       seamless 128 x 12 strip behind the title bar
 //   cover()       30 x 30 placeholder cover; shine(k, n) optional overlay frames
 //   accent        { light, dark } letters used for knob glints
@@ -17,7 +17,6 @@ export function saveBits(out, cfg) {
 
   // Title bar: icon before the app name, side ornaments, centre piece, background strip.
   out.save("heart-8", [pad(motif(7), 8, 7)]);
-  out.save("title-heart-s", [pad(motif(9), 9, 9)]);
   const TN = 24;
   out.save("title-heart", Array.from({ length: TN }, (_, k) => title(k, TN)));
   out.save("title-clouds", [strip()]);
@@ -59,6 +58,16 @@ export function saveBits(out, cfg) {
     out.save("knob-volume", [c]);
   }
 
+  // Background pattern of the whole window: the motif, faint, scattered on a 48 px tile.
+  {
+    const c = canvas(48, 48);
+    const ghost = text(motif(5).map((r) => r.map((ch) => (ch === "." ? "." : "p"))));
+    stamp(c, ghost, 7, 9);
+    stamp(c, ghost, 31, 33);
+    for (const [x, y] of [[30, 12], [12, 36], [42, 24], [20, 22]]) put(c, x, y, "p");
+    out.save("bg-tile", [c]);
+  }
+
   // Cover placeholder and its glint.
   out.save("cover-ph-30", [cover()]);
   if (shine) {
@@ -66,6 +75,34 @@ export function saveBits(out, cfg) {
     const { frames, order } = sequence(Array.from({ length: N }, (_, k) => [k]), (k) => shine(k, N));
     out.save("cover-shine", frames, { order });
   }
+}
+
+export const TITLE_W = 120;
+
+/** Places a 64 x 22 centre piece in the middle of the 120 x 22 title canvas. */
+export function centred(piece) {
+  const c = canvas(TITLE_W, 22);
+  stamp(c, text(piece), (TITLE_W - piece[0].length) >> 1, 0);
+  return c;
+}
+
+/**
+ * A string sagging from `from` to `to` with ornaments hanging from it; they sway with k.
+ * items: list of text sprites, used in turn. string: letter of the cord ("" = invisible).
+ */
+export function garland(c, { from, to, sag = 3, string = "l", items, k, n, every = 9, phase = 0 }) {
+  const [x0, y0] = from, [x1, y1] = to;
+  const len = Math.abs(x1 - x0);
+  const at = (t) => [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + Math.sin(t * Math.PI) * sag];
+  if (string) for (let i = 0; i <= len; i++) put(c, ...at(i / len), string);
+  let j = 0;
+  for (let d = every / 2; d < len - 2; d += every, j++) {
+    const [x, y] = at(d / len);
+    const item = items[j % items.length];
+    const sway = Math.round(Math.sin((Math.PI * 2 * k) / n + j * 1.3 + phase) * 0.8);
+    stamp(c, item, Math.round(x - item[0].length / 2) + sway, Math.round(y) + 1);
+  }
+  return c;
 }
 
 /** Twinkling dots scattered over a canvas of w x h (for title pieces). */

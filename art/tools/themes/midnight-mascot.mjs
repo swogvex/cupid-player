@@ -1,6 +1,7 @@
 // Midnight mascot: a round little owl asleep inside a crescent moon, with drifting Zz and stars.
 import { canvas, circle, clouds, dome, ellipse, minus, poly, put, shade, softHeight, sparkle, stamp, twinkleSize, union } from "../kit.mjs";
 import { saveMascot as run } from "./mascot-run.mjs";
+import { midnightScene } from "./scenes.mjs";
 
 const FEATHER = ["j", "k", "o", "n"];
 const FACE = ["o", "n", "x"];
@@ -136,4 +137,4 @@ export function sparks(L, i, n) {
   return c;
 }
 
-export const saveMascot = (out) => run(out, LAYOUTS, { back, front, body, tail, ears, hearts, sparks });
+export const saveMascot = (out) => run(out, LAYOUTS, { scene: midnightScene, back, front, body, tail, ears, hearts, sparks });

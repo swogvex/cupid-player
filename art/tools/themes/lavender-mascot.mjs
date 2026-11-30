@@ -1,6 +1,7 @@
 // Lavender mascot: a fluffy lamb asleep among lavender, a butterfly fluttering, petals falling.
 import { canvas, clouds, dome, ellipse, put, shade, sparkle, stamp, twinkleSize } from "../kit.mjs";
 import { saveMascot as run } from "./mascot-run.mjs";
+import { lavenderScene } from "./scenes.mjs";
 
 const WOOL = ["v", "x", "w"];
 const FACE = ["k", "K", "L"];
@@ -127,4 +128,4 @@ export function sparks(L, i, n) {
   return c;
 }
 
-export const saveMascot = (out) => run(out, LAYOUTS, { back, front, body, tail, ears, hearts, sparks });
+export const saveMascot = (out) => run(out, LAYOUTS, { scene: lavenderScene, back, front, body, tail, ears, hearts, sparks });

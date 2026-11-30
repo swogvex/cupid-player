@@ -1,6 +1,6 @@
-// Classic pieces: roses, a rose with leaves and gold glints, a gramophone cover.
-import { bezier, canvas, circle, dome, ellipse, put, rect, shade, softHeight, sparkle, stamp, tone, tube, union } from "../kit.mjs";
-import { saveBits, twinkles } from "./bits.mjs";
+// Classic pieces: roses, a rose with leaves and gold glints, a retro jukebox cover.
+import { canvas, circle, dome, ellipse, minus, put, rect, shade, softHeight, sparkle, stamp, union } from "../kit.mjs";
+import { centred, garland, saveBits, TITLE_W, twinkles } from "./bits.mjs";
 
 const PETAL = ["R", "S", "c"];
 const LEAF = ["G", "H"];
@@ -17,7 +17,7 @@ function motif(n) {
 }
 
 /** A rose in bloom with two leaves and buds; gold glints come and go. */
-function title(k, n) {
+function centrePiece(k, n) {
   const c = canvas(64, 22);
   // vine with leaves and buds to both sides
   for (let x = 6; x <= 58; x++) put(c, x, 14 + Math.round(Math.sin(x * 0.35) * 1.4), "G");
@@ -39,6 +39,20 @@ function title(k, n) {
   return c;
 }
 
+/** Centre piece, rosebud vines and gold flourishes at both ends. */
+function title(k, n) {
+  const c = centred(centrePiece(k, n));
+  const items = [[".SS.", "SRcS", ".SR.", "..G."], ["HH", ".G"], [".S.", "SRS", ".G."], ["GH", "H."]];
+  garland(c, { from: [34, 15], to: [8, 9], sag: -2, string: "G", items, k, n, every: 6 });
+  garland(c, { from: [TITLE_W - 34, 15], to: [TITLE_W - 8, 9], sag: -2, string: "G", items, k, n, every: 6, phase: 1 });
+  // gold scroll flourishes
+  const scroll = ["..yyy.", ".y...y", "y..y.y", "y.y..y".slice(0, 6), ".y.yy.", "..y..."];
+  stamp(c, scroll, 1, 6);
+  stamp(c, scroll.map((r) => [...r].reverse().join("")), TITLE_W - 7, 6);
+  twinkles(c, [[18, 3, 0.15], [TITLE_W - 18, 4, 0.6], [60, 20, 0.9]], k, n);
+  return c;
+}
+
 function strip() {
   const c = canvas(128, 12);
   for (let x = 0; x < 128; x++) put(c, x, 9 + Math.round(Math.sin((x / 128) * Math.PI * 6) * 1.5), "G");
@@ -49,37 +63,48 @@ function strip() {
   return c;
 }
 
-/** A gramophone with a brass horn and a rose. */
+const ARCH = ["S", "F", "y", "Y"];
+
+/** A retro jukebox: neon arch, a window of records, a chrome grille, on warm wallpaper. */
 function cover() {
   const c = canvas(30, 30);
-  for (let y = 0; y < 30; y++) for (let x = 0; x < 30; x++) c[y][x] = tone(["l", "p", "q"], 1 - y / 30, x, y, 0.8);
-  // wooden box
-  const box = rect(6, 20, 23, 27);
-  shade(c, { mask: box, height: () => 1, ramp: ["d", "s", "a"], outline: "d", dither: 0 });
-  for (let x = 7; x < 23; x++) put(c, x, 21, "h");
-  // record on top
-  const rec = ellipse(14, 19, 7, 1.6);
-  shade(c, { mask: rec, height: () => 1, ramp: ["d"], outline: null, dither: 0 });
-  put(c, 14, 19, "S");
-  // horn: a tube flaring into a round bell
-  const neck = tube(bezier([16, 19], [17, 15], [19, 12], [21, 10], 20), (t) => 0.9 + t * 2.4);
-  const bell = ellipse(23.5, 8, 5.6, 5.2);
-  const horn = union(neck.mask, bell);
-  shade(c, { mask: horn, height: softHeight(horn, 30, 30, 1.2), ramp: ["z", "y", "Y"], outline: "d", dither: 0.2, spec: { at: 0.95, ch: "w" } });
-  const mouth = ellipse(24.5, 7.2, 3.4, 3.2);
-  shade(c, { mask: mouth, height: dome(24.5, 7.2, 3.4, 3.2), ramp: ["d", "z"], outline: null, dither: 0.4, light: [0.6, 0.6, 0.5] });
-  // rose on the box
-  stamp(c, [".SS.", "SRcS", ".SR.", ".G.."], 4, 16);
-  sparkle(c, 6, 5, 2, "w", "y");
-  put(c, 11, 9, "y");
+  for (let y = 0; y < 30; y++) for (let x = 0; x < 30; x++) c[y][x] = x % 6 < 3 ? "q" : "p";
+  // cabinet: an arch on a box
+  const body = union(ellipse(15, 11, 10, 9), rect(5, 11, 24, 27));
+  shade(c, { mask: body, height: softHeight(body, 30, 30, 1), ramp: ["d", "s", "a"], outline: "d", dither: 0.2 });
+  // neon bands following the arch
+  for (const [i, ch] of ARCH.entries()) {
+    const ring = minus(ellipse(15, 11, 9 - i, 8 - i), ellipse(15, 11, 8 - i, 7 - i));
+    for (let y = 2; y < 13; y++) for (let x = 5; x < 25; x++) if (ring(x, y)) c[y][x] = ch;
+  }
+  // glass window with records
+  const glass = rect(9, 9, 20, 15);
+  for (let y = 9; y <= 15; y++) for (let x = 9; x <= 20; x++) if (glass(x, y)) c[y][x] = y === 9 ? "u" : "d";
+  for (const x of [11, 15, 19]) {
+    stamp(c, [".s.", "sRs", ".s."], x - 1, 11);
+  }
+  // chrome strip and speaker grille
+  for (let x = 6; x <= 23; x++) put(c, x, 17, x % 2 ? "C" : "x");
+  for (let y = 19; y <= 25; y += 2) for (let x = 8; x <= 21; x += 2) put(c, x, y, "u");
+  for (let x = 7; x <= 22; x++) put(c, x, 27, "C");
+  put(c, 6, 28, "d");
+  put(c, 23, 28, "d");
+  sparkle(c, 3, 4, 2, "w", "y");
+  put(c, 27, 6, "y");
   return c;
 }
 
+/** The neon of the arch runs through its colours. */
 function shine(k, n) {
   const c = canvas(30, 30);
-  // a glint runs up the brass horn
-  const t = k / n;
-  if (t < 0.6) put(c, 21 + t * 10, 16 - t * 18, "w");
+  ARCH.forEach((_, i) => {
+    const ch = ARCH[(i + Math.floor((k / n) * 8)) % ARCH.length];
+    const ring = minus(ellipse(15, 11, 9 - i, 8 - i), ellipse(15, 11, 8 - i, 7 - i));
+    for (let y = 2; y < 13; y++) for (let x = 5; x < 25; x++) if (ring(x, y)) c[y][x] = ch;
+  });
+  // the window glass catches a moving glint
+  const gx = 9 + Math.round((k / n) * 11);
+  put(c, gx, 10, "x");
   return c;
 }
 

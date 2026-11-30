@@ -28,13 +28,7 @@ export function TitleBar() {
       </span>
 
       <div className="titlebar__center" aria-hidden="true" data-tauri-drag-region>
-        <AnimSprite name="twinkle-7" />
-        <Sprite name="title-heart-s" />
-        <AnimSprite name="twinkle-7" delay={0.5} />
         <AnimSprite name="title-heart" />
-        <AnimSprite name="twinkle-7" delay={0.25} />
-        <Sprite name="title-heart-s" />
-        <AnimSprite name="twinkle-7" delay={0.75} />
       </div>
 
       <div className="titlebar__buttons">

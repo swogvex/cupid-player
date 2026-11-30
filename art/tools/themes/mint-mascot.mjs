@@ -1,6 +1,7 @@
 // Mint mascot: a little frog napping on a lily pad, with ripples, bubbles and a lotus.
 import { canvas, circle, dome, ellipse, minus, poly, put, shade, softHeight, sparkle, twinkleSize, union } from "../kit.mjs";
 import { saveMascot as run } from "./mascot-run.mjs";
+import { mintScene } from "./scenes.mjs";
 
 const SKIN = ["j", "k", "o"];
 const BELLY = ["o", "n", "x"];
@@ -135,4 +136,4 @@ export function sparks(L, i, n) {
   return c;
 }
 
-export const saveMascot = (out) => run(out, LAYOUTS, { back, front, body, tail, ears, hearts, sparks });
+export const saveMascot = (out) => run(out, LAYOUTS, { scene: mintScene, back, front, body, tail, ears, hearts, sparks });

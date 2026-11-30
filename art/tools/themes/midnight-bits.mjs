@@ -1,6 +1,6 @@
 // Midnight pieces: crescent moons, a sleeping star, night clouds, moonlit cover.
 import { canvas, circle, clouds, dome, minus, poly, put, shade, softHeight, sparkle, stamp, tone } from "../kit.mjs";
-import { saveBits, twinkles } from "./bits.mjs";
+import { centred, garland, saveBits, TITLE_W, twinkles } from "./bits.mjs";
 
 const MOON = ["z", "y", "N"];
 const NIGHT = ["f", "g", "F"];
@@ -25,7 +25,7 @@ const starPts = (cx, cy, R, r, rot = 0) =>
   });
 
 /** A crescent cradling a sleeping star; a shooting star crosses once per loop. */
-function title(k, n) {
+function centrePiece(k, n) {
   const c = canvas(64, 22);
   const m = minus(circle(29, 11.5, 10), circle(34.5, 8.5, 8.4));
   shade(c, { mask: m, height: dome(29, 11.5, 10, 10, 1.1), ramp: MOON, outline: "Z", dither: 0.15, rim: 0.4, spec: { at: 0.96, ch: "w" } });
@@ -44,6 +44,17 @@ function title(k, n) {
     for (let i = 1; i <= 5; i++) put(c, x - i, y - i * 0.2, i < 3 ? "N" : "h");
   }
   twinkles(c, [[8, 14, 0.1], [52, 4, 0.45], [58, 15, 0.8], [46, 18, 0.3]], k, n);
+  return c;
+}
+
+/** Centre piece with hanging stars and moons on threads, night clouds at both ends. */
+function title(k, n) {
+  const c = centred(centrePiece(k, n));
+  const items = [["..y..", ".yNy.", "yNwNy", ".yNy.", "y...y"], ["N"], [".zyy", "zy..", "zy..", ".zyy"], ["N"]];
+  garland(c, { from: [36, 4], to: [4, 2], sag: 5, string: "s", items, k, n, every: 6 });
+  garland(c, { from: [TITLE_W - 36, 4], to: [TITLE_W - 4, 2], sag: 5, string: "s", items, k, n, every: 6, phase: 2 });
+  clouds(c, [[4, 19, 4.5], [11, 20, 4], [TITLE_W - 5, 19, 4.5], [TITLE_W - 12, 20, 4]], { ramp: NIGHT, outline: "E", crease: "f", openBottom: true });
+  twinkles(c, [[24, 17, 0.4], [TITLE_W - 24, 16, 0.85], [60, 1, 0.1]], k, n);
   return c;
 }
 

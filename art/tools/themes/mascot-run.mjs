@@ -2,14 +2,22 @@
 // slow breathing, a rare tail/wing gesture, an occasional ear twitch and drifting particles.
 const rest = (n) => Array(n).fill(0);
 
-/** draw = { back, front, body(L, b), tail(L, s), ears(L, t, f), hearts(L, i, n), sparks(L, i, n) } */
+/** draw = { scene?, back, front, body(L, b), tail(L, s), ears(L, t, f), hearts(L, i, n), sparks(L, i, n) }
+ *  scene: optional backdrop, as one canvas or an animated { frames, order, fps }.
+ *  front: optional foreground layer.
+ *  bodyFrames: frames of the body cycle at 8 fps (24 = a slow 3 s breath; 8 = a 1 s beat). */
 export function saveMascot(out, LAYOUTS, draw) {
   for (const [key, L] of Object.entries(LAYOUTS)) {
     const P = `mascot-${key}`;
+    if (draw.scene) {
+      const sc = draw.scene(L);
+      if (Array.isArray(sc)) out.save(`${P}-scene`, [sc]);
+      else out.save(`${P}-scene`, sc.frames, { order: sc.order, fps: sc.fps ?? 8 });
+    }
     out.save(`${P}-back`, [draw.back(L)]);
-    out.save(`${P}-front`, [draw.front(L)]);
-    // breathing: one slow 3 s cycle (24 frames at 8 fps), eased like a real breath
-    const N = 24;
+    if (draw.front) out.save(`${P}-front`, [draw.front(L)]);
+    // body cycle, eased like a real breath (or a nod to the beat)
+    const N = draw.bodyFrames ?? 24;
     out.save(`${P}-body`, Array.from({ length: N }, (_, j) => draw.body(L, 0.5 - 0.5 * Math.cos((Math.PI * 2 * j) / N))), { fps: 8 });
     // secondary motion: long rest, one lazy gesture, a small echo (5 s at 12 fps)
     const tf = Array.from({ length: 6 }, (_, j) => draw.tail(L, j / 5));

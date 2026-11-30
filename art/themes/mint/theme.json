@@ -46,11 +46,6 @@
     "accent-hi": "#8BE3B8",
     "ink": "#1D5A45",
     "ink-soft": "#3A8A68",
-    "star": "#F6D365",
-    "ambient-bg": "#123D2E",
-    "titlebar-bg": "#8ED3B3",
-    "titlebar-ink": "#1D5A45",
-    "titlebar-shadow": "#EDF9EB",
-    "titlebar-hi": "#EDF9EB"
+    "star": "#F6D365"
   }
 }

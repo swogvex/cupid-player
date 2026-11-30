@@ -26,7 +26,7 @@
 
   --titlebar-h: 44px;
   --player-h: 84px;
-  --sidebar-w: 196px;
+  --sidebar-w: 212px;
   --gap: 8px;
 
   --r-xs: 6px;
@@ -68,7 +68,11 @@
 }
 
 /* Dark themes: shadows are black, highlights are faint. */
-:root[data-theme="midnight"] {
+:root[data-theme="midnight"],
+:root[data-theme="abyss"],
+:root[data-theme="dragon"],
+:root[data-theme="oni"],
+:root[data-theme="terminal"] {
   --shadow-color: rgb(0 0 0 / 0.45);
   --inner-hi: inset 0 1px 0 rgb(255 255 255 / 0.06);
   --surface: color-mix(in srgb, var(--panel) 70%, var(--panel-2));

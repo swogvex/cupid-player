@@ -54,7 +54,7 @@
   }
 }
 
-/* ---------- Sidebar mascot: layers on one canvas, breathing with a soft shadow ---------- */
+/* ---------- Sidebar mascot: layers stacked on one canvas, framed as a small pixel window ---------- */
 .mascot-host {
   align-self: stretch;
   width: 100%;
@@ -63,36 +63,14 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding-bottom: 4px;
+  padding: 6px 0;
 }
 .mascot {
   position: relative;
   flex: none;
   line-height: 0;
-  animation: float 4.8s var(--ease-in-out) infinite;
-}
-.mascot::after {
-  content: "";
-  position: absolute;
-  left: 18%;
-  right: 18%;
-  bottom: -3px;
-  z-index: -1;
-  height: 8px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, var(--shadow-color), transparent);
-  animation: shadow-breathe 4.8s var(--ease-in-out) infinite;
-}
-@keyframes shadow-breathe {
-  0%,
-  100% {
-    transform: scaleX(1);
-    opacity: 0.9;
-  }
-  50% {
-    transform: scaleX(0.9);
-    opacity: 0.6;
-  }
+  /* The backdrop makes the mascot a little pixel window: a 1 art px frame around it. */
+  box-shadow: 0 0 0 calc(var(--s) * 1px) var(--line), 0 0 0 calc(var(--s) * 2px) var(--panel-2);
 }
 .mascot__layer {
   position: absolute;
@@ -101,9 +79,10 @@
   line-height: 0;
   pointer-events: none;
 }
+
 /* The floating particles drift a little sideways so they do not rise on rails. */
-.mascot__layer:nth-child(6),
-.mascot__layer:nth-child(7) {
+.mascot__layer--hearts,
+.mascot__layer--sparks {
   animation: sway 5s var(--ease-in-out) infinite;
 }
 @keyframes sway {

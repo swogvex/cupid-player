@@ -79,6 +79,7 @@ p {
 /* ---------- App frame ---------- */
 .app {
   position: relative;
+  image-rendering: pixelated;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -86,6 +87,7 @@ p {
   background:
     radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--accent-hi) 22%, transparent), transparent 60%),
     radial-gradient(90% 70% at 0% 100%, color-mix(in srgb, var(--panel-2) 55%, transparent), transparent 70%),
+    var(--spr-bg-tile, none) repeat left top / calc(var(--s) * 48px) calc(var(--s) * 48px),
     var(--bg);
 }
 
@@ -114,15 +116,8 @@ p {
   padding: 0 8px 0 14px;
   isolation: isolate;
   overflow: hidden;
-  color: var(--titlebar-ink, var(--ink));
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--titlebar-bg, var(--line)) 70%, var(--titlebar-hi, #fff)) 0%,
-    var(--titlebar-bg, var(--line)) 100%
-  );
-  box-shadow:
-    inset 0 -1px 0 color-mix(in srgb, var(--titlebar-shadow, var(--ink)) 35%, transparent),
-    0 2px 10px -4px var(--shadow-color);
+  /* No background of its own: the title bar is part of the same canvas as the app. */
+  color: var(--ink);
 }
 
 .titlebar .px-sprite,
@@ -140,7 +135,7 @@ p {
   font-weight: 400;
   letter-spacing: 0.02em;
   white-space: nowrap;
-  text-shadow: 0 1px 0 color-mix(in srgb, var(--titlebar-shadow, #fff) 70%, transparent);
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--panel-2) 70%, transparent);
 }
 
 .titlebar__center {

@@ -1,0 +1,25 @@
+# fps: 12
+# order: 0 1 0 1 0 0 0 0 0 0 0 0
+....mmm....
+..mmyyymm..
+.myywhhyym.
+myywhdhhyym
+myhhhdhhhym
+myhhhdhhhym
+myhhhdhhhym
+myyhhdhhyym
+.myyhhhyym.
+..mmyyymm..
+....mmm....
+---
+...........
+....mmm....
+..mmyyymm..
+.myywhhyym.
+.myhhdhhym.
+.myhhdhhym.
+.myhhdhhym.
+.myyhhhyym.
+..mmyyymm..
+....mmm....
+...........

@@ -1,5 +1,6 @@
 // Lovely mascot: a cupid kitten with tiny wings, asleep on a heart cushion floating on clouds.
 import { saveMascot as run } from "./mascot-run.mjs";
+import { pinkScene } from "./scenes.mjs";
 import { bezier, canvas, clouds, dome, ellipse, heart, poly, put, shade, softHeight, sparkle, stamp, tube, twinkleSize } from "../kit.mjs";
 
 const FUR = ["v", "x", "w"]; // white fur, dark -> light
@@ -179,4 +180,4 @@ export function sparks(L, i, n) {
   return c;
 }
 
-export const saveMascot = (out) => run(out, LAYOUTS, { back, front, body, tail, ears, hearts, sparks });
+export const saveMascot = (out) => run(out, LAYOUTS, { scene: pinkScene, back, front, body, tail, ears, hearts, sparks });

@@ -1,6 +1,6 @@
 // Mint pieces: four-leaf clovers, a clover with a sliding dew drop, a meadow cover.
 import { canvas, clouds, dome, ellipse, heart, put, shade, softHeight, sparkle, stamp, tone } from "../kit.mjs";
-import { saveBits, twinkles } from "./bits.mjs";
+import { centred, garland, saveBits, TITLE_W, twinkles } from "./bits.mjs";
 
 const LEAF = ["G", "H", "I"];
 
@@ -32,7 +32,7 @@ const HAND = {
 const motif = (n) => stamp(canvas(n, n), HAND[n]);
 
 /** A clover with two sprouting leaves; a dew drop slides down a leaf and glints. */
-function title(k, n) {
+function centrePiece(k, n) {
   const c = canvas(64, 22);
   // stem and side leaves
   for (let y = 12; y < 22; y++) put(c, 32 + (y > 17 ? 1 : 0), y, "G");
@@ -50,6 +50,19 @@ function title(k, n) {
   twinkles(c, [[8, 6, 0], [56, 5, 0.5], [14, 18, 0.7], [50, 19, 0.25]], k, n);
   // tiny white flowers
   for (const [x, y] of [[18, 12], [46, 12]]) stamp(c, [".x.", "xyx", ".x."], x - 1, y - 1);
+  return c;
+}
+
+/** Centre piece, leafy vines with daisies, and a ladybug strolling along the left vine. */
+function title(k, n) {
+  const c = centred(centrePiece(k, n));
+  const items = [["IIH", ".HG"], [".x.x.", "xxyxx", ".x.x."], ["HII", "GH."], [".x.", "xyx", ".x."]];
+  garland(c, { from: [33, 16], to: [2, 12], sag: -3, string: "G", items, k, n, every: 6 });
+  garland(c, { from: [TITLE_W - 33, 16], to: [TITLE_W - 2, 12], sag: -3, string: "G", items, k, n, every: 6, phase: 1.2 });
+  // ladybug walking along the vine and back
+  const t = Math.abs(((k / n) * 2) % 2 - 1), x = Math.round(30 - t * 24), y = Math.round(16 - (30 - x) * (4 / 31) - Math.sin(((30 - x) / 31) * Math.PI) * -3) - 2;
+  stamp(c, [".m.", "rmr", "rrr"], x - 1, y - 1);
+  twinkles(c, [[16, 4, 0.2], [TITLE_W - 16, 3, 0.65]], k, n);
   return c;
 }
 
