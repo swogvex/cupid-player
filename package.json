@@ -14,7 +14,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "art:build": "node art/tools/all.mjs && node art/build-assets.mjs"
   },
   "dependencies": {
     "@tanstack/react-virtual": "^3.14.21",

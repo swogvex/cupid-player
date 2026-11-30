@@ -54,22 +54,6 @@
   }
 }
 
-/* Classic bow (themes without their own title art). */
-.bow {
-  position: relative;
-  display: flex;
-}
-.bow__glint {
-  position: absolute;
-  top: 0;
-}
-.bow__glint--l {
-  left: calc(var(--s) * 1px);
-}
-.bow__glint--r {
-  left: calc(var(--s) * 33px);
-}
-
 /* ---------- Sidebar mascot: layers on one canvas, breathing with a soft shadow ---------- */
 .mascot-host {
   align-self: stretch;
@@ -130,16 +114,6 @@
   50% {
     transform: translateX(calc(var(--s) * 1.5px));
   }
-}
-
-/* Winged heart (fallback mascot). */
-.winged {
-  display: flex;
-  align-items: center;
-  animation: float 2.4s var(--ease-in-out) infinite;
-}
-.winged__heart {
-  margin: calc(var(--s) * 2px) calc(var(--s) * -3px) 0;
 }
 
 /* ---------- Corner ornaments twinkle out of phase ---------- */

@@ -1,8 +1,9 @@
-....Z....
-...ZoZ...
-.ZZoxoZZ.
-.ZoxRoxZ.
-.ZoRyRxZ.
-..ZxRoZ..
-..ZZZZZ..
-.........
+.OO...OO.
+OIHO.OHHO
+OHHHOHHGO
+.OHHGHGO.
+...GGG...
+.OHHGHGO.
+OHHHOHGGO
+OHGO.OGGO
+.OO...OO.

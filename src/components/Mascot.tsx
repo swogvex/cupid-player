@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { hasSprite, spriteInfo } from "../lib/sprites";
 import { useSettingsStore } from "../state/settingsStore";
 import { Sprite } from "./Sprite";
-import { WingedHeart } from "./WingedHeart";
 
 type Variant = "full" | "compact";
 
@@ -31,8 +30,7 @@ export function Mascot() {
     return () => observer.disconnect();
   }, [supported, fullH]);
 
-  // Themes without their own mascot yet keep the winged heart.
-  if (!supported) return <WingedHeart />;
+  if (!supported) return null;
 
   const prefix = variant === "full" ? "mascot-full" : "mascot-compact";
   const base = variant ? spriteInfo(theme, `${prefix}-back`) : undefined;
