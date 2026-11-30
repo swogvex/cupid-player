@@ -3,9 +3,7 @@
     "title": "cupid player"
   },
   "common": {
-    "back": "Volver",
-    "on": "Activado",
-    "off": "Desactivado"
+    "back": "Volver"
   },
   "nav": {
     "library": "Biblioteca",
@@ -131,7 +129,6 @@
     "volume": "Volumen",
     "mute": "Silenciar",
     "unmute": "Activar sonido",
-    "nothing": "No hay nada en reproducción",
     "shuffle": "Reproducción aleatoria",
     "repeat": "Repetición desactivada",
     "repeatAll": "Repetir toda la cola",
@@ -168,7 +165,6 @@
     "title": "Playlists",
     "tracks_one": "{{count}} canción",
     "tracks_other": "{{count}} canciones",
-    "empty": "Todavía no tienes playlists. Haz clic derecho para crear una.",
     "new": "Nueva playlist",
     "emptyPlaylist": "Esta playlist está vacía",
     "addSongs": "Añadir canciones…",
@@ -192,7 +188,7 @@
     "plays_one": "{{count}} reproducción",
     "plays_other": "{{count}} reproducciones",
     "month": "Cambiar de mes",
-    "wrappedHint": "Tu resumen del año en ocho diapositivas"
+    "wrappedHint": "Tu año en música, diapositiva a diapositiva"
   },
   "wrapped": {
     "title": "Wrapped",
@@ -224,7 +220,7 @@
     "alwaysOnTop": "Mantener siempre encima",
     "importFolder": "Importar carpeta",
     "chooseFolder": "Elegir carpeta…",
-    "importFolderHint": "Añade a tu biblioteca el audio de una carpeta sin duplicar canciones",
+    "importFolderHint": "Añade a tu biblioteca el audio de una carpeta sin duplicar canciones.",
     "musicFolder": "Carpeta de música",
     "openFolder": "Abrir carpeta",
     "cache": "Caché",
@@ -235,7 +231,7 @@
     "alwaysOnTopHint": "Mantiene cupid player por encima de las demás ventanas, incluso cuando usas otra aplicación.",
     "logs": "Registros",
     "openLogs": "Abrir carpeta de registros",
-    "logsHint": "¿Algo falla? Contacta con soporte y adjunta el registro de diagnóstico.",
+    "logsHint": "¿Algo falla? Abre esta carpeta y adjunta el registro cuando lo reportes.",
     "support": "Apoyar el proyecto",
     "donate": "Invítame a un café",
     "donateHint": "Se abrirá tu navegador en mi página de Ko-fi. Es totalmente opcional.",
@@ -245,7 +241,7 @@
       "library": "Biblioteca",
       "about": "Acerca de"
     },
-    "musicFolderHint": "Donde se guardan tus canciones descargadas."
+    "musicFolderHint": "Aquí se guardan tus canciones descargadas."
   },
   "status": {
     "done": "Completado",
@@ -255,9 +251,6 @@
     "tagging": "Añadiendo etiquetas",
     "needs_review": "Requiere revisión",
     "failed": "Error"
-  },
-  "ambient": {
-    "toggle": "Vista de corazón"
   },
   "lyrics": {
     "title": "Letra",

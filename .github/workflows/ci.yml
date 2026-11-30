@@ -1,0 +1,59 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Read-only: this workflow only builds and tests.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        with:
+          toolchain: stable
+          components: clippy
+
+      - uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: src-tauri
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm assets:build
+      - name: Generated sprites are up to date
+        shell: pwsh
+        run: |
+          git diff --exit-code -- src/lib/themes.generated.ts src/styles/themes.css public/assets/sprites
+          if ($LASTEXITCODE -ne 0) { throw "Run 'pnpm assets:build' and commit the result" }
+      - run: pnpm sidecars:fetch
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      # The Rust build needs the frontend in dist/ and the sidecars in src-tauri/binaries/.
+      - run: pnpm build
+
+      # One command per step: in PowerShell only the last command decides the exit code.
+      - name: Clippy
+        working-directory: src-tauri
+        run: cargo clippy -- -D warnings
+      - name: Rust tests
+        working-directory: src-tauri
+        run: cargo test

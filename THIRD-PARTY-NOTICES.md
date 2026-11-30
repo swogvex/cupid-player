@@ -29,14 +29,13 @@ cupid player runs these as separate processes; it does not link against them.
 
 ## Fonts
 
-All three are licensed under the SIL Open Font License 1.1. The license texts, which name each
-copyright holder, are in `licenses/`.
+Both are licensed under the SIL Open Font License 1.1. The license texts, which name each
+copyright holder, are in `licenses/`. Japanese and Korean lyrics use the fonts of Windows.
 
 | Font | Used for | License file |
 |------|----------|--------------|
-| Pixelify Sans | Interface text | `licenses/OFL-PixelifySans.txt` |
-| Galmuri9 | Korean lyrics | `licenses/OFL-Galmuri.txt` |
-| DotGothic16 | Japanese lyrics | `licenses/OFL-DotGothic16.txt` |
+| Nunito | Interface text | `licenses/OFL-Nunito.txt` |
+| Pixelify Sans | Titles and big numbers | `licenses/OFL-PixelifySans.txt` |
 
 ## Online services
 

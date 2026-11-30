@@ -27,3 +27,6 @@ src-tauri/binaries/
 *.key
 
 perf/results.csv
+
+# Local AI working notes (kept private)
+docs/ai/

@@ -37,26 +37,11 @@
   transform: scaleX(-1);
 }
 
-/* ---------- Frames ----------
-   .px-frame-* can be added to any element; the components below use the same sprites. */
-.px-panel,
-.px-frame-panel {
+/* ---------- Frames ---------- */
+.px-panel {
   border: calc(var(--s) * 4px) solid transparent;
   border-image: var(--spr-frame-panel) 4 / calc(var(--s) * 4px) stretch;
   background-clip: padding-box;
-  image-rendering: pixelated;
-}
-.px-frame-card {
-  border: calc(var(--s) * 3px) solid transparent;
-  border-image: var(--spr-frame-card) 3 fill / calc(var(--s) * 3px) stretch;
-  background: none;
-  image-rendering: pixelated;
-}
-.px-frame-on {
-  border: calc(var(--s) * 3px) solid transparent;
-  border-image: var(--spr-frame-btn-on) 3 fill / calc(var(--s) * 3px) stretch;
-  background: none;
-  color: var(--on-accent);
   image-rendering: pixelated;
 }
 

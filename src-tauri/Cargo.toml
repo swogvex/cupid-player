@@ -1,6 +1,6 @@
 [package]
 name = "cupid-player"
-version = "1.0.1"
+version = "1.1.0"
 description = "Cupid Player — a pixel-art music player"
 authors = ["swogvex"]
 license = "MIT"
@@ -24,7 +24,7 @@ tauri-plugin-opener = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tauri-plugin-store = "2"
-rusqlite = { version = "0.40.2", features = ["bundled"] }
+rusqlite = { version = "0.41", features = ["bundled"] }
 thiserror = "2.0.21"
 chrono = "0.4.45"
 tauri-plugin-shell = "2"

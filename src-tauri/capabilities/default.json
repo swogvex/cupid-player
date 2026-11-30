@@ -10,7 +10,6 @@
     "core:window:allow-minimize",
     "core:window:allow-toggle-maximize",
     "core:window:allow-close",
-    "core:window:allow-is-maximized",
     "core:window:allow-set-always-on-top",
     "core:window:allow-set-background-color",
     "store:default"

@@ -39,13 +39,6 @@ export interface TrackFilter {
   playlistId?: number;
 }
 
-export type SpotifyKind = 'track' | 'playlist';
-
-export interface ParsedLink {
-  kind: SpotifyKind;
-  id: string;
-}
-
 /** Returned by start_import and retry_track. */
 export interface ImportStarted {
   importId: string;

@@ -3,14 +3,12 @@
     "title": "cupid player"
   },
   "common": {
-    "back": "Back",
-    "on": "On",
-    "off": "Off"
+    "back": "Back"
   },
   "nav": {
     "library": "Library",
     "playlists": "Playlists",
-    "stats": "Stats",
+    "stats": "Statistics",
     "settings": "Settings",
     "label": "Main navigation"
   },
@@ -19,7 +17,7 @@
     "button": "Import",
     "cancel": "Cancel",
     "cancelling": "Cancelling…",
-    "idle": "Waiting",
+    "idle": "Ready",
     "reading": "Reading link…",
     "progress": "Importing {{done}}/{{total}}",
     "done": "Completed",
@@ -131,7 +129,6 @@
     "volume": "Volume",
     "mute": "Mute",
     "unmute": "Unmute",
-    "nothing": "Nothing is playing",
     "shuffle": "Shuffle",
     "repeat": "Repeat off",
     "repeatAll": "Repeat all",
@@ -168,7 +165,6 @@
     "title": "Playlists",
     "tracks_one": "{{count}} song",
     "tracks_other": "{{count}} songs",
-    "empty": "You don't have any playlists yet. Right-click to create one.",
     "new": "New playlist",
     "emptyPlaylist": "This playlist is empty",
     "addSongs": "Add songs…",
@@ -192,7 +188,7 @@
     "plays_one": "{{count}} play",
     "plays_other": "{{count}} plays",
     "month": "Change month",
-    "wrappedHint": "Your year in eight slides"
+    "wrappedHint": "Your year in music, slide by slide"
   },
   "wrapped": {
     "title": "Wrapped",
@@ -224,7 +220,7 @@
     "alwaysOnTop": "Always on top",
     "importFolder": "Import folder",
     "chooseFolder": "Choose folder…",
-    "importFolderHint": "Add audio from a folder to your library without duplicating songs",
+    "importFolderHint": "Add the audio of a folder to your library without duplicating songs.",
     "musicFolder": "Music folder",
     "openFolder": "Open folder",
     "cache": "Cache",
@@ -235,7 +231,7 @@
     "alwaysOnTopHint": "Keeps cupid player above other windows, even when you're using another app.",
     "logs": "Logs",
     "openLogs": "Open logs folder",
-    "logsHint": "Having issues? Contact support and attach the diagnostic log.",
+    "logsHint": "Something wrong? Open this folder and attach the log when you report it.",
     "support": "Support the project",
     "donate": "Buy me a coffee",
     "donateHint": "Opens your browser on my Ko-fi page. Totally optional.",
@@ -255,9 +251,6 @@
     "tagging": "Tagging",
     "needs_review": "Needs review",
     "failed": "Failed"
-  },
-  "ambient": {
-    "toggle": "Heart view"
   },
   "window": {
     "minimize": "Minimize",

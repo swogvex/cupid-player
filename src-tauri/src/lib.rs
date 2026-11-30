@@ -139,8 +139,6 @@ pub fn run() {
             commands::add_to_playlist,
             commands::remove_from_playlist,
             commands::reveal_playlist,
-            commands::get_music_dir,
-            commands::parse_spotify_url,
             commands::start_import,
             commands::cancel_import,
             commands::retry_track,
