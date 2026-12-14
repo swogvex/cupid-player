@@ -24,7 +24,7 @@
     "i18next": "^26.4.5",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "react-i18next": "^17.0.17",
+    "react-i18next": "^17.1.13",
     "zustand": "^5.1.0"
   },
   "devDependencies": {
