@@ -18,7 +18,7 @@
     "art:build": "node art/tools/all.mjs && node art/build-assets.mjs"
   },
   "dependencies": {
-    "@tanstack/react-virtual": "^3.14.32",
+    "@tanstack/react-virtual": "^3.14.34",
     "@tauri-apps/api": "^2",
     "@tauri-apps/plugin-store": "~2.5.1",
     "i18next": "^26.4.5",
